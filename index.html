@@ -4,6 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
+<script>
+/* Resolve UI language before first paint, in priority order:
+   1) ?lang=en / ?lang=ko in the URL
+   2) the language this visitor last chose (localStorage ftc-lang)
+   3) the browser language — anything that is not Korean starts in English */
+(function () {
+  var l = null, q = null, s = null, n = '';
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  if (q) { q = String(q).toLowerCase().slice(0, 2); if (q === 'en' || q === 'ko') l = q; }
+  if (!l) {
+    try { s = localStorage.getItem('ftc-lang'); } catch (e) {}
+    if (s === 'en' || s === 'ko') l = s;
+  }
+  if (!l) {
+    try { n = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch (e) {}
+    l = /^ko([-_]|$)/i.test(n) ? 'ko' : 'en';
+  }
+  window.__ftcLang = l;
+  document.documentElement.lang = l;
+})();
+</script>
 <title>선물 트레이더 계산기 · Futures Trader Calculator</title>
 <meta name="description" content="포지션 사이징, 물타기 평단·청산가, 복리 목표, 손익비 기대값을 한 화면에서 계산하는 무료 선물 트레이딩 계산기. Position sizing, liquidation, compounding and expectancy for futures traders.">
 <meta property="og:title" content="선물 트레이더 계산기 · Futures Trader Calculator">
@@ -1154,7 +1175,19 @@
       f4: 'E[R] = p × W − (1 − p) × L'
     }
   };
-  var lang = (localStorage.getItem('ftc-lang') === 'en') ? 'en' : 'ko';
+  function resolveLang() {
+    if (window.__ftcLang === 'ko' || window.__ftcLang === 'en') return window.__ftcLang;
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (q) { q = String(q).toLowerCase().slice(0, 2); if (q === 'en' || q === 'ko') return q; }
+    var s = null;
+    try { s = localStorage.getItem('ftc-lang'); } catch (e) {}
+    if (s === 'en' || s === 'ko') return s;
+    var n = '';
+    try { n = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch (e) {}
+    return /^ko([-_]|$)/i.test(n) ? 'ko' : 'en';
+  }
+  var lang = resolveLang();
   function t(k) { return (I18N[lang] && I18N[lang][k]) || (I18N.ko[k] || k); }
   function applyI18n() {
     document.documentElement.lang = lang;
@@ -1166,6 +1199,7 @@
     document.getElementById('f3').textContent = t('f3');
     document.getElementById('f4').textContent = t('f4');
     document.getElementById('langLabel').textContent = (lang === 'ko') ? 'EN' : '한국어';
+    document.getElementById('langBtn').setAttribute('aria-label', (lang === 'ko') ? 'Switch to English' : '한국어로 전환');
     renderAll();
   }
   function tmpl(s, map) {
@@ -1244,7 +1278,16 @@
   });
   $('#langBtn').addEventListener('click', function () {
     lang = lang === 'ko' ? 'en' : 'ko';
-    localStorage.setItem('ftc-lang', lang);
+    try { localStorage.setItem('ftc-lang', lang); } catch (e) {}
+    window.__ftcLang = lang;
+    /* keep a ?lang= URL in step with the choice so a reload or a shared link matches the screen */
+    try {
+      if (new URLSearchParams(location.search).has('lang') && history.replaceState) {
+        var u = new URL(location.href);
+        u.searchParams.set('lang', lang);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) {}
     applyI18n();
   });
   $$('[data-link]').forEach(function (a) {
