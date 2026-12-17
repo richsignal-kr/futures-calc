@@ -155,6 +155,18 @@
   .prostrip a.pbtn.alt { background: transparent; border-color: var(--line); color: var(--text-2); }
   .prostrip a.pbtn.alt:hover { border-color: var(--accent); color: var(--accent); }
 
+
+  /* ---------- launch banner (12/18) ---------- */
+  .prostrip--launch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;box-sizing:border-box;max-width:100%}
+  .prostrip--launch .pl-txt{flex:1 1 280px;min-width:0}
+  .prostrip--launch .pl-h{font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+  .prostrip--launch .pl-tag{display:inline-block;padding:2px 7px;border-radius:6px;background:rgba(110,168,255,.16);color:var(--accent);border:1px solid rgba(110,168,255,.35);font:700 11px/1 var(--sans);letter-spacing:.04em;margin-right:4px}
+  .prostrip--launch .pl-s{font-size:12px;line-height:1.3;opacity:.85;margin-top:2px;overflow-wrap:anywhere}
+  .prostrip--launch .pl-btns{display:flex;gap:8px;flex:0 1 auto;min-width:0}
+  .prostrip--launch .pbtn{flex:1 1 0;min-width:0;box-sizing:border-box;white-space:normal;text-align:center;min-height:40px;padding:8px 10px;font-size:13px;line-height:1.2;text-decoration:none;display:flex;align-items:center;justify-content:center}
+  .prostrip--launch .pl-trust{flex:1 1 100%;font-size:11px;opacity:.75;line-height:1.3}
+  @media(max-width:480px){.prostrip--launch .pl-btns{flex:1 1 100%}}
+
   /* ---------- hero ---------- */
   h1 { font-size: clamp(21px, 4.6vw, 30px); line-height: 1.22; margin: 6px 0 6px; letter-spacing: -.025em; font-weight: 850; }
   h1 .hl { background: linear-gradient(100deg, var(--up), #5ad1ff 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -346,13 +358,16 @@
     </div>
   </div>
 
-  <div class="prostrip">
-    <span class="tag">PRO</span>
-    <span data-i18n="proStrip">English Pro workbench with offline trade journal, CSV export and an R:R tracker</span>
-    <span class="sp"></span>
-    <span class="pbtns">
-      <a class="pbtn alt" href="#" data-link="pro" target="_blank" rel="noopener" data-i18n="proLifetimeCta">Lifetime $9 (was $19, code LAUNCH9)</a>
-    </span>
+  <div class="prostrip prostrip--launch">
+    <div class="pl-txt">
+      <div class="pl-h"><b class="pl-tag">PRO $9</b> <span data-i18n="bnHead">Pro workbench: $9 launch price (was $19)</span></div>
+      <div class="pl-s" data-i18n="bnSub">Offline journal · CSV export · R:R tracker. Calculators below stay free.</div>
+    </div>
+    <div class="pl-btns">
+      <a class="pbtn" href="#" data-link="pro" target="_blank" rel="noopener" data-i18n="bnGum">Get Pro $9 · Gumroad →</a>
+      <a class="pbtn alt" href="#" data-link="proWhop" target="_blank" rel="noopener" data-i18n="bnWhop">$9 · Whop (24-mo access)</a>
+    </div>
+    <div class="pl-trust" data-i18n="bnTrust">Free calculators: no sign-up · Pro journal runs offline</div>
   </div>
 
   <h1><span data-i18n="h1a">Do the math that keeps your money,</span> <span class="hl" data-i18n="h1b">before you click Buy.</span></h1>
@@ -1060,6 +1075,7 @@
     tg: 'https://t.me/Mamastrr',
     pro: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
     proMonthly: 'https://ocruser.gumroad.com/l/pro-risk-suite-monthly',
+    proWhop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
     orangex: 'https://www.xderi.pro/register?i=GJ4ATGS2',
     echobit: 'https://www.echobit.com/m/register/KH4cmX'
   };
@@ -1074,6 +1090,11 @@
       brand: '선물 트레이더 계산기',
       brandSub: 'by 리치시그널 · 무료 · 로그인 없음',
       proStrip: '오프라인 매매일지 · CSV 내보내기 · R:R 트래커가 포함된 영문 Pro 워크벤치',
+      bnHead: 'Pro 워크벤치 런칭가 $9 (정가 $19)',
+      bnSub: '오프라인 매매일지 · CSV 내보내기 · 손익비 트래커. 아래 계산기는 계속 무료.',
+      bnGum: 'Pro $9 · Gumroad →',
+      bnWhop: '$9 · Whop (24개월 접근)',
+      bnTrust: '무료 계산기는 가입 불필요 · Pro 일지는 오프라인 실행',
       proLink: '자세히 보기 →',
       proLifetimeCta: '평생 소장 $9 (정가 $19, 코드 LAUNCH9)',
       h1a: '돈을 잃지 않는 계산,', h1b: '진입 전에 끝내세요.',
@@ -1145,6 +1166,11 @@
       brand: 'Futures Trader Calculator',
       brandSub: 'by RichSignal · free · no sign-up',
       proStrip: 'English Pro workbench with offline trade journal, CSV export and an R:R tracker',
+      bnHead: 'Pro workbench: $9 launch price (was $19)',
+      bnSub: 'Offline journal · CSV export · R:R tracker. Calculators below stay free.',
+      bnGum: 'Get Pro $9 · Gumroad →',
+      bnWhop: '$9 · Whop (24-mo access)',
+      bnTrust: 'Free calculators: no sign-up · Pro journal runs offline',
       proLink: 'See the Pro pack →',
       proLifetimeCta: 'Lifetime $9 (was $19, code LAUNCH9)',
       h1a: 'Do the math that keeps your money,', h1b: 'before you click Buy.',
