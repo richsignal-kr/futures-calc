@@ -338,7 +338,7 @@
     </div>
     <div class="tools">
       <button class="iconbtn" id="langBtn" aria-label="Switch language">
-        <span id="langLabel">EN</span>
+        <span id="langLabel">KO</span>
       </button>
       <button class="iconbtn" id="themeBtn" aria-label="Toggle theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
@@ -1245,8 +1245,8 @@
     });
     var ogl = document.querySelector('meta[property="og:locale"]');
     if (ogl) ogl.setAttribute('content', lang === 'ko' ? 'ko_KR' : 'en_US');
-    document.getElementById('langLabel').textContent = (lang === 'ko') ? 'EN' : '한국어';
-    document.getElementById('langBtn').setAttribute('aria-label', (lang === 'ko') ? 'Switch to English' : '한국어로 전환');
+    document.getElementById('langLabel').textContent = (lang === 'ko') ? 'EN' : 'KO';
+    document.getElementById('langBtn').setAttribute('aria-label', (lang === 'ko') ? 'Switch to English' : 'Switch to Korean');
     renderAll();
   }
   function tmpl(s, map) {
