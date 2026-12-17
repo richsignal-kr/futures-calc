@@ -1,0 +1,1642 @@
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>
+/* English-first page. This URL always starts in English, whatever the browser language;
+   ?lang=ko shows Korean for that visit. */
+(function () {
+  var want = 'en';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q && String(q).toLowerCase().slice(0, 2) === 'ko') want = 'ko';
+  } catch (e) {}
+  window.__ftcLang = want;
+  document.documentElement.lang = want;
+})();
+</script>
+<title>Futures Trader Calculator — free position size, liquidation & expectancy</title>
+<meta name="description" content="Free futures trading calculator: risk-first position sizing, DCA and liquidation price, compounding targets and expectancy in one screen. No sign-up, works offline.">
+<link rel="canonical" href="https://richsignal-kr.github.io/futures-calc/en/">
+<link rel="alternate" hreflang="en" href="https://richsignal-kr.github.io/futures-calc/en/">
+<link rel="alternate" hreflang="ko" href="https://richsignal-kr.github.io/futures-calc/">
+<link rel="alternate" hreflang="x-default" href="https://richsignal-kr.github.io/futures-calc/en/">
+<meta property="og:site_name" content="RichSignal">
+<meta property="og:title" content="Futures Trader Calculator — position size, liquidation price & expectancy">
+<meta property="og:description" content="Risk-first position sizing, DCA & liquidation price, compounding and expectancy for futures traders — free, no sign-up, offline-friendly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://richsignal-kr.github.io/futures-calc/en/">
+<meta property="og:image" content="https://richsignal-kr.github.io/futures-calc/en/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@richsignal_kr">
+<meta name="twitter:title" content="Futures Trader Calculator — position size, liquidation price & expectancy">
+<meta name="twitter:description" content="Risk-first position sizing, DCA & liquidation price, compounding and expectancy for futures traders — free, no sign-up, offline-friendly.">
+<meta name="twitter:image" content="https://richsignal-kr.github.io/futures-calc/en/og.png">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Futures Trader Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "url": "https://richsignal-kr.github.io/futures-calc/en/", "description": "Free futures trading calculator: risk-first position sizing, DCA and liquidation price, compounding targets and expectancy in one screen. No sign-up, works offline.", "featureList": "Position sizing and stop risk, DCA and liquidation price, compounding simulator, R:R and expectancy", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "RichSignal", "url": "https://www.youtube.com/@richsignal_kr"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0e14'/%3E%3Cpath d='M7 22l5-7 4 4 4-6 5 6' stroke='%232ee6a8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #070a0f;
+    --bg-grad: radial-gradient(1100px 600px at 12% -8%, rgba(46,230,168,.10), transparent 60%),
+               radial-gradient(900px 520px at 92% 0%, rgba(96,165,250,.09), transparent 62%);
+    --panel: #0e141d;
+    --panel-2: #121a25;
+    --panel-3: #17202d;
+    --line: #1e2836;
+    --line-soft: rgba(255,255,255,.06);
+    --text: #e8eef7;
+    --text-2: #9fb0c4;
+    --text-3: #6b7d92;
+    --up: #2ee6a8;
+    --up-dim: rgba(46,230,168,.12);
+    --down: #ff5d7a;
+    --down-dim: rgba(255,93,122,.12);
+    --accent: #6ea8ff;
+    --accent-dim: rgba(110,168,255,.12);
+    --warn: #ffc35c;
+    --warn-dim: rgba(255,195,92,.12);
+    --radius: 16px;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', Roboto, sans-serif;
+    --shadow: 0 18px 40px -24px rgba(0,0,0,.9);
+  }
+  html[data-theme="light"] {
+    --bg: #f4f6fa;
+    --bg-grad: radial-gradient(1100px 600px at 10% -10%, rgba(16,185,129,.12), transparent 60%),
+               radial-gradient(900px 520px at 95% 0%, rgba(59,130,246,.10), transparent 62%);
+    --panel: #ffffff;
+    --panel-2: #f7f9fc;
+    --panel-3: #eef2f8;
+    --line: #e2e8f0;
+    --line-soft: rgba(15,23,42,.06);
+    --text: #0f172a;
+    --text-2: #4d5f74;
+    --text-3: #7d8fa4;
+    --up: #059669;
+    --up-dim: rgba(5,150,105,.10);
+    --down: #dc2626;
+    --down-dim: rgba(220,38,38,.09);
+    --accent: #2563eb;
+    --accent-dim: rgba(37,99,235,.09);
+    --warn: #b45309;
+    --warn-dim: rgba(180,83,9,.10);
+    --shadow: 0 18px 40px -28px rgba(15,23,42,.35);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 14px calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 2px 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .logo {
+    width: 30px; height: 30px; border-radius: 9px; flex: none;
+    background: linear-gradient(145deg, var(--up), #38bdf8);
+    display: grid; place-items: center;
+    box-shadow: 0 6px 16px -8px var(--up);
+  }
+  .logo svg { width: 18px; height: 18px; }
+  .brand-txt { display: flex; flex-direction: column; min-width: 0; }
+  .brand-name { font-weight: 800; font-size: 14.5px; letter-spacing: -.01em; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+  .tools { display: flex; align-items: center; gap: 7px; flex: none; }
+  .iconbtn {
+    height: 32px; min-width: 32px; padding: 0 9px;
+    border: 1px solid var(--line); background: var(--panel);
+    color: var(--text-2); border-radius: 10px; cursor: pointer;
+    font: 600 12px/1 var(--sans); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: .16s ease;
+  }
+  .iconbtn:hover { color: var(--text); border-color: var(--text-3); }
+  .iconbtn svg { width: 15px; height: 15px; }
+
+  /* ---------- pro strip ---------- */
+  .prostrip {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: linear-gradient(90deg, var(--accent-dim), transparent 70%);
+    padding: 9px 12px; margin-bottom: 12px; font-size: 12.5px; color: var(--text-2);
+  }
+  .prostrip b { color: var(--text); }
+  .prostrip .tag {
+    font: 700 10px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(110,168,255,.3);
+    padding: 4px 7px; border-radius: 6px;
+  }
+  .prostrip a { color: var(--accent); text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .prostrip a:hover { text-decoration: underline; }
+  .prostrip .sp { margin-left: auto; }
+  .prostrip .pbtns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .prostrip a.pbtn {
+    font: 700 11.5px/1.15 var(--sans); padding: 6px 9px; border-radius: 8px;
+    border: 1px solid rgba(110,168,255,.4); background: var(--accent-dim); color: var(--accent);
+  }
+  .prostrip a.pbtn:hover { text-decoration: none; border-color: var(--accent); }
+  .prostrip a.pbtn.alt { background: transparent; border-color: var(--line); color: var(--text-2); }
+  .prostrip a.pbtn.alt:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- hero ---------- */
+  h1 { font-size: clamp(21px, 4.6vw, 30px); line-height: 1.22; margin: 6px 0 6px; letter-spacing: -.025em; font-weight: 850; }
+  h1 .hl { background: linear-gradient(100deg, var(--up), #5ad1ff 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { color: var(--text-2); font-size: 13.5px; margin: 0 0 16px; max-width: 62ch; }
+
+  /* ---------- tabs ---------- */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    padding: 4px; margin: 0 0 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 13px;
+    position: sticky; top: 0; z-index: 20;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1 0 auto; border: 0; background: transparent; color: var(--text-2);
+    font: 600 12.8px/1 var(--sans); padding: 10px 12px; border-radius: 9px; cursor: pointer;
+    white-space: nowrap; transition: .15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .tab .n { font: 700 10px/1 var(--mono); color: var(--text-3); }
+  .tab[aria-selected="true"] { background: var(--panel-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .tab[aria-selected="true"] .n { color: var(--up); }
+  .tab:hover { color: var(--text); }
+
+  /* ---------- layout ---------- */
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 14px; align-items: start; }
+  @media (max-width: 860px) { .panel { grid-template-columns: minmax(0, 1fr); } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 12px; }
+  .card-h h2 { font-size: 13px; font-weight: 750; margin: 0; letter-spacing: .01em; }
+  .card-h .hint { font-size: 11px; color: var(--text-3); }
+
+  /* ---------- fields ---------- */
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+  .field label { font-size: 11.5px; color: var(--text-2); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+  .field .unit { color: var(--text-3); font-weight: 500; font: 500 10.5px/1 var(--mono); }
+  .inp {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 0 10px; transition: .15s ease;
+  }
+  .inp:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+  .inp input {
+    flex: 1; min-width: 0; width: 100%; background: transparent; border: 0; outline: 0;
+    color: var(--text); font: 600 15px/1 var(--mono); padding: 11px 0; text-align: right;
+    -moz-appearance: textfield; appearance: textfield;
+  }
+  .inp input::-webkit-outer-spin-button, .inp input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .inp .pre, .inp .suf { color: var(--text-3); font: 500 11px/1 var(--mono); flex: none; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  @media (max-width: 420px) { .grid2 { grid-template-columns: 1fr; } }
+  .seg { display: flex; gap: 4px; background: var(--panel-2); border: 1px solid var(--line); padding: 3px; border-radius: 10px; margin-bottom: 11px; }
+  .seg button {
+    flex: 1; border: 0; background: transparent; color: var(--text-2); cursor: pointer;
+    font: 650 12px/1 var(--sans); padding: 8px 6px; border-radius: 7px;
+  }
+  .seg button[aria-pressed="true"] { background: var(--panel-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .seg button[aria-pressed="true"][data-side="long"] { color: var(--up); }
+  .seg button[aria-pressed="true"][data-side="short"] { color: var(--down); }
+
+  /* ---------- results ---------- */
+  .res-hero {
+    background: linear-gradient(160deg, var(--up-dim), transparent 65%), var(--panel-2);
+    border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px;
+  }
+  .res-hero .lbl { font-size: 11.5px; color: var(--text-2); font-weight: 650; }
+  .res-hero .val { font: 800 clamp(26px, 6vw, 34px)/1.1 var(--mono); letter-spacing: -.02em; margin-top: 4px; color: var(--up); word-break: break-all; }
+  .res-hero .sub { font-size: 11.5px; color: var(--text-3); margin-top: 5px; }
+  .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kv {
+    background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 11px; padding: 10px 11px;
+    min-width: 0;
+  }
+  .kv .k { font-size: 10.8px; color: var(--text-3); font-weight: 600; display: block; margin-bottom: 3px; }
+  .kv .v { font: 750 15px/1.2 var(--mono); letter-spacing: -.01em; word-break: break-all; }
+  .kv .v.sm { font-size: 13px; }
+  .kv.wide { grid-column: 1 / -1; }
+  .v.up { color: var(--up); } .v.down { color: var(--down); } .v.warn { color: var(--warn); } .v.muted { color: var(--text-2); }
+  .note { font-size: 11.5px; color: var(--text-3); margin-top: 9px; line-height: 1.45; }
+  .formula {
+    font: 500 11px/1.55 var(--mono); color: var(--text-3);
+    background: var(--panel-2); border: 1px dashed var(--line); border-radius: 9px;
+    padding: 8px 10px; margin-top: 10px; overflow-x: auto; white-space: nowrap;
+  }
+  .warnbox {
+    display: none; gap: 8px; margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+    background: var(--warn-dim); border: 1px solid rgba(255,195,92,.28);
+    color: var(--warn); font-size: 11.8px; line-height: 1.45;
+  }
+  .warnbox.on { display: flex; }
+  .warnbox::before { content: "!"; font-weight: 800; flex: none; }
+
+  /* ---------- tables ---------- */
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.tbl th, table.tbl td { padding: 7px 6px; text-align: right; border-bottom: 1px solid var(--line-soft); }
+  table.tbl th { color: var(--text-3); font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: .03em; }
+  table.tbl th:first-child, table.tbl td:first-child { text-align: left; }
+  table.tbl td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl td.pos { color: var(--up); } table.tbl td.neg { color: var(--down); }
+  table.tbl td.liq { color: var(--down); font-weight: 700; }
+
+  /* ---------- dca rows ---------- */
+  .adds { display: flex; flex-direction: column; gap: 7px; margin: 2px 0 9px; }
+  .add-row { display: grid; grid-template-columns: 1fr 1fr 30px; gap: 6px; align-items: center; }
+  .add-row .inp input { font-size: 13px; padding: 9px 0; }
+  .del {
+    width: 30px; height: 34px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--text-3); cursor: pointer; font-size: 15px; line-height: 1;
+  }
+  .del:hover { color: var(--down); border-color: rgba(255,93,122,.4); }
+  .addbtn {
+    width: 100%; border: 1px dashed var(--line); background: transparent; color: var(--text-2);
+    border-radius: 10px; padding: 9px; font: 650 12px/1 var(--sans); cursor: pointer;
+  }
+  .addbtn:hover { color: var(--up); border-color: rgba(46,230,168,.45); }
+
+  /* ---------- chart ---------- */
+  .chart-wrap { position: relative; margin-top: 12px; }
+  canvas.chart { width: 100%; height: 168px; display: block; border-radius: 10px; background: var(--panel-2); }
+
+  /* ---------- banner / footer ---------- */
+  .footer { margin-top: 26px; }
+  .banner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 760px) { .banner-grid { grid-template-columns: 1fr; } }
+  .bcard {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px;
+    transition: .16s ease; position: relative; overflow: hidden;
+  }
+  .bcard:hover { border-color: var(--text-3); transform: translateY(-1px); }
+  .bcard .bk { font: 700 9.5px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--up); }
+  .bcard .bt { font-weight: 750; font-size: 13.5px; margin: 6px 0 3px; letter-spacing: -.01em; }
+  .bcard .bd { font-size: 11.5px; color: var(--text-2); line-height: 1.45; }
+  .bcard .ba { font: 700 11.5px/1 var(--sans); color: var(--accent); margin-top: 9px; display: inline-block; }
+  .bcard .bbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .bcard .bbtn {
+    font: 700 11px/1.15 var(--sans); padding: 7px 9px; border-radius: 8px; text-decoration: none;
+    border: 1px solid rgba(110,168,255,.4); background: var(--accent-dim); color: var(--accent);
+    display: inline-block; white-space: nowrap;
+  }
+  .bcard .bbtn:hover { border-color: var(--accent); }
+  .bcard .bbtn.alt { background: transparent; border-color: var(--line); color: var(--text-2); }
+  .bcard .bbtn.alt:hover { color: var(--accent); border-color: var(--accent); }
+  .bcard.bbit .bk { color: #f7931a; }
+  .bcard.bpro { border-color: rgba(110,168,255,.32); background: linear-gradient(150deg, var(--accent-dim), transparent 70%), var(--panel); cursor: default; }
+  .bcard.bpro:hover { transform: none; border-color: rgba(110,168,255,.55); }
+  .exline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px;
+    font-size: 11.5px; color: var(--text-3); }
+  .exline a { color: var(--text-2); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .exline a:hover { color: var(--up); border-color: var(--up); }
+  .exline .lbl { font-weight: 650; }
+  .disclaimer { margin-top: 16px; font-size: 11px; color: var(--text-3); line-height: 1.6; }
+  .disclaimer b { color: var(--text-2); }
+  .footmeta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 10.5px; color: var(--text-3); }
+  .footmeta a { color: var(--text-2); text-decoration: none; }
+  .footmeta a:hover { color: var(--up); }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .flash { animation: flash .5s ease; }
+  @keyframes flash { 0% { background: var(--up-dim); } 100% { background: transparent; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 17l5-6 4 3.5L17 8l4 5" stroke="#04140f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="brand-txt">
+        <span class="brand-name" data-i18n="brand">Futures Trader Calculator</span>
+        <span class="brand-sub" data-i18n="brandSub">by RichSignal · free · no sign-up</span>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="iconbtn" id="langBtn" aria-label="Switch language">
+        <span id="langLabel">EN</span>
+      </button>
+      <button class="iconbtn" id="themeBtn" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="prostrip">
+    <span class="tag">PRO</span>
+    <span data-i18n="proStrip">English Pro workbench with offline trade journal, CSV export and an R:R tracker</span>
+    <span class="sp"></span>
+    <span class="pbtns">
+      <a class="pbtn alt" href="#" data-link="pro" target="_blank" rel="noopener" data-i18n="proLifetimeCta">Lifetime $9 (was $19, code LAUNCH9)</a>
+    </span>
+  </div>
+
+  <h1><span data-i18n="h1a">Do the math that keeps your money,</span> <span class="hl" data-i18n="h1b">before you click Buy.</span></h1>
+  <p class="lede" data-i18n="lede">Enter balance, risk %, entry and stop — get position size, liquidation price, compounding targets and expectancy in one screen. No install, no account.</p>
+
+  <div class="tabs" role="tablist" aria-label="Calculators">
+    <button class="tab" role="tab" id="tab-1" aria-controls="p-1" aria-selected="true"><span class="n">01</span><span data-i18n="tab1">Position sizing</span></button>
+    <button class="tab" role="tab" id="tab-2" aria-controls="p-2" aria-selected="false"><span class="n">02</span><span data-i18n="tab2">DCA & liquidation</span></button>
+    <button class="tab" role="tab" id="tab-3" aria-controls="p-3" aria-selected="false"><span class="n">03</span><span data-i18n="tab3">Compounding</span></button>
+    <button class="tab" role="tab" id="tab-4" aria-controls="p-4" aria-selected="false"><span class="n">04</span><span data-i18n="tab4">R:R & expectancy</span></button>
+  </div>
+
+  <!-- ===================== PANEL 1 ===================== -->
+  <section class="panel" id="p-1" role="tabpanel" aria-labelledby="tab-1">
+    <div class="card">
+      <div class="card-h"><h2 data-i18n="p1Title">Position sizing & stop risk</h2><span class="hint" data-i18n="p1Hint">Fix the loss first, back out the size</span></div>
+
+      <div class="field">
+        <label for="i-balance"><span data-i18n="fBalance">Account balance</span><span class="unit">USDT</span></label>
+        <div class="inp"><input id="i-balance" type="number" inputmode="decimal" value="10000" step="any" min="0"></div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-risk"><span data-i18n="fRisk">Risk per trade</span><span class="unit">%</span></label>
+          <div class="inp"><input id="i-risk" type="number" inputmode="decimal" value="1" step="any" min="0" max="100"></div>
+        </div>
+        <div class="field">
+          <label for="i-lev"><span data-i18n="fLev">Leverage</span><span class="unit">x</span></label>
+          <div class="inp"><input id="i-lev" type="number" inputmode="decimal" value="10" step="any" min="1"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-entry"><span data-i18n="fEntry">Entry</span><span class="unit">USDT</span></label>
+          <div class="inp"><input id="i-entry" type="number" inputmode="decimal" value="100" step="any" min="0"></div>
+        </div>
+        <div class="field">
+          <label for="i-stop"><span data-i18n="fStop">Stop</span><span class="unit">USDT</span></label>
+          <div class="inp"><input id="i-stop" type="number" inputmode="decimal" value="97" step="any" min="0"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-fee"><span data-i18n="fFee">Fee (one side)</span><span class="unit">%</span></label>
+        <div class="inp"><input id="i-fee" type="number" inputmode="decimal" value="0.05" step="any" min="0" max="2"></div>
+      </div>
+      <div class="warnbox" id="w1"></div>
+      <div class="formula" id="f1">qty = risk / (|entry − stop| + fee × (entry + stop))</div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="res-hero">
+          <span class="lbl" data-i18n="r1QtyLbl">Position size</span>
+          <div class="val" id="r1-qty">—</div>
+          <div class="sub" id="r1-qty-sub">—</div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><span class="k" data-i18n="r1Risk">Max loss at stop</span><span class="v down" id="r1-risk">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r1StopPct">Stop distance</span><span class="v muted" id="r1-stop">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r1Notional">Notional exposure</span><span class="v" id="r1-notional">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r1Margin">Margin required</span><span class="v" id="r1-margin">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r1EffLev">Effective leverage (vs balance)</span><span class="v muted" id="r1-efflev">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r1Fee">Fees (round trip)</span><span class="v muted" id="r1-fee">—</span></div>
+        </div>
+        <div class="note" id="r1-note"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 data-i18n="r1Targets">Targets in R</h2><span class="hint" data-i18n="r1TargetsHint">1R = stop distance</span></div>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+        <table class="tbl">
+          <thead><tr><th data-i18n="thR">R</th><th data-i18n="thPrice">Target</th><th data-i18n="thPnl">P&L</th></tr></thead>
+          <tbody id="r1-rbody"></tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 2 ===================== -->
+  <section class="panel" id="p-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+    <div class="card">
+      <div class="card-h"><h2 data-i18n="p2Title">Average down & liquidation</h2><span class="hint" data-i18n="p2Hint">Risk after you add</span></div>
+
+      <div class="seg" id="seg2">
+        <button data-side="long" aria-pressed="true" data-i18n="long">Long</button>
+        <button data-side="short" aria-pressed="false" data-i18n="short">Short</button>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-qty0"><span data-i18n="fQty0">Current size</span><span class="unit" data-i18n="unitQtyS">qty</span></label>
+          <div class="inp"><input id="i-qty0" type="number" inputmode="decimal" value="1" step="any" min="0"></div>
+        </div>
+        <div class="field">
+          <label for="i-avg0"><span data-i18n="fAvg0">Average entry</span><span class="unit">USDT</span></label>
+          <div class="inp"><input id="i-avg0" type="number" inputmode="decimal" value="100" step="any" min="0"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-lev2"><span data-i18n="fLev">Leverage</span><span class="unit">x</span></label>
+          <div class="inp"><input id="i-lev2" type="number" inputmode="decimal" value="10" step="any" min="1"></div>
+        </div>
+        <div class="field">
+          <label for="i-mmr"><span data-i18n="fMmr">Maintenance margin rate</span><span class="unit">%</span></label>
+          <div class="inp"><input id="i-mmr" type="number" inputmode="decimal" value="0.5" step="any" min="0" max="50"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-fee2"><span data-i18n="fFee">Fee (one side)</span><span class="unit">%</span></label>
+        <div class="inp"><input id="i-fee2" type="number" inputmode="decimal" value="0.05" step="any" min="0" max="2"></div>
+      </div>
+
+      <label style="font-size:11.5px;color:var(--text-2);font-weight:600;display:block;margin:4px 0 6px" data-i18n="fAdds">Adds (average down)</label>
+      <div class="adds" id="adds"></div>
+      <button class="addbtn" id="addBtn" data-i18n="addRow">+ Add another entry</button>
+      <div class="warnbox" id="w2"></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="res-hero">
+          <span class="lbl" data-i18n="r2AvgLbl">New average entry</span>
+          <div class="val" id="r2-avg">—</div>
+          <div class="sub" id="r2-avg-sub">—</div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><span class="k" data-i18n="r2Liq">Liquidation (after adds)</span><span class="v warn" id="r2-liq">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r2LiqBefore">Liquidation (before adds)</span><span class="v muted" id="r2-liq-before">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r2LiqDist">Room to liquidation</span><span class="v" id="r2-liq-dist">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r2Be">Break-even (incl. fees)</span><span class="v" id="r2-be">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r2TotQty">Total size</span><span class="v muted" id="r2-qty">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r2AddQty">Added size</span><span class="v muted" id="r2-addqty">—</span></div>
+          <div class="kv wide"><span class="k" data-i18n="r2Notional">Total notional / margin</span><span class="v sm" id="r2-notional">—</span></div>
+        </div>
+        <div class="note" id="r2-note"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 data-i18n="r2Mx">Leverage risk (ROE)</h2><span class="hint" id="r2-mx-note">—</span></div>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+        <table class="tbl">
+          <thead><tr><th data-i18n="thMove">Price move</th><th>5x</th><th>10x</th><th>20x</th><th>50x</th><th>100x</th></tr></thead>
+          <tbody id="mx-body"></tbody>
+        </table>
+        </div>
+        <div class="note" data-i18n="r2MxNote">Liquidation happens roughly when price moves against you by (1/leverage − maintenance rate). On cross margin the whole wallet is the buffer.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 3 ===================== -->
+  <section class="panel" id="p-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+    <div class="card">
+      <div class="card-h"><h2 data-i18n="p3Title">Compounding simulator</h2><span class="hint" data-i18n="p3Hint">Daily return you actually need</span></div>
+      <div class="field">
+        <label for="i-start"><span data-i18n="fStart">Starting capital</span><span class="unit">USDT</span></label>
+        <div class="inp"><input id="i-start" type="number" inputmode="decimal" value="1000" step="any" min="0"></div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-daily"><span data-i18n="fDaily">Daily return</span><span class="unit">%</span></label>
+          <div class="inp"><input id="i-daily" type="number" inputmode="decimal" value="1" step="any"></div>
+        </div>
+        <div class="field">
+          <label for="i-days"><span data-i18n="fDays">Period (trading days)</span><span class="unit" data-i18n="unitDaysS">days</span></label>
+          <div class="inp"><input id="i-days" type="number" inputmode="decimal" value="60" step="1" min="1"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-target"><span data-i18n="fTarget">Target amount (optional)</span><span class="unit">USDT</span></label>
+        <div class="inp"><input id="i-target" type="number" inputmode="decimal" value="10000" step="any" min="0"></div>
+      </div>
+      <div class="seg" id="seg3">
+        <button data-mode="compound" aria-pressed="true" data-i18n="compound">Compound</button>
+        <button data-mode="simple" aria-pressed="false" data-i18n="simple">Simple</button>
+      </div>
+      <div class="warnbox" id="w3"></div>
+      <div class="formula" id="f3">B = P₀ × (1 + d)ⁿ</div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="res-hero">
+          <span class="lbl" data-i18n="r3EndLbl">Final balance</span>
+          <div class="val" id="r3-end">—</div>
+          <div class="sub" id="r3-end-sub">—</div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><span class="k" data-i18n="r3Profit">Total profit</span><span class="v" id="r3-profit">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r3Mult">Multiple</span><span class="v muted" id="r3-mult">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r3Month">Per month (21d)</span><span class="v" id="r3-month">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r3Double">Time to double</span><span class="v muted" id="r3-double">—</span></div>
+          <div class="kv wide"><span class="k" data-i18n="r3TargetDaily">Daily return needed for target</span><span class="v warn" id="r3-target-daily">—</span></div>
+        </div>
+        <div class="chart-wrap"><canvas class="chart" id="c3"></canvas></div>
+        <div class="note" id="r3-note"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 4 ===================== -->
+  <section class="panel" id="p-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+    <div class="card">
+      <div class="card-h"><h2 data-i18n="p4Title">R:R & expectancy</h2><span class="hint" data-i18n="p4Hint">Does this strategy actually pay</span></div>
+      <div class="field">
+        <label for="i-win"><span data-i18n="fWin">Win rate</span><span class="unit">%</span></label>
+        <div class="inp"><input id="i-win" type="number" inputmode="decimal" value="45" step="any" min="0" max="100"></div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-avgwin"><span data-i18n="fAvgWin">Average win</span><span class="unit">R</span></label>
+          <div class="inp"><input id="i-avgwin" type="number" inputmode="decimal" value="2" step="any" min="0"></div>
+        </div>
+        <div class="field">
+          <label for="i-avgloss"><span data-i18n="fAvgLoss">Average loss</span><span class="unit">R</span></label>
+          <div class="inp"><input id="i-avgloss" type="number" inputmode="decimal" value="1" step="any" min="0"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-risk4"><span data-i18n="fRisk">Risk per trade</span><span class="unit">%</span></label>
+          <div class="inp"><input id="i-risk4" type="number" inputmode="decimal" value="1" step="any" min="0"></div>
+        </div>
+        <div class="field">
+          <label for="i-trades"><span data-i18n="fTrades">Trades per month</span><span class="unit" data-i18n="unitTradesS">trades</span></label>
+          <div class="inp"><input id="i-trades" type="number" inputmode="decimal" value="40" step="1" min="0"></div>
+        </div>
+      </div>
+      <div class="warnbox" id="w4"></div>
+      <div class="formula" id="f4">E[R] = p × W − (1 − p) × L</div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="res-hero">
+          <span class="lbl" data-i18n="r4ExpLbl">Expectancy per trade</span>
+          <div class="val" id="r4-exp">—</div>
+          <div class="sub" id="r4-exp-sub">—</div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><span class="k" data-i18n="r4Be">Break-even win rate</span><span class="v" id="r4-be">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r4RR">Reward:risk</span><span class="v muted" id="r4-rr">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r4PF">Profit factor</span><span class="v" id="r4-pf">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r4Kelly">Kelly fraction (max)</span><span class="v muted" id="r4-kelly">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r4Month">Monthly expectancy (simple)</span><span class="v" id="r4-month">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r4MonthC">Monthly expectancy (compounded)</span><span class="v" id="r4-monthc">—</span></div>
+          <div class="kv wide"><span class="k" data-i18n="r4Total">Monthly total expectation</span><span class="v sm" id="r4-total">—</span></div>
+        </div>
+        <div class="note" id="r4-note"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER / BANNERS ===================== -->
+  <footer class="footer">
+    <div class="banner-grid">
+      <a class="bcard" data-link="yt" target="_blank" rel="noopener">
+        <div class="bk">YOUTUBE · LIVE</div>
+        <div class="bt" data-i18n="bYtT">RichSignal live</div>
+        <div class="bd" data-i18n="bYtD">Weekdays 09:30–18:30 KST — live market reads and risk checks</div>
+        <span class="ba" data-i18n="bYtA">@richsignal_kr →</span>
+      </a>
+      <a class="bcard bbit" data-link="tg" target="_blank" rel="noopener">
+        <div class="bk">TELEGRAM</div>
+        <div class="bt" data-i18n="bTgT">Partner benefits</div>
+        <div class="bd" data-i18n="bTgD">Add @Mamastrr on Telegram and send your UID for OrangeX / Echobit fee discounts and event benefits.</div>
+        <span class="ba" data-i18n="bTgA">@Mamastrr →</span>
+      </a>
+      <div class="bcard bpro">
+        <div class="bk">PRO WORKBENCH</div>
+        <div class="bt" data-i18n="bProT">Offline Pro workbench</div>
+        <div class="bd" data-i18n="bProD">Trade journal, R:R tracker, CSV export and a risk playbook — one HTML file, no install</div>
+        <div class="bbtns">
+          <a class="bbtn alt" data-link="pro" target="_blank" rel="noopener" data-i18n="bProA">Lifetime $9 (was $19, code LAUNCH9) →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="exline">
+      <span class="lbl" data-i18n="exLabel">Exchange sign-up</span>
+      <a data-link="orangex" target="_blank" rel="noopener sponsored">OrangeX</a>
+      <span>·</span>
+      <a data-link="echobit" target="_blank" rel="noopener sponsored">Echobit</a>
+      <span class="sep" style="margin-left:auto" data-i18n="exNote">affiliate links · fee benefits via Telegram</span>
+    </div>
+
+    <p class="disclaimer">
+      <b data-i18n="discT">Not investment advice.</b>
+      <span data-i18n="discB">This tool applies formulas to the numbers you type. It does not promise returns, and real liquidation prices depend on margin mode (cross/isolated), funding, fee tier and maintenance-margin brackets. Every trading decision and loss is yours.</span>
+    </p>
+    <div class="footmeta">
+      <span data-i18n="footL">© 2026 RichSignal · free to share</span>
+      <span><a href="#" id="topLink" data-i18n="footTop">Back to top ↑</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+ * calc-core.js — pure maths for the Futures Trader Calculator
+ * No DOM access. Injected into both the free site (index.html) and the
+ * Pro workbench (pro-risk-suite.html) so both ship identical formulas.
+ * Units: prices in quote currency, sizes in contracts/coins,
+ *        percentages passed as whole numbers (e.g. 1.5 = 1.5%).
+ * ===================================================================== */
+(function (root) {
+  'use strict';
+
+  var EPS = 1e-12;
+
+  function num(v, fallback) {
+    var n = typeof v === 'number' ? v : parseFloat(String(v).replace(/,/g, ''));
+    if (!isFinite(n)) return fallback === undefined ? 0 : fallback;
+    return n;
+  }
+  function pos(v) { return v > 0; }
+
+  /* ------------------------------------------------------------------
+   * 1) POSITION SIZING
+   * Risk-first sizing: the stop distance (plus round-trip fees) decides
+   * how much notional you may carry for a given % account risk.
+   *
+   *   lossPerUnit = |entry - stop| + feeRate * (entry + stop)
+   *   qty         = riskAmount / lossPerUnit
+   *   notional    = qty * entry
+   *   margin      = notional / leverage
+   * ------------------------------------------------------------------ */
+  function positionSize(o) {
+    var balance = num(o.balance);
+    var riskPct = num(o.riskPct);
+    var entry = num(o.entry);
+    var stop = num(o.stop);
+    var leverage = num(o.leverage, 1);
+    var feeRate = num(o.feePct) / 100;
+    var out = {
+      ok: false,
+      errors: [],
+      balance: balance, riskPct: riskPct, entry: entry, stop: stop,
+      leverage: leverage, feePct: num(o.feePct)
+    };
+
+    if (!pos(balance)) out.errors.push('balance');
+    if (!pos(riskPct) || riskPct >= 100) out.errors.push('riskPct');
+    if (!pos(entry)) out.errors.push('entry');
+    if (!pos(stop)) out.errors.push('stop');
+    if (!pos(leverage)) out.errors.push('leverage');
+    if (pos(entry) && pos(stop) && Math.abs(entry - stop) < EPS) out.errors.push('stopEqualsEntry');
+    if (out.errors.length) return out;
+
+    var side = stop < entry ? 'long' : 'short';
+    var riskAmount = balance * riskPct / 100;
+    var dist = Math.abs(entry - stop);
+    var stopPct = dist / entry * 100;
+    var feePerUnit = feeRate * (entry + stop);
+
+    var qtyGross = riskAmount / dist;                      // fees ignored
+    var qtyNet = riskAmount / (dist + feePerUnit);         // fees included
+    var qty = qtyNet;
+    var notional = qty * entry;
+    var margin = notional / leverage;
+    var feeRoundTrip = qty * feePerUnit;
+    var lossPriceOnly = qty * dist;
+    var lossAtStop = lossPriceOnly + feeRoundTrip;         // == riskAmount
+
+    var requiredLeverage = notional / balance;             // leverage that exactly uses the balance as margin
+    var maxQtyByMargin = (balance * leverage) / entry;     // qty affordable with the chosen leverage
+    var marginPctOfBalance = margin / balance * 100;
+
+    out.ok = true;
+    out.side = side;
+    out.riskAmount = riskAmount;
+    out.dist = dist;
+    out.stopPct = stopPct;
+    out.qty = qty;
+    out.qtyGross = qtyGross;
+    out.notional = notional;
+    out.margin = margin;
+    out.marginPctOfBalance = marginPctOfBalance;
+    out.feeRoundTrip = feeRoundTrip;
+    out.lossPriceOnly = lossPriceOnly;
+    out.lossAtStop = lossAtStop;
+    out.requiredLeverage = requiredLeverage;
+    out.effectiveLeverage = notional / balance;
+    out.maxQtyByMargin = maxQtyByMargin;
+    out.marginShortfall = Math.max(0, margin - balance);
+    out.leverageShort = margin > balance + EPS;            // needs more leverage to fit the margin
+    out.tightStop = stopPct < 0.15;                        // <0.15% stop: fee & slippage dominate
+    // R multiples: profit targets expressed in stop distance
+    out.rTargets = [1, 1.5, 2, 3].map(function (r) {
+      return {
+        r: r,
+        price: side === 'long' ? entry + r * dist : entry - r * dist,
+        pnl: riskAmount * r
+      };
+    });
+    return out;
+  }
+
+  /* ------------------------------------------------------------------
+   * 2) DCA (average-down) + LIQUIDATION
+   *
+   *   avg      = SUM(qty_i * price_i) / SUM(qty_i)
+   *   liqLong  = avg * (1 - 1/L + mmr)
+   *   liqShort = avg * (1 + 1/L - mmr)
+   *   breakevenLong  = avg * (1 + f) / (1 - f)
+   *   breakevenShort = avg * (1 - f) / (1 + f)
+   *
+   * The liquidation formula assumes isolated margin with the position
+   * fully funded at avg/L and maintenance margin of mmr of notional.
+   * Cross margin moves the real trigger point (wallet-wide equity), so
+   * the output is a conservative reference, not an exchange guarantee.
+   * ------------------------------------------------------------------ */
+  function dcaPlan(o) {
+    var side = o.side === 'short' ? 'short' : 'long';
+    var qty0 = Math.max(0, num(o.qty0));
+    var avg0 = num(o.avg0);
+    var leverage = num(o.leverage, 1);
+    var mmr = num(o.mmrPct) / 100;
+    var feeRate = num(o.feePct) / 100;
+    var adds = Array.isArray(o.adds) ? o.adds : [];
+
+    var out = { ok: false, errors: [], side: side, adds: [] };
+    if (!pos(avg0)) out.errors.push('avg0');
+    if (!pos(leverage)) out.errors.push('leverage');
+    if (qty0 <= 0 && adds.length === 0) out.errors.push('qty0');
+    if (mmr < 0 || mmr >= 1) out.errors.push('mmr');
+    if (out.errors.length) return out;
+
+    function liq(avg, lev, m) {
+      if (!pos(avg) || !pos(lev)) return NaN;
+      var raw = side === 'long' ? avg * (1 - 1 / lev + m) : avg * (1 + 1 / lev - m);
+      if (!isFinite(raw) || raw <= 0) return NaN;             // would be liquidated at/above entry
+      var crossed = side === 'long' ? raw >= avg : raw <= avg;
+      return crossed ? NaN : raw;
+    }
+
+    var sumQty = qty0;
+    var sumCost = qty0 * avg0;
+    adds.forEach(function (a) {
+      var p = num(a.price), q = num(a.qty);
+      var row = { price: p, qty: q, notional: p * q, valid: pos(p) && pos(q) };
+      if (row.valid) { sumQty += q; sumCost += p * q; }
+      out.adds.push(row);
+    });
+
+    var avg = sumQty > 0 ? sumCost / sumQty : NaN;
+    var avgBefore = qty0 > 0 ? avg0 : NaN;
+    var liqAfter = liq(avg, leverage, mmr);
+    var liqBefore = qty0 > 0 ? liq(avg0, leverage, mmr) : NaN;
+    var be = side === 'long' ? avg * (1 + feeRate) / (1 - feeRate)
+                             : avg * (1 - feeRate) / (1 + feeRate);
+
+    out.ok = true;
+    out.qty0 = qty0;
+    out.avg0 = avg0;
+    out.addedQty = sumQty - qty0;
+    out.totalQty = sumQty;
+    out.totalNotional = sumCost;
+    out.avg = avg;
+    out.avgBefore = avgBefore;
+    out.avgShift = pos(avgBefore) ? (avg - avgBefore) / avgBefore * 100 : NaN;
+    out.avgShiftFavorable = pos(avgBefore)
+      ? (side === 'long' ? avg < avgBefore : avg > avgBefore)
+      : false;
+    out.liq = liqAfter;
+    out.liqBefore = liqBefore;
+    out.liqDistancePct = pos(liqAfter) ? Math.abs(avg - liqAfter) / avg * 100 : NaN;
+    out.breakeven = be;
+    out.breakevenDistancePct = Math.abs(be - avg) / avg * 100;
+    out.margin = sumQty > 0 ? (avg * sumQty) / leverage : NaN;
+    out.liqImpossible = !pos(liqAfter);
+    out.liqWarning = pos(leverage) && (1 / leverage) <= mmr;
+    out.liqMovePct = pos(liqAfter) ? Math.abs(avg - liqAfter) / avg * 100 : NaN;
+    return out;
+  }
+
+  /* ------------------------------------------------------------------
+   * 3) COMPOUNDING
+   *   compound: B = P0 * (1 + d)^n
+   *   simple  : B = P0 * (1 + d * n)
+   *   required daily rate for a target: d = (T/P0)^(1/n) - 1
+   *   doubling time: n = ln(2) / ln(1 + d)
+   * ------------------------------------------------------------------ */
+  function compound(o) {
+    var start = num(o.start);
+    var dailyPct = num(o.dailyPct);
+    var days = Math.floor(num(o.days));
+    var mode = o.mode === 'simple' ? 'simple' : 'compound';
+    var out = { ok: false, errors: [] };
+    if (!pos(start)) out.errors.push('start');
+    if (!isFinite(dailyPct)) out.errors.push('dailyPct');
+    if (days < 1) out.errors.push('days');
+    if (out.errors.length) return out;
+
+    var d = dailyPct / 100;
+    var balance = mode === 'simple' ? start * (1 + d * Math.min(days, 1e6))
+                                    : start * Math.pow(1 + d, days);
+    var peak = start, maxDD = 0;      // straight-line sanity path (no volatility modelled)
+    var path = [];
+    var steps = Math.min(days, 400);
+    var stride = Math.max(1, Math.round(days / steps));
+    for (var i = 0; i <= days; i += stride) {
+      var v = mode === 'simple' ? start * (1 + d * i) : start * Math.pow(1 + d, i);
+      path.push({ day: i, balance: v });
+      if (v > peak) peak = v;
+      var dd = (peak - v) / peak * 100;
+      if (dd > maxDD) maxDD = dd;
+    }
+    if (path.length === 0 || path[path.length - 1].day !== days) {
+      path.push({ day: days, balance: balance });
+    }
+    var perMonth = d > -1 ? Math.pow(1 + d, 21) - 1 : -1;   // 21 trading days
+
+    out.ok = true;
+    out.mode = mode;
+    out.start = start;
+    out.days = days;
+    out.dailyPct = dailyPct;
+    out.balance = balance;
+    out.profit = balance - start;
+    out.profitPct = (balance / start - 1) * 100;
+    out.multiple = balance / start;
+    out.path = path;
+    out.monthlyPct = perMonth * 100;
+    out.doubleDays = d > 0 ? Math.log(2) / Math.log(1 + d) : NaN;
+    out.halfDays = d < 0 ? Math.log(0.5) / Math.log(1 + d) : NaN;
+
+    if (pos(o.target) && days > 0) {
+      var target = num(o.target);
+      var req = Math.pow(target / start, 1 / days) - 1;
+      out.target = target;
+      out.targetDailyPct = req * 100;
+      out.targetReachable = isFinite(req) && req > -1;
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------------
+   * 4) R:R EXPECTANCY
+   *   E[R]        = p*avgWin - (1-p)*avgLoss
+   *   BE win rate = avgLoss / (avgWin + avgLoss)
+   *   profit factor = (p*avgWin) / ((1-p)*avgLoss)
+   *   Kelly       = p - (1-p) / (avgWin/avgLoss)
+   * ------------------------------------------------------------------ */
+  function expectancy(o) {
+    var winPct = num(o.winPct);
+    var avgWinR = num(o.avgWinR);
+    var avgLossR = num(o.avgLossR);
+    var riskPct = num(o.riskPct);
+    var trades = num(o.trades);
+    var balance = num(o.balance);
+    var out = { ok: false, errors: [] };
+    if (!(winPct >= 0 && winPct <= 100)) out.errors.push('winPct');
+    if (!pos(avgWinR)) out.errors.push('avgWinR');
+    if (!pos(avgLossR)) out.errors.push('avgLossR');
+    if (!pos(riskPct) || riskPct >= 100) out.errors.push('riskPct');
+    if (out.errors.length) return out;
+
+    var p = winPct / 100;
+    var q = 1 - p;
+    var expR = p * avgWinR - q * avgLossR;
+    var beWin = avgLossR / (avgWinR + avgLossR) * 100;
+    var pf = q > 0 ? (p * avgWinR) / (q * avgLossR) : Infinity;
+    var rr = avgWinR / avgLossR;
+    var kelly = p - q / rr;
+    var perTradePct = expR * riskPct;
+    var monthlyPct = perTradePct * trades;                       // linear
+    var monthlyComp = Math.pow(1 + perTradePct / 100, trades) - 1; // reinvested
+    var endLinear = balance > 0 ? balance * (1 + monthlyPct / 100) : NaN;
+    var endCompound = balance > 0 ? balance * Math.pow(1 + perTradePct / 100, trades) : NaN;
+    var maxWinStreak = 1 - Math.pow(q, Math.max(1, Math.round(trades * p) || 1));
+
+    out.ok = true;
+    out.winPct = winPct;
+    out.p = p;
+    out.avgWinR = avgWinR;
+    out.avgLossR = avgLossR;
+    out.rr = rr;
+    out.expR = expR;
+    out.beWin = beWin;
+    out.pf = pf;
+    out.kelly = kelly;
+    out.riskPct = riskPct;
+    out.perTradePct = perTradePct;
+    out.monthlyPct = monthlyPct;
+    out.monthlyCompPct = monthlyComp * 100;
+    out.trades = trades;
+    out.edge = expR > 0;
+    out.beMarginPct = winPct - beWin;         // how far above break-even
+    out.endLinear = endLinear;
+    out.endCompound = endCompound;
+    out.perTradeLoss = riskPct * avgLossR;    // % of account per losing trade
+    out.monthlyLossPct = riskPct * avgLossR * Math.max(1, trades * q);
+    // expected no. of R gained over the sample
+    out.totalR = expR * trades;
+    return out;
+  }
+
+  /* ------------------------------------------------------------------
+   * 5) LEVERAGE RISK MATRIX
+   * For a given price move and leverage: ROE = move% * leverage.
+   * Liquidation when move% >= 1/L - mmr (approx., isolated margin).
+   * ------------------------------------------------------------------ */
+  function leverageMatrix(o) {
+    var moves = Array.isArray(o.moves) ? o.moves : [-1, -2, -3, -5, -10, -20];
+    var levs = Array.isArray(o.levs) ? o.levs : [3, 5, 10, 20, 50];
+    var mmr = num(o.mmrPct) / 100;
+    var rows = moves.map(function (m) {
+      return {
+        move: m,
+        cells: levs.map(function (L) {
+          var roe = m * L;
+          var liqAt = (1 / L - mmr) * 100;      // adverse move that wipes the margin
+          return {
+            leverage: L,
+            roe: roe,
+            liquidated: Math.abs(m) >= liqAt && m < 0,
+            liqAt: liqAt
+          };
+        })
+      };
+    });
+    return { levs: levs, moves: moves, rows: rows, mmrPct: num(o.mmrPct) };
+  }
+
+  /* ------------------------------------------------------------------
+   * 6) JOURNAL / TRADE STATS (used by the Pro build)
+   * ------------------------------------------------------------------ */
+  function tradeStats(trades) {
+    trades = Array.isArray(trades) ? trades : [];
+    var closed = trades.filter(function (t) { return t && t.status === 'closed' && isFinite(t.pnl); });
+    var wins = closed.filter(function (t) { return t.pnl > 0; });
+    var losses = closed.filter(function (t) { return t.pnl < 0; });
+    var grossWin = wins.reduce(function (s, t) { return s + t.pnl; }, 0);
+    var grossLoss = Math.abs(losses.reduce(function (s, t) { return s + t.pnl; }, 0));
+    var pnl = closed.reduce(function (s, t) { return s + t.pnl; }, 0);
+    var rs = closed.map(function (t) { return num(t.rMultiple); }).filter(function (v) { return isFinite(v); });
+    var avgR = rs.length ? rs.reduce(function (a, b) { return a + b; }, 0) / rs.length : NaN;
+    var winR = closed.filter(function (t) { return t.pnl > 0 && isFinite(t.rMultiple); })
+      .map(function (t) { return t.rMultiple; });
+    var lossR = closed.filter(function (t) { return t.pnl < 0 && isFinite(t.rMultiple); })
+      .map(function (t) { return Math.abs(t.rMultiple); });
+    function avg(a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : NaN; }
+    var eq = [], run = 0;
+    closed.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); })
+      .forEach(function (t) { run += t.pnl; eq.push({ date: t.date, equity: run, pnl: t.pnl, symbol: t.symbol }); });
+    var peak = 0, maxDD = 0;
+    eq.forEach(function (p) { if (p.equity > peak) peak = p.equity; var dd = peak - p.equity; if (dd > maxDD) maxDD = dd; });
+    var bySymbol = {};
+    closed.forEach(function (t) {
+      var k = t.symbol || '—';
+      bySymbol[k] = bySymbol[k] || { symbol: k, n: 0, pnl: 0, wins: 0 };
+      bySymbol[k].n++; bySymbol[k].pnl += t.pnl; if (t.pnl > 0) bySymbol[k].wins++;
+    });
+    return {
+      count: closed.length,
+      wins: wins.length,
+      losses: losses.length,
+      winRate: closed.length ? wins.length / closed.length * 100 : NaN,
+      pnl: pnl,
+      grossWin: grossWin,
+      grossLoss: grossLoss,
+      profitFactor: grossLoss > 0 ? grossWin / grossLoss : (grossWin > 0 ? Infinity : NaN),
+      avgWin: avg(wins.map(function (t) { return t.pnl; })),
+      avgLoss: avg(losses.map(function (t) { return t.pnl; })),
+      best: closed.length ? Math.max.apply(null, closed.map(function (t) { return t.pnl; })) : NaN,
+      worst: closed.length ? Math.min.apply(null, closed.map(function (t) { return t.pnl; })) : NaN,
+      avgR: avgR,
+      avgWinR: avg(winR),
+      avgLossR: avg(lossR),
+      expectancyR: closed.length && isFinite(avgR) ? avgR : NaN,
+      equity: eq,
+      maxDD: maxDD,
+      bySymbol: Object.keys(bySymbol).map(function (k) { return bySymbol[k]; })
+        .sort(function (a, b) { return b.pnl - a.pnl; }),
+      open: trades.filter(function (t) { return t && t.status !== 'closed'; }).length
+    };
+  }
+
+  var api = {
+    version: '1.0.0',
+    num: num,
+    positionSize: positionSize,
+    dcaPlan: dcaPlan,
+    compound: compound,
+    expectancy: expectancy,
+    leverageMatrix: leverageMatrix,
+    tradeStats: tradeStats
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.CalcCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+   * 링크 설정 — 창록님 제휴 링크가 정해지면 여기만 바꾸면 됩니다.
+   * ------------------------------------------------------------------ */
+  var LINKS = {
+    yt: 'https://www.youtube.com/@richsignal_kr',
+    tg: 'https://t.me/Mamastrr',
+    pro: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
+    proMonthly: 'https://ocruser.gumroad.com/l/pro-risk-suite-monthly',
+    orangex: 'https://www.xderi.pro/register?i=GJ4ATGS2',
+    echobit: 'https://www.echobit.com/m/register/KH4cmX'
+  };
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var C = window.CalcCore;
+
+  /* ================= i18n ================= */
+  var I18N = {
+    ko: {
+      brand: '선물 트레이더 계산기',
+      brandSub: 'by 리치시그널 · 무료 · 로그인 없음',
+      proStrip: '오프라인 매매일지 · CSV 내보내기 · R:R 트래커가 포함된 영문 Pro 워크벤치',
+      proLink: '자세히 보기 →',
+      proLifetimeCta: '평생 소장 $9 (정가 $19, 코드 LAUNCH9)',
+      h1a: '돈을 잃지 않는 계산,', h1b: '진입 전에 끝내세요.',
+      lede: '시드·리스크%·진입가·손절가만 넣으면 적정 수량과 청산가, 복리 목표, 기대값까지 한 번에. 설치도 회원가입도 없습니다.',
+      tab1: '포지션 사이징', tab2: '물타기·청산가', tab3: '복리 목표', tab4: '손익비·기대값',
+      p1Title: '포지션 사이징 & 손절 리스크', p1Hint: '손실을 먼저 정하고 수량을 역산',
+      fBalance: '계좌 잔고', fRisk: '1회 리스크', fLev: '레버리지', fEntry: '진입가', fStop: '손절가',
+      fFee: '수수료 (편도)', fQty0: '보유 수량', fAvg0: '평균 진입가', fMmr: '유지증거금률',
+      fAdds: '추가 진입 (물타기)', addRow: '+ 추가 진입 한 줄 더',
+      r1QtyLbl: '적정 수량', r1Risk: '최대 손실 (손절 시)', r1StopPct: '손절 거리',
+      r1Notional: '명목가 (포지션 크기)', r1Margin: '필요 증거금', r1EffLev: '실효 레버리지 (잔고 대비)',
+      r1Fee: '수수료 (왕복)', r1Targets: '목표가 (R 배수)', r1TargetsHint: '손절폭 1R 기준',
+      thR: 'R', thPrice: '목표가', thPnl: '손익', thMove: '가격 변동',
+      p2Title: '물타기 평단 & 청산가', p2Hint: '추가 매수 후 청산 위험',
+      long: '롱 (Long)', short: '숏 (Short)',
+      r2AvgLbl: '새 평균 진입가', r2Liq: '청산가 (추가 후)', r2LiqBefore: '청산가 (추가 전)',
+      r2LiqDist: '청산까지 여유', r2Be: '손익분기 (수수료 포함)', r2TotQty: '총 수량',
+      r2AddQty: '추가 수량', r2Notional: '총 명목가 / 필요 증거금', r2Mx: '레버리지 리스크 (ROE)',
+      r2MxNote: '청산은 대략 (1/레버리지 − 유지증거금률) 만큼 불리하게 움직일 때 발생합니다. 교차 마진이면 지갑 전체 잔고가 기준입니다.',
+      p3Title: '복리 수익 시뮬레이터', p3Hint: '목표까지 필요한 일 수익률',
+      fStart: '시작 자본', fDaily: '일 수익률', fDays: '기간 (매매일)', fTarget: '목표 금액 (선택)',
+      compound: '복리', simple: '단리',
+      r3EndLbl: '최종 잔고', r3Profit: '총 수익', r3Mult: '자본 배수', r3Month: '월 환산 (21일)',
+      r3Double: '2배까지', r3TargetDaily: '목표 달성에 필요한 일 수익률',
+      p4Title: '손익비 & 승률 기대값', p4Hint: '이 전략, 돌려도 남는가',
+      fWin: '승률', fAvgWin: '평균 수익', fAvgLoss: '평균 손실', fTrades: '월 매매 횟수',
+      r4ExpLbl: '1회 기대값', r4Be: '손익분기 승률', r4RR: '손익비 (R:R)', r4PF: '프로핏 팩터',
+      r4Kelly: '켈리 비중 (권장 최대)', r4Month: '월 기대 수익률 (단리)', r4MonthC: '월 기대 수익률 (복리)',
+      r4Total: '월 누적 기대값',
+      bYtT: '리치시그널 라이브', bYtD: '평일 09:30–18:30 실시간 시장 해설과 매매 리스크 점검', bYtA: '@richsignal_kr →',
+      bTgT: '제휴 혜택 안내', bTgD: '텔레그램 @Mamastrr 친구 추가 후 UID를 보내면 OrangeX·Echobit 수수료 할인과 이벤트 혜택을 안내합니다.', bTgA: '@Mamastrr →',
+      exLabel: '거래소 가입', exNote: '제휴 링크 · 수수료 혜택은 텔레그램 안내',
+      bProT: '오프라인 Pro 워크벤치', bProD: '매매일지·R:R 트래커·CSV 내보내기·리스크 플레이북 (단일 HTML, 설치 없음)', bProA: '평생 소장 $9 (정가 $19, 코드 LAUNCH9) →',
+      discT: '투자 조언이 아닙니다.',
+      discB: '이 계산기는 사용자가 입력한 값에 수식을 적용해 보여주는 도구입니다. 수익을 보장하지 않으며, 실제 청산가는 거래소의 마진 모드(교차/격리), 펀딩비, 수수료 티어, 유지증거금 구간에 따라 달라집니다. 모든 매매 판단과 손실의 책임은 본인에게 있습니다.',
+      footL: '© 2026 RichSignal · 무료 배포용', footTop: '맨 위로 ↑',
+      docTitle: '선물 트레이더 계산기 — 포지션 사이징·청산가·기대값 무료 계산',
+      docDesc: '포지션 사이징, 물타기 평단·청산가, 복리 목표, 손익비 기대값을 한 화면에서 계산하는 무료 선물 트레이딩 계산기. 설치·회원가입 없음.',
+      unitQty: '개', unitDays: '일', unitTrades: '회', unitNone: '—',
+      unitQtyS: '개', unitDaysS: '일', unitTradesS: '회',
+      qtySub: '진입 {e} · 손절 {s} · 리스크 {p}%',
+      warnMargin: '이 포지션의 증거금({m})이 잔고({b})를 넘습니다. 레버리지를 {l}x 이상으로 올리거나 수량을 줄이세요.',
+      warnTight: '손절폭이 0.15% 미만입니다. 수수료와 슬리피지가 손익을 지배하니 1R 폭을 넓히는 것을 권합니다.',
+      warnStopEq: '손절가와 진입가가 같습니다.',
+      warnInvalid: '입력값을 확인하세요.',
+      noteMarginOk: '증거금은 잔고의 {p}%를 씁니다. 실효 레버리지 {l}x.',
+      noteLoss: '손절 시 손실은 계좌의 {p}% ({a})로 고정됩니다. 수수료 포함 기준입니다.',
+      avgSub: '{q}개 · 총 명목 {n} · 평단 {d}',
+      avgUp: '평단 {d}% 상승 (물타기 효과)', avgDown: '평단 {d}% 하락 (물타기 효과)',
+      liqNone: '청산 없음', liqWarn: '이 레버리지에서는 유지증거금이 초기증거금을 넘어 청산가가 진입가 위(롱) 또는 아래(숏)에 형성됩니다. 레버리지를 낮추세요.',
+      noteLiq: '청산가 {l} · 평단에서 {d}% 여유. 교차 마진이면 지갑 잔고 전체가 버퍼가 됩니다.',
+      beNone: '—',
+      mxNote: '기준: 평단 {a}, 유지증거금 {m}%',
+      endSub: '{d}일 · 배수 {x}',
+      monthNone: '—',
+      targetNone: '목표 금액을 입력하세요',
+      targetOk: '일 {d}% 필요 (실제 입력 {a}%)',
+      targetHard: '이 기간 안에 도달하려면 일 {d}%가 필요합니다 — 재투자·복리 가정이며 낙관적입니다.',
+      expSub: '1회 리스크 {p}% 기준 = 계좌의 {e}%',
+      beLine: '승률이 {b}% 아래면 장기 기대값이 마이너스입니다. 현재 입력은 그보다 {m}%p 높습니다.',
+      beBad: '승률이 손익분기({b}%)보다 낮아 장기적으로 잃는 구조입니다.',
+      kellyBad: '켈리가 음수 — 이 조합은 리스크를 줄이거나 손익비를 키워야 합니다.',
+      totalLine: '{n}회 누적 기대값 {r}R · 단리 {p}% · 손실 1회는 계좌 {l}%',
+      f1: 'qty = risk ÷ (|entry − stop| + fee × (entry + stop))',
+      f3: 'B = P₀ × (1 + d)ⁿ',
+      f4: 'E[R] = p × W − (1 − p) × L'
+    },
+    en: {
+      brand: 'Futures Trader Calculator',
+      brandSub: 'by RichSignal · free · no sign-up',
+      proStrip: 'English Pro workbench with offline trade journal, CSV export and an R:R tracker',
+      proLink: 'See the Pro pack →',
+      proLifetimeCta: 'Lifetime $9 (was $19, code LAUNCH9)',
+      h1a: 'Do the math that keeps your money,', h1b: 'before you click Buy.',
+      lede: 'Enter balance, risk %, entry and stop — get position size, liquidation price, compounding targets and expectancy in one screen. No install, no account.',
+      tab1: 'Position sizing', tab2: 'DCA & liquidation', tab3: 'Compounding', tab4: 'R:R & expectancy',
+      p1Title: 'Position sizing & stop risk', p1Hint: 'Fix the loss first, back out the size',
+      fBalance: 'Account balance', fRisk: 'Risk per trade', fLev: 'Leverage', fEntry: 'Entry', fStop: 'Stop',
+      fFee: 'Fee (one side)', fQty0: 'Current size', fAvg0: 'Average entry', fMmr: 'Maintenance margin rate',
+      fAdds: 'Adds (average down)', addRow: '+ Add another entry',
+      r1QtyLbl: 'Position size', r1Risk: 'Max loss at stop', r1StopPct: 'Stop distance',
+      r1Notional: 'Notional exposure', r1Margin: 'Margin required', r1EffLev: 'Effective leverage (vs balance)',
+      r1Fee: 'Fees (round trip)', r1Targets: 'Targets in R', r1TargetsHint: '1R = stop distance',
+      thR: 'R', thPrice: 'Target', thPnl: 'P&L', thMove: 'Price move',
+      p2Title: 'Average down & liquidation', p2Hint: 'Risk after you add',
+      long: 'Long', short: 'Short',
+      r2AvgLbl: 'New average entry', r2Liq: 'Liquidation (after adds)', r2LiqBefore: 'Liquidation (before adds)',
+      r2LiqDist: 'Room to liquidation', r2Be: 'Break-even (incl. fees)', r2TotQty: 'Total size',
+      r2AddQty: 'Added size', r2Notional: 'Total notional / margin', r2Mx: 'Leverage risk (ROE)',
+      r2MxNote: 'Liquidation happens roughly when price moves against you by (1/leverage − maintenance rate). On cross margin the whole wallet is the buffer.',
+      p3Title: 'Compounding simulator', p3Hint: 'Daily return you actually need',
+      fStart: 'Starting capital', fDaily: 'Daily return', fDays: 'Period (trading days)', fTarget: 'Target amount (optional)',
+      compound: 'Compound', simple: 'Simple',
+      r3EndLbl: 'Final balance', r3Profit: 'Total profit', r3Mult: 'Multiple', r3Month: 'Per month (21d)',
+      r3Double: 'Time to double', r3TargetDaily: 'Daily return needed for target',
+      p4Title: 'R:R & expectancy', p4Hint: 'Does this strategy actually pay',
+      fWin: 'Win rate', fAvgWin: 'Average win', fAvgLoss: 'Average loss', fTrades: 'Trades per month',
+      r4ExpLbl: 'Expectancy per trade', r4Be: 'Break-even win rate', r4RR: 'Reward:risk', r4PF: 'Profit factor',
+      r4Kelly: 'Kelly fraction (max)', r4Month: 'Monthly expectancy (simple)', r4MonthC: 'Monthly expectancy (compounded)',
+      r4Total: 'Monthly total expectation',
+      bYtT: 'RichSignal live', bYtD: 'Weekdays 09:30–18:30 KST — live market reads and risk checks', bYtA: '@richsignal_kr →',
+      bTgT: 'Partner benefits', bTgD: 'Add @Mamastrr on Telegram and send your UID for OrangeX / Echobit fee discounts and event benefits.', bTgA: '@Mamastrr →',
+      exLabel: 'Exchange sign-up', exNote: 'affiliate links · fee benefits via Telegram',
+      bProT: 'Offline Pro workbench', bProD: 'Trade journal, R:R tracker, CSV export and a risk playbook — one HTML file, no install', bProA: 'Lifetime $9 (was $19, code LAUNCH9) →',
+      discT: 'Not investment advice.',
+      discB: 'This tool applies formulas to the numbers you type. It does not promise returns, and real liquidation prices depend on margin mode (cross/isolated), funding, fee tier and maintenance-margin brackets. Every trading decision and loss is yours.',
+      footL: '© 2026 RichSignal · free to share', footTop: 'Back to top ↑',
+      docTitle: 'Futures Trader Calculator — free position size, liquidation & expectancy',
+      docDesc: 'Free futures trading calculator: risk-first position sizing, DCA and liquidation price, compounding targets and expectancy. No sign-up, works offline.',
+      unitQty: 'qty', unitDays: 'days', unitTrades: 'trades', unitNone: '—',
+      unitQtyS: 'qty', unitDaysS: 'days', unitTradesS: 'trades',
+      qtySub: 'entry {e} · stop {s} · risk {p}%',
+      warnMargin: 'Margin required ({m}) exceeds your balance ({b}). Raise leverage above {l}x or cut size.',
+      warnTight: 'Stop is under 0.15% wide — fees and slippage will dominate. Widen 1R.',
+      warnStopEq: 'Stop equals entry.',
+      warnInvalid: 'Check your inputs.',
+      noteMarginOk: 'Margin uses {p}% of the balance. Effective leverage {l}x.',
+      noteLoss: 'A stopped-out trade costs a fixed {p}% of the account ({a}), fees included.',
+      avgSub: '{q} qty · notional {n} · avg {d}',
+      avgUp: 'Average moved {d}% against you after adds', avgDown: 'Average improved {d}% after adds',
+      liqNone: 'No liquidation', liqWarn: 'At this leverage maintenance margin exceeds initial margin, so the liquidation price sits on the wrong side of entry. Lower the leverage.',
+      noteLiq: 'Liquidation {l} · {d}% of room from the average. On cross margin the whole wallet is the buffer.',
+      beNone: '—',
+      mxNote: 'Based on average {a}, maintenance {m}%',
+      endSub: '{d} days · {x}x',
+      monthNone: '—',
+      targetNone: 'Enter a target amount',
+      targetOk: 'needs {d}%/day (you entered {a}%)',
+      targetHard: 'Reaching it in this window needs {d}%/day — reinvested, and optimistic.',
+      expSub: 'at {p}% risk per trade = {e}% of the account',
+      beLine: 'Below a {b}% win rate the long-run expectancy is negative. Your input is {m}pp above it.',
+      beBad: 'Your win rate is under the {b}% break-even — this loses over time.',
+      kellyBad: 'Kelly is negative — cut risk or improve reward:risk.',
+      totalLine: '{n} trades → {r}R expected · {p}% simple · one loss costs {l}% of the account',
+      f1: 'qty = risk ÷ (|entry − stop| + fee × (entry + stop))',
+      f3: 'B = P₀ × (1 + d)ⁿ',
+      f4: 'E[R] = p × W − (1 − p) × L'
+    }
+  };
+  function resolveLang() {
+    if (window.__ftcLang === 'ko' || window.__ftcLang === 'en') return window.__ftcLang;
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (q) { q = String(q).toLowerCase().slice(0, 2); if (q === 'en' || q === 'ko') return q; }
+    var s = null;
+    try { s = localStorage.getItem('ftc-lang'); } catch (e) {}
+    if (s === 'en' || s === 'ko') return s;
+    var n = '';
+    try { n = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch (e) {}
+    return /^ko([-_]|$)/i.test(n) ? 'ko' : 'en';
+  }
+  var lang = resolveLang();
+  function t(k) { return (I18N[lang] && I18N[lang][k]) || (I18N.ko[k] || k); }
+  function applyI18n() {
+    document.documentElement.lang = lang;
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (I18N[lang] && I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    if (!document.getElementById('f1').dataset.locked) document.getElementById('f1').textContent = t('f1');
+    document.getElementById('f3').textContent = t('f3');
+    document.getElementById('f4').textContent = t('f4');
+    /* title & description follow the UI language (tab, bookmarks, shares) */
+    document.title = t('docTitle');
+    [['name', 'description', 'docDesc'], ['property', 'og:title', 'docTitle'],
+     ['property', 'og:description', 'docDesc']].forEach(function (m) {
+      var el = document.querySelector('meta[' + m[0] + '="' + m[1] + '"]');
+      if (el && I18N[lang] && I18N[lang][m[2]]) el.setAttribute('content', I18N[lang][m[2]]);
+    });
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute('content', lang === 'ko' ? 'ko_KR' : 'en_US');
+    document.getElementById('langLabel').textContent = (lang === 'ko') ? 'EN' : '한국어';
+    document.getElementById('langBtn').setAttribute('aria-label', (lang === 'ko') ? 'Switch to English' : '한국어로 전환');
+    renderAll();
+  }
+  function tmpl(s, map) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; });
+  }
+
+  /* ================= formatting ================= */
+  var sym = 'USDT';
+  function nf(v, d) {
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    var dec = d;
+    if (dec === undefined) {
+      var a = Math.abs(v);
+      dec = a >= 1000 ? 2 : a >= 1 ? 2 : a >= 0.01 ? 4 : 8;
+    }
+    return new Intl.NumberFormat(lang === 'ko' ? 'ko-KR' : 'en-US', {
+      minimumFractionDigits: dec, maximumFractionDigits: dec
+    }).format(v);
+  }
+  function money(v, d) { return (isFinite(v) ? nf(v, d) : '—') + ' ' + sym; }
+  function pct(v, d) { return (isFinite(v) ? nf(v, d === undefined ? 2 : d) : '—') + '%'; }
+  function signed(v, d, s) {
+    if (!isFinite(v)) return '—';
+    var t2 = nf(Math.abs(v), d);
+    return (v > 0 ? '+' : v < 0 ? '−' : '') + t2 + (s || '');
+  }
+  function qtyFmt(v) {
+    if (!isFinite(v)) return '—';
+    var a = Math.abs(v);
+    return nf(v, a >= 1000 ? 2 : a >= 1 ? 4 : a >= 0.001 ? 6 : 8);
+  }
+  function val(id) {
+    var el = document.getElementById(id);
+    if (!el) return 0;
+    var n = parseFloat(String(el.value).replace(/,/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function setText(id, txt, cls) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = txt;
+    if (cls !== undefined) el.className = cls;
+  }
+  function setWarn(id, msg) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.classList.add('on'); }
+    else { el.textContent = ''; el.classList.remove('on'); }
+  }
+
+  /* ================= tabs ================= */
+  var tabs = $$('.tab');
+  function selectTab(n) {
+    tabs.forEach(function (b) {
+      var on = b.id === 'tab-' + n;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      var p = document.getElementById('p-' + b.id.split('-')[1]);
+      if (p) p.hidden = !on;
+    });
+    if (n === 3) drawCurve();
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () { selectTab(b.id.replace('tab-', '')); });
+  });
+  $('#topLink').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ================= theme & links ================= */
+  var themeBtn = $('#themeBtn');
+  var savedTheme = localStorage.getItem('ftc-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+  themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('ftc-theme', next);
+    drawCurve();
+  });
+  $('#langBtn').addEventListener('click', function () {
+    /* this page is the English edition: keep one URL per language */
+    if (/\/en\/(index\.html)?$/.test(location.pathname)) {
+      location.href = (lang === 'ko' ? './' : '../') + '?lang=' + (lang === 'ko' ? 'en' : 'ko');
+      return;
+    }
+    lang = lang === 'ko' ? 'en' : 'ko';
+    try { localStorage.setItem('ftc-lang', lang); } catch (e) {}
+    window.__ftcLang = lang;
+    /* keep a ?lang= URL in step with the choice so a reload or a shared link matches the screen */
+    try {
+      if (new URLSearchParams(location.search).has('lang') && history.replaceState) {
+        var u = new URL(location.href);
+        u.searchParams.set('lang', lang);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) {}
+    applyI18n();
+  });
+  $$('[data-link]').forEach(function (a) {
+    var k = a.getAttribute('data-link');
+    if (LINKS[k]) a.href = LINKS[k];
+  });
+
+  /* ================= panel 1 ================= */
+  function render1() {
+    var r = C.positionSize({
+      balance: val('i-balance'), riskPct: val('i-risk'), entry: val('i-entry'),
+      stop: val('i-stop'), leverage: val('i-lev'), feePct: val('i-fee')
+    });
+    var rbody = document.getElementById('r1-rbody');
+    if (!r.ok) {
+      setText('r1-qty', '—', 'val');
+      setText('r1-qty-sub', t('warnInvalid'));
+      ['r1-risk', 'r1-stop', 'r1-notional', 'r1-margin', 'r1-efflev', 'r1-fee'].forEach(function (id) { setText(id, '—'); });
+      rbody.innerHTML = '';
+      setWarn('w1', r.errors.indexOf('stopEqualsEntry') >= 0 ? t('warnStopEq') : t('warnInvalid'));
+      return;
+    }
+    setText('r1-qty', qtyFmt(r.qty) + ' ' + t('unitQty'), 'val');
+    setText('r1-qty-sub', tmpl(t('qtySub'), {
+      e: nf(r.entry, 4), s: nf(r.stop, 4), p: nf(r.riskPct, 2)
+    }));
+    setText('r1-risk', money(-r.lossAtStop, 2), 'v down');
+    setText('r1-stop', pct(r.stopPct, 2) + ' · ' + (r.side === 'long' ? 'LONG' : 'SHORT'), 'v muted');
+    setText('r1-notional', money(r.notional, 2), 'v');
+    setText('r1-margin', money(r.margin, 2), 'v');
+    setText('r1-efflev', nf(r.effectiveLeverage, 2) + 'x', 'v muted');
+    setText('r1-fee', money(r.feeRoundTrip, 2), 'v muted');
+    setText('r1-note', tmpl(t('noteLoss'), { p: nf(r.riskPct, 2), a: money(r.riskAmount, 2) }) + ' ' +
+      tmpl(t('noteMarginOk'), { p: nf(r.marginPctOfBalance, 1), l: nf(r.effectiveLeverage, 2) }));
+
+    var warn = '';
+    if (r.leverageShort) warn = tmpl(t('warnMargin'), {
+      m: money(r.margin, 2), b: money(r.balance, 2), l: nf(Math.ceil(r.requiredLeverage * 100) / 100, 2)
+    });
+    else if (r.tightStop) warn = t('warnTight');
+    setWarn('w1', warn);
+
+    document.getElementById('f1').textContent = t('f1');
+    rbody.innerHTML = r.rTargets.map(function (x) {
+      return '<tr><td>' + x.r.toFixed(1) + 'R</td><td>' + nf(x.price, 4) + '</td><td class="pos">+' + nf(x.pnl, 2) + '</td></tr>';
+    }).join('');
+  }
+
+  /* ================= panel 2 ================= */
+  var side = 'long';
+  var adds = [{ price: 90, qty: 1 }];
+  function renderAdds() {
+    var box = document.getElementById('adds');
+    box.innerHTML = adds.map(function (a, i) {
+      return '<div class="add-row">' +
+        '<div class="inp"><input type="number" inputmode="decimal" step="any" min="0" data-add="price" data-i="' + i + '" value="' + a.price + '" aria-label="price"></div>' +
+        '<div class="inp"><input type="number" inputmode="decimal" step="any" min="0" data-add="qty" data-i="' + i + '" value="' + a.qty + '" aria-label="qty"></div>' +
+        '<button class="del" data-del="' + i + '" aria-label="remove">×</button>' +
+        '</div>';
+    }).join('');
+  }
+  document.getElementById('adds').addEventListener('input', function (e) {
+    var f = e.target.getAttribute('data-add');
+    if (!f) return;
+    var i = +e.target.getAttribute('data-i');
+    var n = parseFloat(e.target.value);
+    adds[i][f] = isFinite(n) ? n : 0;
+    render2();
+  });
+  document.getElementById('adds').addEventListener('click', function (e) {
+    var i = e.target.getAttribute('data-del');
+    if (i === null) return;
+    adds.splice(+i, 1);
+    renderAdds();
+    render2();
+  });
+  document.getElementById('addBtn').addEventListener('click', function () {
+    var last = adds[adds.length - 1] || { price: val('i-avg0') * 0.95 || 95, qty: 1 };
+    adds.push({ price: Math.round((last.price * 0.96 || 95) * 100) / 100, qty: last.qty || 1 });
+    renderAdds();
+    render2();
+  });
+  $$('#seg2 button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      side = b.getAttribute('data-side');
+      $$('#seg2 button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      render2();
+    });
+  });
+
+  function render2() {
+    var r = C.dcaPlan({
+      side: side, qty0: val('i-qty0'), avg0: val('i-avg0'), leverage: val('i-lev2'),
+      mmrPct: val('i-mmr'), feePct: val('i-fee2'), adds: adds
+    });
+    if (!r.ok) {
+      setText('r2-avg', '—', 'val');
+      setText('r2-avg-sub', t('warnInvalid'));
+      ['r2-liq', 'r2-liq-before', 'r2-liq-dist', 'r2-be', 'r2-qty', 'r2-addqty', 'r2-notional'].forEach(function (id) { setText(id, '—'); });
+      document.getElementById('mx-body').innerHTML = '';
+      setWarn('w2', t('warnInvalid'));
+      return;
+    }
+    setText('r2-avg', nf(r.avg, 4), 'val');
+    var shift = Math.abs(r.avgShift);
+    setText('r2-avg-sub', tmpl(t('avgSub'), {
+      q: qtyFmt(r.totalQty), n: money(r.totalNotional, 2), d: nf(r.avg, 4)
+    }) + (isFinite(r.avgShift) ? ' · ' + (r.avg < r.avgBefore ? '▼ ' : '▲ ') + nf(shift, 2) + '%' : ''));
+
+    var liqTxt = posNum(r.liq) ? nf(r.liq, 4) : t('liqNone');
+    setText('r2-liq', liqTxt, posNum(r.liq) ? 'v warn' : 'v muted');
+    setText('r2-liq-before', posNum(r.liqBefore) ? nf(r.liqBefore, 4) : t('liqNone'), 'v muted');
+    setText('r2-liq-dist', posNum(r.liq) ? pct(r.liqDistancePct, 2) : '—', posNum(r.liq) ? 'v' : 'v muted');
+    setText('r2-be', nf(r.breakeven, 4), 'v');
+    setText('r2-qty', qtyFmt(r.totalQty), 'v muted');
+    setText('r2-addqty', '+' + qtyFmt(r.addedQty), 'v muted');
+    setText('r2-notional', money(r.totalNotional, 2) + ' / ' + money(r.margin, 2), 'v sm');
+
+    var warn = '';
+    if (r.liqWarning) warn = t('liqWarn');
+    setWarn('w2', warn);
+    setText('r2-note', posNum(r.liq) ? tmpl(t('noteLiq'), { l: nf(r.liq, 4), d: nf(r.liqDistancePct, 2) }) : '');
+
+    // leverage matrix
+    var m = C.leverageMatrix({ mmrPct: val('i-mmr'), levs: [5, 10, 20, 50, 100] });
+    document.getElementById('mx-body').innerHTML = m.rows.map(function (row) {
+      return '<tr><td>' + nf(row.move, 0) + '%</td>' + row.cells.map(function (c) {
+        return '<td class="' + (c.liquidated ? 'liq' : c.roe >= 0 ? 'pos' : 'neg') + '">' +
+          (c.liquidated ? 'LIQ' : signed(c.roe, 0, '%')) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    setText('r2-mx-note', tmpl(t('mxNote'), { a: nf(r.avg, 2), m: nf(val('i-mmr'), 2) }));
+  }
+  function posNum(v) { return isFinite(v) && v > 0; }
+
+  /* ================= panel 3 ================= */
+  var mode3 = 'compound';
+  $$('#seg3 button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode3 = b.getAttribute('data-mode');
+      $$('#seg3 button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      render3();
+    });
+  });
+  var lastCurve = [];
+  function render3() {
+    var r = C.compound({
+      start: val('i-start'), dailyPct: val('i-daily'), days: val('i-days'),
+      mode: mode3, target: val('i-target')
+    });
+    if (!r.ok) {
+      setText('r3-end', '—', 'val');
+      setText('r3-end-sub', t('warnInvalid'));
+      ['r3-profit', 'r3-mult', 'r3-month', 'r3-double', 'r3-target-daily'].forEach(function (id) { setText(id, '—'); });
+      lastCurve = [];
+      setWarn('w3', t('warnInvalid'));
+      drawCurve();
+      return;
+    }
+    lastCurve = r.path;
+    setText('r3-end', money(r.balance, 2), 'val');
+    setText('r3-end-sub', tmpl(t('endSub'), { d: r.days, x: nf(r.multiple, 2) }));
+    setText('r3-profit', signed(r.profit, 2) + ' ' + sym + ' (' + signed(r.profitPct, 1, '%') + ')',
+      r.profit >= 0 ? 'v up' : 'v down');
+    setText('r3-mult', nf(r.multiple, 2) + 'x', 'v muted');
+    setText('r3-month', r.dailyPct > -100 ? signed(r.monthlyPct, 2, '%') : '—', r.monthlyPct >= 0 ? 'v' : 'v down');
+    setText('r3-double', isFinite(r.doubleDays) ? nf(Math.ceil(r.doubleDays), 0) + ' ' + t('unitDays') : (isFinite(r.halfDays) ? '−' + nf(Math.ceil(r.halfDays), 0) + ' ' + t('unitDays') : '—'), 'v muted');
+    if (r.target) {
+      setText('r3-target-daily', signed(r.targetDailyPct, 3, '%'), r.targetDailyPct > 0 ? 'v warn' : 'v');
+      setText('r3-note', tmpl(t('targetHard'), { d: nf(r.targetDailyPct, 3) }));
+    } else {
+      setText('r3-target-daily', t('targetNone'), 'v muted');
+      setText('r3-note', '');
+    }
+    setWarn('w3', r.dailyPct >= 5 ? (lang === 'ko'
+      ? '일 ' + nf(r.dailyPct, 1) + '%는 21일이면 ' + nf(r.monthlyPct, 0) + '%입니다. 실전에서는 낙폭과 심리가 먼저 무너지므로, 계획은 절반으로 잡는 편이 안전합니다.'
+      : 'At ' + nf(r.dailyPct, 1) + '%/day, 21 days is ' + nf(r.monthlyPct, 0) + '%. In practice drawdowns and psychology break first — plan for half.') : '');
+    document.getElementById('f3').textContent = mode3 === 'compound' ? t('f3') : (lang === 'ko' ? 'B = P₀ × (1 + d × n)' : 'B = P₀ × (1 + d × n)');
+    drawCurve();
+  }
+
+  function drawCurve() {
+    var cv = document.getElementById('c3');
+    if (!cv) return;
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth || 320, h = cv.clientHeight || 168;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    var ctx = cv.getContext ? cv.getContext('2d') : null;
+    if (!ctx) return;   // 캔버스 없는 환경(구형 브라우저·프린트 미리보기)에서도 계산은 그대로
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var pts = lastCurve;
+    var css = getComputedStyle(document.documentElement);
+    var up = css.getPropertyValue('--up').trim() || '#2ee6a8';
+    var line = css.getPropertyValue('--line').trim() || '#1e2836';
+    var t3 = css.getPropertyValue('--text-3').trim() || '#6b7d92';
+    var padL = 8, padR = 8, padT = 12, padB = 18;
+    if (!pts || pts.length < 2) {
+      ctx.fillStyle = t3; ctx.font = '11px ui-monospace, monospace';
+      ctx.fillText('—', w / 2 - 4, h / 2);
+      return;
+    }
+    var min = Math.min.apply(null, pts.map(function (p) { return p.balance; }));
+    var max = Math.max.apply(null, pts.map(function (p) { return p.balance; }));
+    if (max === min) { max = min + 1; }
+    var span = max - min;
+    min -= span * 0.08; max += span * 0.08;
+    var xs = function (i) { return padL + (w - padL - padR) * (i / (pts.length - 1)); };
+    var ys = function (v) { return padT + (h - padT - padB) * (1 - (v - min) / (max - min)); };
+
+    ctx.strokeStyle = line; ctx.lineWidth = 1;
+    for (var g = 0; g <= 3; g++) {
+      var yy = padT + (h - padT - padB) * g / 3;
+      ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w - padR, yy); ctx.stroke();
+    }
+    var grad = ctx.createLinearGradient(0, padT, 0, h - padB);
+    grad.addColorStop(0, 'rgba(46,230,168,.28)');
+    grad.addColorStop(1, 'rgba(46,230,168,0)');
+    ctx.beginPath();
+    pts.forEach(function (p, i) { i ? ctx.lineTo(xs(i), ys(p.balance)) : ctx.moveTo(xs(i), ys(p.balance)); });
+    ctx.lineTo(xs(pts.length - 1), h - padB);
+    ctx.lineTo(xs(0), h - padB);
+    ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+
+    ctx.beginPath();
+    pts.forEach(function (p, i) { i ? ctx.lineTo(xs(i), ys(p.balance)) : ctx.moveTo(xs(i), ys(p.balance)); });
+    ctx.strokeStyle = up; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+
+    ctx.fillStyle = t3; ctx.font = '10px ui-monospace, monospace';
+    ctx.fillText(nf(max, 0), padL + 2, padT + 9);
+    ctx.fillText(nf(min, 0), padL + 2, h - padB - 3);
+    ctx.textAlign = 'right';
+    ctx.fillText((lang === 'ko' ? 'D' : 'D') + pts[pts.length - 1].day, w - padR - 2, h - padB - 3);
+    ctx.textAlign = 'left';
+  }
+  window.addEventListener('resize', function () { drawCurve(); });
+
+  /* ================= panel 4 ================= */
+  function render4() {
+    var r = C.expectancy({
+      winPct: val('i-win'), avgWinR: val('i-avgwin'), avgLossR: val('i-avgloss'),
+      riskPct: val('i-risk4'), trades: val('i-trades'), balance: 1000
+    });
+    if (!r.ok) {
+      setText('r4-exp', '—', 'val');
+      setText('r4-exp-sub', t('warnInvalid'));
+      ['r4-be', 'r4-rr', 'r4-pf', 'r4-kelly', 'r4-month', 'r4-monthc', 'r4-total'].forEach(function (id) { setText(id, '—'); });
+      setWarn('w4', t('warnInvalid'));
+      return;
+    }
+    setText('r4-exp', signed(r.expR, 3, 'R'), 'val' + (r.edge ? '' : ' down'));
+    document.getElementById('r4-exp').style.color = r.edge ? '' : 'var(--down)';
+    setText('r4-exp-sub', tmpl(t('expSub'), { p: nf(r.riskPct, 2), e: signed(r.perTradePct, 3) }));
+    setText('r4-be', pct(r.beWin, 1), 'v');
+    setText('r4-rr', '1 : ' + nf(r.rr, 2), 'v muted');
+    setText('r4-pf', isFinite(r.pf) ? nf(r.pf, 2) : '∞', r.pf >= 1 ? 'v up' : 'v down');
+    setText('r4-kelly', r.kelly > 0 ? pct(r.kelly * 100, 1) : (lang === 'ko' ? '음수' : 'negative'), r.kelly > 0 ? 'v muted' : 'v down');
+    setText('r4-month', signed(r.monthlyPct, 2, '%'), r.monthlyPct >= 0 ? 'v up' : 'v down');
+    setText('r4-monthc', signed(r.monthlyCompPct, 2, '%'), r.monthlyCompPct >= 0 ? 'v up' : 'v down');
+    setText('r4-total', tmpl(t('totalLine'), {
+      n: nf(r.trades, 0), r: signed(r.totalR, 2), p: signed(r.monthlyPct, 2), l: nf(r.perTradeLoss, 2)
+    }), 'v sm');
+    setText('r4-note', r.edge
+      ? tmpl(t('beLine'), { b: nf(r.beWin, 1), m: signed(r.beMarginPct, 1) })
+      : tmpl(t('beBad'), { b: nf(r.beWin, 1) }));
+    setWarn('w4', r.kelly <= 0 ? t('kellyBad') : '');
+    document.getElementById('f4').textContent = t('f4');
+  }
+
+  /* ================= boot ================= */
+  function renderAll() { render1(); render2(); render3(); render4(); }
+  ['i-balance', 'i-risk', 'i-entry', 'i-stop', 'i-lev', 'i-fee'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render1);
+  });
+  ['i-qty0', 'i-avg0', 'i-lev2', 'i-mmr', 'i-fee2'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render2);
+  });
+  ['i-start', 'i-daily', 'i-days', 'i-target'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render3);
+  });
+  ['i-win', 'i-avgwin', 'i-avgloss', 'i-risk4', 'i-trades'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render4);
+  });
+
+  renderAdds();
+  applyI18n();
+  // URL hash: #pro, #tab2 등으로 바로 열기
+  var h = (location.hash || '').replace('#', '');
+  if (h === 'tab2' || h === 'tab3' || h === 'tab4') selectTab(h.slice(-1));
+  if (window.CalcCore && window.CalcCore.version) {
+    var meta = document.createElement('meta');
+    meta.name = 'generator';
+    meta.content = 'futures-calc v' + window.CalcCore.version;
+    document.head.appendChild(meta);
+  }
+})();
+</script>
+</body>
+</html>
