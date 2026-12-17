@@ -1250,8 +1250,8 @@
     });
     var ogl = document.querySelector('meta[property="og:locale"]');
     if (ogl) ogl.setAttribute('content', lang === 'ko' ? 'ko_KR' : 'en_US');
-    document.getElementById('langLabel').textContent = (lang === 'ko') ? 'EN' : '한국어';
-    document.getElementById('langBtn').setAttribute('aria-label', (lang === 'ko') ? 'Switch to English' : '한국어로 전환');
+    document.getElementById('langLabel').textContent = (lang === 'ko') ? 'EN' : 'KO';
+    document.getElementById('langBtn').setAttribute('aria-label', (lang === 'ko') ? 'Switch to English' : 'Switch to Korean');
     renderAll();
   }
   function tmpl(s, map) {
