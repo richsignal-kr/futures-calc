@@ -316,6 +316,7 @@
   .exline a { color: var(--text-2); text-decoration: none; border-bottom: 1px dotted var(--line); }
   .exline a:hover { color: var(--up); border-color: var(--up); }
   .exline .lbl { font-weight: 650; }
+  .exline a.tvlink { font-weight: 700; color: var(--text); border-bottom-color: var(--text-3); }
   .disclaimer { margin-top: 16px; font-size: 11px; color: var(--text-3); line-height: 1.6; }
   .disclaimer b { color: var(--text-2); }
   .footmeta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 10.5px; color: var(--text-3); }
@@ -641,6 +642,11 @@
       <span>·</span>
       <a data-link="echobit" target="_blank" rel="noopener sponsored">Echobit</a>
       <span class="sep" style="margin-left:auto" data-i18n="exNote">제휴 링크 · 수수료 혜택은 텔레그램 안내</span>
+    </div>
+
+    <div class="exline">
+      <a class="tvlink" data-link="tv" target="_blank" rel="noopener sponsored" data-i18n="tvCta">📊 차트·지지저항 확인: TradingView (첫 결제 $15 할인)</a>
+      <span class="sep" style="margin-left:auto" data-i18n="tvNote">제휴 링크 · TradingView 공식 혜택</span>
     </div>
 
     <p class="disclaimer">
@@ -1066,7 +1072,8 @@
     pro: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
     proMonthly: 'https://ocruser.gumroad.com/l/pro-risk-suite-monthly',
     orangex: 'https://www.xderi.pro/register?i=GJ4ATGS2',
-    echobit: 'https://www.echobit.com/m/register/KH4cmX'
+    echobit: 'https://www.echobit.com/m/register/KH4cmX',
+    tv: 'https://www.tradingview.com/?aff_id=1177915&source=FuturesCalc'
   };
 
   var $ = function (s) { return document.querySelector(s); };
@@ -1111,6 +1118,7 @@
       bYtT: '리치시그널 라이브', bYtD: '평일 09:30–18:30 실시간 시장 해설과 매매 리스크 점검', bYtA: '@richsignal_kr →',
       bTgT: '제휴 혜택 안내', bTgD: '텔레그램 @Mamastrr 친구 추가 후 UID를 보내면 OrangeX·Echobit 수수료 할인과 이벤트 혜택을 안내합니다.', bTgA: '@Mamastrr →',
       exLabel: '거래소 가입', exNote: '제휴 링크 · 수수료 혜택은 텔레그램 안내',
+      tvCta: '📊 차트·지지저항 확인: TradingView (첫 결제 $15 할인)', tvNote: '제휴 링크 · TradingView 공식 혜택',
       bProT: '오프라인 Pro 워크벤치', bProD: '매매일지·R:R 트래커·CSV 내보내기·리스크 플레이북 (단일 HTML, 설치 없음)', bProA: '평생 소장 $9 (정가 $19, 코드 LAUNCH9) →',
       discT: '투자 조언이 아닙니다.',
       discB: '이 계산기는 사용자가 입력한 값에 수식을 적용해 보여주는 도구입니다. 수익을 보장하지 않으며, 실제 청산가는 거래소의 마진 모드(교차/격리), 펀딩비, 수수료 티어, 유지증거금 구간에 따라 달라집니다. 모든 매매 판단과 손실의 책임은 본인에게 있습니다.',
@@ -1182,6 +1190,7 @@
       bYtT: 'RichSignal live', bYtD: 'Weekdays 09:30–18:30 KST — live market reads and risk checks', bYtA: '@richsignal_kr →',
       bTgT: 'Partner benefits', bTgD: 'Add @Mamastrr on Telegram and send your UID for OrangeX / Echobit fee discounts and event benefits.', bTgA: '@Mamastrr →',
       exLabel: 'Exchange sign-up', exNote: 'affiliate links · fee benefits via Telegram',
+      tvCta: '📊 Check charts & support/resistance: TradingView ($15 off first payment)', tvNote: 'affiliate link · official TradingView offer',
       bProT: 'Offline Pro workbench', bProD: 'Trade journal, R:R tracker, CSV export and a risk playbook — one HTML file, no install', bProA: 'Lifetime $9 (was $19, code LAUNCH9) →',
       discT: 'Not investment advice.',
       discB: 'This tool applies formulas to the numbers you type. It does not promise returns, and real liquidation prices depend on margin mode (cross/isolated), funding, fee tier and maintenance-margin brackets. Every trading decision and loss is yours.',
