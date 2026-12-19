@@ -132,40 +132,34 @@
 
   /* ---------- pro strip ---------- */
   .prostrip {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     border: 1px solid var(--line); border-radius: 12px;
-    background: linear-gradient(90deg, var(--accent-dim), transparent 70%);
-    padding: 9px 12px; margin-bottom: 12px; font-size: 12.5px; color: var(--text-2);
+    background: linear-gradient(90deg, var(--accent-dim), transparent 70%), var(--panel);
+    padding: 10px 12px; margin-bottom: 12px;
   }
-  .prostrip b { color: var(--text); }
-  .prostrip .tag {
-    font: 700 10px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
-    color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(110,168,255,.3);
+  .prostrip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+  .prostrip-copy {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+    flex: 1 1 300px; min-width: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.45;
+  }
+  .prostrip-badge {
+    font: 800 10px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(110,168,255,.35);
     padding: 4px 7px; border-radius: 6px;
   }
-  .prostrip a { color: var(--accent); text-decoration: none; font-weight: 700; white-space: nowrap; }
-  .prostrip a:hover { text-decoration: underline; }
-  .prostrip .sp { margin-left: auto; }
-  .prostrip .pbtns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .prostrip-timer {
+    font: 700 11.5px/1.2 var(--mono); color: var(--warn); background: var(--warn-dim);
+    border: 1px solid var(--line); padding: 3px 7px; border-radius: 6px; white-space: nowrap;
+  }
+  .prostrip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .prostrip a.pbtn {
-    font: 700 11.5px/1.15 var(--sans); padding: 6px 9px; border-radius: 8px;
-    border: 1px solid rgba(110,168,255,.4); background: var(--accent-dim); color: var(--accent);
+    font: 700 11.5px/1.25 var(--sans); padding: 7px 10px; border-radius: 8px; text-decoration: none;
+    border: 1px solid rgba(110,168,255,.45); background: var(--accent-dim); color: var(--accent);
+    white-space: normal; text-align: center;
   }
   .prostrip a.pbtn:hover { text-decoration: none; border-color: var(--accent); }
-  .prostrip a.pbtn.alt { background: transparent; border-color: var(--line); color: var(--text-2); }
-  .prostrip a.pbtn.alt:hover { border-color: var(--accent); color: var(--accent); }
+  .prostrip-sub { font-size: 11.5px; color: var(--text-3); text-decoration: underline; white-space: nowrap; }
+  .prostrip-sub:hover { color: var(--text); }
 
-
-  /* ---------- launch banner (12/18) ---------- */
-  .prostrip--launch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;box-sizing:border-box;max-width:100%}
-  .prostrip--launch .pl-txt{flex:1 1 280px;min-width:0}
-  .prostrip--launch .pl-h{font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
-  .prostrip--launch .pl-tag{display:inline-block;padding:2px 7px;border-radius:6px;background:rgba(110,168,255,.16);color:var(--accent);border:1px solid rgba(110,168,255,.35);font:700 11px/1 var(--sans);letter-spacing:.04em;margin-right:4px}
-  .prostrip--launch .pl-s{font-size:12px;line-height:1.3;opacity:.85;margin-top:2px;overflow-wrap:anywhere}
-  .prostrip--launch .pl-btns{display:flex;gap:8px;flex:0 1 auto;min-width:0}
-  .prostrip--launch .pbtn{flex:1 1 0;min-width:0;box-sizing:border-box;white-space:normal;text-align:center;min-height:40px;padding:8px 10px;font-size:13px;line-height:1.2;text-decoration:none;display:flex;align-items:center;justify-content:center}
-  .prostrip--launch .pl-trust{flex:1 1 100%;font-size:11px;opacity:.75;line-height:1.3}
-  @media(max-width:480px){.prostrip--launch .pl-btns{flex:1 1 100%}}
 
   /* ---------- hero ---------- */
   h1 { font-size: clamp(21px, 4.6vw, 30px); line-height: 1.22; margin: 6px 0 6px; letter-spacing: -.025em; font-weight: 850; }
@@ -294,7 +288,7 @@
 
   /* ---------- banner / footer ---------- */
   .footer { margin-top: 26px; }
-  .banner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .banner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 760px) { .banner-grid { grid-template-columns: 1fr; } }
   .bcard {
     display: block; text-decoration: none; color: inherit;
@@ -316,8 +310,52 @@
   .bcard .bbtn.alt { background: transparent; border-color: var(--line); color: var(--text-2); }
   .bcard .bbtn.alt:hover { color: var(--accent); border-color: var(--accent); }
   .bcard.bbit .bk { color: #f7931a; }
-  .bcard.bpro { border-color: rgba(110,168,255,.32); background: linear-gradient(150deg, var(--accent-dim), transparent 70%), var(--panel); cursor: default; }
+  .bcard.bpro {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px 20px; align-items: center;
+    border-color: rgba(110,168,255,.32); background: linear-gradient(150deg, var(--accent-dim), transparent 70%), var(--panel);
+    border-radius: var(--radius); padding: 20px; cursor: default;
+  }
   .bcard.bpro:hover { transform: none; border-color: rgba(110,168,255,.55); }
+  .bpro-eyebrow { font: 700 10px/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .bpro-title { margin: 0 0 8px; font-size: 18px; line-height: 1.35; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+  .bpro-desc { margin: 0 0 8px; font-size: 12.5px; line-height: 1.6; color: var(--text-2); }
+  .bpro-note { margin: 0; font-size: 11px; line-height: 1.5; color: var(--text-3); }
+  .bpro-cta { display: flex; flex-direction: column; gap: 9px; }
+  .bcard.bpro .bpro-cta .bbtn {
+    display: block; width: 100%; box-sizing: border-box; text-align: center; white-space: normal;
+    font: 800 12.5px/1.3 var(--sans); padding: 11px 12px; border-radius: 10px;
+    background: var(--accent); color: var(--panel); border: 1px solid transparent;
+  }
+  .bcard.bpro .bpro-cta .bbtn:hover { filter: brightness(1.06); }
+  .bpro-sublinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; font-size: 11.5px; color: var(--text-3); }
+  .bpro-sublinks a { color: var(--text-2); text-decoration: underline; }
+  .bpro-sublinks a:hover { color: var(--text); }
+
+  /* ---------- pro nudge (result-adjacent, G2 1) ---------- */
+  .pro-nudge {
+    margin-top: 12px; padding: 10px 12px;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-dim);
+    border-radius: 8px;
+    font-size: 12px; line-height: 1.55; color: var(--text-2);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+  }
+  .pro-nudge strong { color: var(--text); font-weight: 700; }
+  .pro-nudge-link { color: var(--accent); font-weight: 700; text-decoration: underline; white-space: nowrap; }
+  .pro-nudge-link:hover { opacity: .85; }
+
+  /* ---------- pro section: comparison table + bottom card (G2 3) ---------- */
+  .pro-section { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .cmp-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; overflow-x: auto; box-shadow: var(--shadow); }
+  .cmp-title { margin: 0 0 12px; font-size: 14px; font-weight: 750; color: var(--text); letter-spacing: -.01em; }
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 480px; }
+  .cmp-table th, .cmp-table td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; color: var(--text-2); vertical-align: top; }
+  .cmp-table th { font-size: 11px; color: var(--text-3); font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+  .cmp-table td:first-child { color: var(--text); font-weight: 600; }
+  .cmp-table .is-pro { color: var(--accent); font-weight: 600; }
+  .cmp-table .is-no { color: var(--text-3); }
+  .cmp-table tbody tr:last-child td { border-bottom: none; }
+  @media (max-width: 768px) { .bcard.bpro { grid-template-columns: 1fr; padding: 16px; } }
   .exline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px;
     font-size: 11.5px; color: var(--text-3); }
   .exline a { color: var(--text-2); text-decoration: none; border-bottom: 1px dotted var(--line); }
@@ -359,16 +397,21 @@
     </div>
   </div>
 
-  <div class="prostrip prostrip--launch">
-    <div class="pl-txt">
-      <div class="pl-h"><b class="pl-tag">PRO $9</b> <span data-i18n="bnHead">Pro workbench: $9 launch price (was $19)</span></div>
-      <div class="pl-s" data-i18n="bnSub">Offline journal · CSV export · R:R tracker. Calculators below stay free.</div>
+  <div class="prostrip" id="prostrip">
+    <div class="prostrip-inner">
+      <div class="prostrip-copy">
+        <span class="prostrip-badge">PRO</span>
+        <span data-i18n="strip_msg">Turn calculations into a trade log — Offline Journal, R:R Tracker &amp; CSV Export</span>
+        <span class="prostrip-timer" id="proTimer" aria-live="polite"></span>
+      </div>
+      <div class="prostrip-actions">
+        <a class="pbtn" data-pro-link="top_strip" data-pro-cta="strip"
+           href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=launch9"
+           target="_blank" rel="noopener" data-i18n="strip_cta_launch">Lifetime $9 (Reg. $19 · LAUNCH9) →</a>
+        <a class="prostrip-sub" href="https://ocruser.gumroad.com/l/pro-risk-suite-monthly?utm_source=futures_calc&amp;utm_medium=top_strip_sub&amp;utm_campaign=monthly"
+           target="_blank" rel="noopener" data-i18n="strip_sub">Or 7-day free trial ($9/mo)</a>
+      </div>
     </div>
-    <div class="pl-btns">
-      <a class="pbtn" href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9" data-link="pro" target="_blank" rel="noopener" data-i18n="bnGum">Get Pro $9 · Gumroad →</a>
-      <a class="pbtn alt" href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9" data-link="proWhop" target="_blank" rel="noopener" data-i18n="bnWhop">$9 · Whop (24-mo access)</a>
-    </div>
-    <div class="pl-trust" data-i18n="bnTrust">Free calculators: no sign-up · Pro journal runs offline</div>
   </div>
 
   <h1><span data-i18n="h1a">Do the math that keeps your money,</span> <span class="hl" data-i18n="h1b">before you click Buy.</span></h1>
@@ -434,6 +477,12 @@
           <div class="kv"><span class="k" data-i18n="r1Fee">Fees (round trip)</span><span class="v muted" id="r1-fee">—</span></div>
         </div>
         <div class="note" id="r1-note"></div>
+        <div class="pro-nudge">
+          <span data-i18n-html="nudge_pos_txt">Pre-trade math is done. Log your actual entry, stop-loss adherence, and outcome in the <strong>Offline Pro Journal</strong>.</span>
+          <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
+             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Lifetime Pro $9 (Reg. $19) →</a>
+        </div>
       </div>
       <div class="card">
         <div class="card-h"><h2 data-i18n="r1Targets">Targets in R</h2><span class="hint" data-i18n="r1TargetsHint">1R = stop distance</span></div>
@@ -504,6 +553,12 @@
           <div class="kv wide"><span class="k" data-i18n="r2Notional">Total notional / margin</span><span class="v sm" id="r2-notional">—</span></div>
         </div>
         <div class="note" id="r2-note"></div>
+        <div class="pro-nudge">
+          <span data-i18n-html="nudge_pos_txt">Pre-trade math is done. Log your actual entry, stop-loss adherence, and outcome in the <strong>Offline Pro Journal</strong>.</span>
+          <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
+             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Lifetime Pro $9 (Reg. $19) →</a>
+        </div>
       </div>
       <div class="card">
         <div class="card-h"><h2 data-i18n="r2Mx">Leverage risk (ROE)</h2><span class="hint" id="r2-mx-note">—</span></div>
@@ -564,6 +619,12 @@
         </div>
         <div class="chart-wrap"><canvas class="chart" id="c3"></canvas></div>
         <div class="note" id="r3-note"></div>
+        <div class="pro-nudge">
+          <span data-i18n-html="nudge_exp_txt">Simulations are just a baseline. Track your real win rate and R-multiple in the <strong>Pro Dashboard (CSV export)</strong>.</span>
+          <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
+             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Lifetime Pro $9 (Reg. $19) →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -617,22 +678,89 @@
           <div class="kv wide"><span class="k" data-i18n="r4Total">Monthly total expectation</span><span class="v sm" id="r4-total">—</span></div>
         </div>
         <div class="note" id="r4-note"></div>
+        <div class="pro-nudge">
+          <span data-i18n-html="nudge_exp_txt">Simulations are just a baseline. Track your real win rate and R-multiple in the <strong>Pro Dashboard (CSV export)</strong>.</span>
+          <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
+             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Lifetime Pro $9 (Reg. $19) →</a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ===================== FOOTER / BANNERS ===================== -->
   <footer class="footer">
-    <div class="banner-grid">
+    <!-- ===================== PRO SECTION (G2 3) ===================== -->
+    <section class="pro-section" aria-labelledby="proSectionTitle">
+      <div class="cmp-wrap">
+        <h3 class="cmp-title" data-i18n="cmp_title">Free calculator vs Pro Workbench</h3>
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th data-i18n="cmp_h_feat">Feature</th>
+              <th data-i18n="cmp_h_free">Free calculator</th>
+              <th class="is-pro" data-i18n="cmp_h_pro">Pro Workbench (single HTML)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="cmp_r1_f">Position sizing · DCA · compounding · expectancy</td>
+              <td data-i18n="cmp_r1_free">Unlimited</td>
+              <td class="is-pro" data-i18n="cmp_r1_pro">Unlimited</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r2_f">Offline trade journal (entry, stop, review)</td>
+              <td class="is-no">—</td>
+              <td class="is-pro" data-i18n="cmp_r2_pro">Included (saved locally on your device)</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r3_f">R-multiple tracker &amp; live win-rate / expectancy</td>
+              <td class="is-no">—</td>
+              <td class="is-pro" data-i18n="cmp_r3_pro">Included (auto-calculated dashboard)</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r4_f">CSV export of trade log</td>
+              <td class="is-no">—</td>
+              <td class="is-pro" data-i18n="cmp_r4_pro">Included (one-click Excel / Sheets)</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r5_f">Bonus checklists &amp; risk playbook</td>
+              <td class="is-no">—</td>
+              <td class="is-pro" data-i18n="cmp_r5_pro">Included</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r6_f">How it runs &amp; price</td>
+              <td data-i18n="cmp_r6_free">Free on the web (no login)</td>
+              <td class="is-pro" data-pro-price-cell data-i18n="cmp_r6_pro_launch">Lifetime $9 (Reg. $19 · LAUNCH9)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="bcard bpro">
-        <div class="bk">PRO WORKBENCH</div>
-        <div class="bt" data-i18n="bProT">Offline Pro workbench</div>
-        <div class="bd" data-i18n="bProD">Trade journal, R:R tracker, CSV export and a risk playbook — one HTML file, no install</div>
-        <div class="bbtns">
-          <a class="bbtn alt" href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9" data-link="pro" target="_blank" rel="noopener" data-i18n="bProA">Pro $9 · Gumroad (lifetime) →</a>
-          <a class="bbtn" href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9" data-link="proWhop" target="_blank" rel="noopener" data-i18n="bProB">$9 · Whop (24-mo access) →</a>
+        <div class="bpro-body">
+          <div class="bpro-eyebrow">OFFLINE PRO WORKBENCH · SINGLE HTML</div>
+          <h2 id="proSectionTitle" class="bpro-title" data-i18n="bpro_title">Don’t stop at the calculation — keep your own trade data</h2>
+          <p class="bpro-desc" data-i18n="bpro_desc">Offline trade journal · R-multiple tracker · expectancy / win-rate dashboard · CSV export · bonus checklists · risk playbook. A single HTML workbench you open on your own PC — no install, no sign-up.</p>
+          <p class="bpro-note" data-i18n="bpro_disclaimer">※ This tool is for trade logging and risk calculations only; it is not investment advice and does not guarantee returns.</p>
+        </div>
+        <div class="bpro-cta">
+          <a class="bbtn" data-pro-link="bottom_card" data-pro-cta="card"
+             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=bottom_card&amp;utm_campaign=launch9"
+             target="_blank" rel="noopener" data-i18n="bpro_cta_launch">Get Lifetime Pro — $9 (Reg. $19 · LAUNCH9) →</a>
+          <div class="bpro-sublinks">
+            <a data-pro-whop-link
+               href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=launch9"
+               target="_blank" rel="noopener" data-i18n="bpro_whop">Pay with Whop</a>
+            <span>·</span>
+            <a href="https://ocruser.gumroad.com/l/pro-risk-suite-monthly?utm_source=futures_calc&amp;utm_medium=bottom_card_sub&amp;utm_campaign=monthly"
+               target="_blank" rel="noopener" data-i18n="bpro_monthly">7-day free trial, then $9/mo</a>
+          </div>
         </div>
       </div>
+    </section>
+
+    <div class="banner-grid">
       <a class="bcard" data-link="yt" target="_blank" rel="noopener">
         <div class="bk">YOUTUBE · LIVE</div>
         <div class="bt" data-i18n="bYtT">RichSignal live</div>
@@ -1075,7 +1203,7 @@
   'use strict';
 
   /* ------------------------------------------------------------------
-   * 링크 설정 — 창록님 제휴 링크가 정해지면 여기만 바꾸면 됩니다.
+   * 링크 설정 — 제휴 링크는 여기에서 관리합니다.
    * ------------------------------------------------------------------ */
   var LINKS = {
     yt: 'https://www.youtube.com/@richsignal_kr',
@@ -1105,6 +1233,42 @@
       bnTrust: '무료 계산기는 가입 불필요 · Pro 일지는 오프라인 실행',
       proLink: '자세히 보기 →',
       proLifetimeCta: '평생 소장 $9 (정가 $19, 코드 LAUNCH9)',
+      /* G2 conversion patch */
+      strip_msg: '계산한 포지션, 기록과 복기까지 한 번에 — 오프라인 매매일지 · R:R 트래커 · CSV 내보내기',
+      strip_cta_launch: '평생 소장 $9 (정가 $19 · LAUNCH9) →',
+      strip_cta_regular: '평생 소장 $19 받기 →',
+      strip_sub: '또는 7일 무료체험 후 월 $9',
+      nudge_pos_txt: '진입 전 계산은 끝났습니다. 실제 매매 결과와 손절 준수 여부를 <strong>오프라인 Pro 매매일지</strong>에 기록해 보세요.',
+      nudge_exp_txt: '시뮬레이션은 이론값입니다. 내 실제 승률과 R-multiple을 <strong>Pro 대시보드(CSV 지원)</strong>로 확인해 보세요.',
+      nudge_gen_txt: '이 계산값은 창을 닫으면 사라집니다. 설치 없는 단일 HTML <strong>Pro 매매일지</strong>에 기록하고 복기하세요.',
+      nudge_cta_launch: '평생 소장 $9 (정가 $19) →',
+      nudge_cta_regular: '오프라인 Pro 보기 ($19) →',
+      cmp_title: '무료 계산기 vs Pro 워크벤치',
+      cmp_h_feat: '기능',
+      cmp_h_free: '무료 계산기',
+      cmp_h_pro: 'Pro 워크벤치 (단일 HTML)',
+      cmp_r1_f: '포지션 사이징 · 물타기 · 복리 · 기대값',
+      cmp_r1_free: '무제한 지원',
+      cmp_r1_pro: '무제한 지원',
+      cmp_r2_f: '오프라인 매매일지 (진입·손절·복기 기록)',
+      cmp_r2_pro: '지원 (내 기기 로컬 저장)',
+      cmp_r3_f: 'R-multiple 트래커 & 실전 승률/기대값',
+      cmp_r3_pro: '지원 (자동 집계 대시보드)',
+      cmp_r4_f: '매매 기록 CSV 내보내기',
+      cmp_r4_pro: '지원 (1클릭 엑셀·시트 연동)',
+      cmp_r5_f: '보너스 체크리스트 & 리스크 플레이북',
+      cmp_r5_pro: '포함',
+      cmp_r6_f: '이용 방식 및 비용',
+      cmp_r6_free: '웹 무료 (로그인 없음)',
+      cmp_r6_pro_launch: '평생 소장 $9 (정가 $19 · LAUNCH9)',
+      cmp_r6_pro_regular: '평생 소장 $19',
+      bpro_title: '계산에서 끝내지 말고, 내 매매 데이터로 남기세요',
+      bpro_desc: '오프라인 매매일지 · R-multiple 트래커 · 기대값/승률 대시보드 · CSV 내보내기 · 보너스 체크리스트 · 리스크 플레이북까지. 설치나 회원가입 없이 내 PC에서 바로 여는 단일 HTML 워크벤치입니다. (영문 UI 제공)',
+      bpro_disclaimer: '※ 본 도구는 매매 기록 및 리스크 계산 보조용이며, 투자 자문이나 수익을 보장하지 않습니다.',
+      bpro_cta_launch: '평생 소장 $9 받기 (정가 $19 · LAUNCH9) →',
+      bpro_cta_regular: '평생 소장 $19 받기 →',
+      bpro_whop: 'Whop으로 결제하기',
+      bpro_monthly: '7일 무료체험 후 월 $9',
       h1a: '돈을 잃지 않는 계산,', h1b: '진입 전에 끝내세요.',
       lede: '시드·리스크%·진입가·손절가만 넣으면 적정 수량과 청산가, 복리 목표, 기대값까지 한 번에. 설치도 회원가입도 없습니다.',
       tab1: '포지션 사이징', tab2: '물타기·청산가', tab3: '복리 목표', tab4: '손익비·기대값',
@@ -1182,6 +1346,42 @@
       bnTrust: 'Free calculators: no sign-up · Pro journal runs offline',
       proLink: 'See the Pro pack →',
       proLifetimeCta: 'Lifetime $9 (was $19, code LAUNCH9)',
+      /* G2 conversion patch */
+      strip_msg: 'Turn calculations into a trade log — Offline Journal, R:R Tracker & CSV Export',
+      strip_cta_launch: 'Lifetime $9 (Reg. $19 · LAUNCH9) →',
+      strip_cta_regular: 'Get Lifetime Pro — $19 →',
+      strip_sub: 'Or 7-day free trial ($9/mo)',
+      nudge_pos_txt: 'Pre-trade math is done. Log your actual entry, stop-loss adherence, and outcome in the <strong>Offline Pro Journal</strong>.',
+      nudge_exp_txt: 'Simulations are just a baseline. Track your real win rate and R-multiple in the <strong>Pro Dashboard (CSV export)</strong>.',
+      nudge_gen_txt: 'These numbers disappear when you close the tab. Save and review every trade in the single-file <strong>Pro Workbench</strong>.',
+      nudge_cta_launch: 'Lifetime Pro $9 (Reg. $19) →',
+      nudge_cta_regular: 'Explore Pro Workbench ($19) →',
+      cmp_title: 'Free calculator vs Pro Workbench',
+      cmp_h_feat: 'Feature',
+      cmp_h_free: 'Free calculator',
+      cmp_h_pro: 'Pro Workbench (single HTML)',
+      cmp_r1_f: 'Position sizing · DCA · compounding · expectancy',
+      cmp_r1_free: 'Unlimited',
+      cmp_r1_pro: 'Unlimited',
+      cmp_r2_f: 'Offline trade journal (entry, stop, review)',
+      cmp_r2_pro: 'Included (saved locally on your device)',
+      cmp_r3_f: 'R-multiple tracker & live win-rate / expectancy',
+      cmp_r3_pro: 'Included (auto-calculated dashboard)',
+      cmp_r4_f: 'CSV export of trade log',
+      cmp_r4_pro: 'Included (one-click Excel / Sheets)',
+      cmp_r5_f: 'Bonus checklists & risk playbook',
+      cmp_r5_pro: 'Included',
+      cmp_r6_f: 'How it runs & price',
+      cmp_r6_free: 'Free on the web (no login)',
+      cmp_r6_pro_launch: 'Lifetime $9 (Reg. $19 · LAUNCH9)',
+      cmp_r6_pro_regular: 'Lifetime Access $19',
+      bpro_title: 'Don’t stop at the calculation — keep your own trade data',
+      bpro_desc: 'Offline trade journal · R-multiple tracker · expectancy / win-rate dashboard · CSV export · bonus checklists · risk playbook. A single HTML workbench you open on your own PC — no install, no sign-up.',
+      bpro_disclaimer: '※ This tool is for trade logging and risk calculations only; it is not investment advice and does not guarantee returns.',
+      bpro_cta_launch: 'Get Lifetime Pro — $9 (Reg. $19 · LAUNCH9) →',
+      bpro_cta_regular: 'Get Lifetime Pro — $19 →',
+      bpro_whop: 'Pay with Whop',
+      bpro_monthly: '7-day free trial, then $9/mo',
       h1a: 'Do the math that keeps your money,', h1b: 'before you click Buy.',
       lede: 'Enter balance, risk %, entry and stop — get position size, liquidation price, compounding targets and expectancy in one screen. No install, no account.',
       tab1: 'Position sizing', tab2: 'DCA & liquidation', tab3: 'Compounding', tab4: 'R:R & expectancy',
@@ -1263,11 +1463,80 @@
   }
   var lang = resolveLang();
   function t(k) { return (I18N[lang] && I18N[lang][k]) || (I18N.ko[k] || k); }
+  /* ------------------------------------------------------------------
+   * Pro offer state (G2 5) — LAUNCH9 ($9) runs until 2026-12-20 18:24 UTC
+   * (2026-12-21 03:24 KST). After that every Pro link, label and the
+   * comparison-table price cell switch to the regular $19 offer.
+   * ------------------------------------------------------------------ */
+  var PRO_DEADLINE = Date.parse('2026-12-20T18:24:00Z'); // = 2026-12-21 03:24 KST
+  var PRO_UTM_SOURCE = 'futures_calc';
+  var PRO_LINK = {
+    gumroadLaunch: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
+    gumroadRegular: 'https://ocruser.gumroad.com/l/pro-risk-suite',
+    whopLaunch: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
+    whopRegular: 'https://whop.com/checkout/plan_kH48WBPCjXvfV'
+  };
+  function proIsLaunch() { return Date.now() < PRO_DEADLINE; }
+  function proUrl(base, medium, campaign) {
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    return base + sep + 'utm_source=' + PRO_UTM_SOURCE + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=' + campaign;
+  }
+  function applyProOffer() {
+    var launch = proIsLaunch();
+    var campaign = launch ? 'launch9' : 'regular19';
+    $$('[data-pro-link]').forEach(function (a) {
+      var medium = a.getAttribute('data-pro-link');
+      var cta = a.getAttribute('data-pro-cta');
+      a.href = proUrl(launch ? PRO_LINK.gumroadLaunch : PRO_LINK.gumroadRegular, medium, campaign);
+      var key = cta === 'strip' ? (launch ? 'strip_cta_launch' : 'strip_cta_regular')
+              : cta === 'card' ? (launch ? 'bpro_cta_launch' : 'bpro_cta_regular')
+              : (launch ? 'nudge_cta_launch' : 'nudge_cta_regular');
+      a.textContent = t(key);
+      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+    });
+    $$('[data-pro-whop-link]').forEach(function (a) {
+      a.href = proUrl(launch ? PRO_LINK.whopLaunch : PRO_LINK.whopRegular, 'bottom_card_whop', campaign);
+      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+    });
+    $$('[data-pro-price-cell]').forEach(function (el) {
+      el.textContent = t(launch ? 'cmp_r6_pro_launch' : 'cmp_r6_pro_regular');
+      el.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+    });
+    var timerEl = document.getElementById('proTimer');
+    if (timerEl && !launch) timerEl.style.display = 'none';
+  }
+  var countdownTimer = null;
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function updateCountdown() {
+    var timerEl = document.getElementById('proTimer');
+    var diff = PRO_DEADLINE - Date.now();
+    if (diff <= 0) {
+      if (timerEl) timerEl.style.display = 'none';
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      return false;
+    }
+    if (timerEl) {
+      timerEl.style.display = '';
+      var h = Math.floor(diff / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      timerEl.textContent = (lang === 'en' ? 'Ends in ' : '특가 마감 ') + pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+    }
+    return true;
+  }
+  function tickProOffer() {
+    if (updateCountdown()) return;   // still before the deadline
+    applyProOffer();                 // deadline just passed -> switch to $19
+  }
   function applyI18n() {
     document.documentElement.lang = lang;
     $$('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       if (I18N[lang] && I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    $$('[data-i18n-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-html');
+      if (I18N[lang] && I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
     });
     if (!document.getElementById('f1').dataset.locked) document.getElementById('f1').textContent = t('f1');
     document.getElementById('f3').textContent = t('f3');
@@ -1283,6 +1552,8 @@
     if (ogl) ogl.setAttribute('content', lang === 'ko' ? 'ko_KR' : 'en_US');
     document.getElementById('langLabel').textContent = (lang === 'ko') ? 'EN' : 'KO';
     document.getElementById('langBtn').setAttribute('aria-label', (lang === 'ko') ? 'Switch to English' : 'Switch to Korean');
+    applyProOffer();
+    updateCountdown();
     renderAll();
   }
   function tmpl(s, map) {
@@ -1663,6 +1934,7 @@
 
   renderAdds();
   applyI18n();
+  if (proIsLaunch()) countdownTimer = setInterval(tickProOffer, 1000);
   // URL hash: #pro, #tab2 등으로 바로 열기
   var h = (location.hash || '').replace('#', '');
   if (h === 'tab2' || h === 'tab3' || h === 'tab4') selectTab(h.slice(-1));
