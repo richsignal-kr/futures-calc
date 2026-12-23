@@ -373,6 +373,13 @@
   .footmeta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 10.5px; color: var(--text-3); }
   .footmeta a { color: var(--text-2); text-decoration: none; }
   .footmeta a:hover { color: var(--up); }
+  .qtbadge { margin-top: 14px; }
+  .qtbadge a { display: inline-block; line-height: 0; border-radius: 8px; opacity: .94; transition: opacity .15s ease; }
+  .qtbadge a:hover { opacity: 1; }
+  .qtbadge img { display: block; width: 180px; height: 54px; }
+  .qtbadge .qt-light { display: none; }
+  html[data-theme="light"] .qtbadge .qt-light { display: block; }
+  html[data-theme="light"] .qtbadge .qt-dark { display: none; }
 
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .flash { animation: flash .5s ease; }
@@ -798,6 +805,12 @@
       <b data-i18n="discT">Not investment advice.</b>
       <span data-i18n="discB">This tool applies formulas to the numbers you type. It does not promise returns, and real liquidation prices depend on margin mode (cross/isolated), funding, fee tier and maintenance-margin brackets. Every trading decision and loss is yours.</span>
     </p>
+    <div class="qtbadge">
+      <a href="https://www.quicktoolz.com/products/richsignal-futures-trader-calculator" target="_blank" rel="noopener">
+        <img class="qt-dark" src="https://www.quicktoolz.com/badges/featured-dark.svg" alt="Featured on QuickToolz" width="180" height="54" loading="lazy" />
+        <img class="qt-light" src="https://www.quicktoolz.com/badges/featured-light.svg" alt="Featured on QuickToolz" width="180" height="54" loading="lazy" />
+      </a>
+    </div>
     <div class="footmeta">
       <span data-i18n="footL">© 2026 RichSignal · free to share</span>
       <span><a href="#" id="topLink" data-i18n="footTop">Back to top ↑</a></span>
