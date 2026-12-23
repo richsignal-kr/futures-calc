@@ -381,6 +381,32 @@
   html[data-theme="light"] .qtbadge .qt-light { display: block; }
   html[data-theme="light"] .qtbadge .qt-dark { display: none; }
 
+  /* ---------- deadline notice banner (Dec 26 / Dec 28) ---------- */
+  .dlbanner {
+    border: 1px solid var(--line); border-left: 3px solid var(--warn);
+    border-radius: 12px; background: var(--panel);
+    padding: 10px 12px; margin: 10px 0 12px;
+    font-size: 12px; color: var(--text-2); line-height: 1.5;
+  }
+  .dlbanner[hidden], .dlbanner-row[hidden] { display: none !important; }
+  .dlbanner-row { display: flex; align-items: baseline; gap: 8px; }
+  .dlbanner-row + .dlbanner-row { margin-top: 5px; }
+  .dlbanner-tag {
+    flex: none; min-width: 46px; text-align: center;
+    font: 800 10.5px/1.6 var(--mono); letter-spacing: .02em;
+    color: var(--warn); background: var(--warn-dim);
+    border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
+  }
+  .dlbanner-txt { margin: 0; flex: 1; min-width: 0; }
+  .dlbanner-fine {
+    margin: 7px 0 0; padding-top: 6px; border-top: 1px solid var(--line-soft);
+    font-size: 10.5px; color: var(--text-3); line-height: 1.45;
+  }
+  @media (max-width: 480px) {
+    .dlbanner { font-size: 11.5px; padding: 9px 10px; }
+    .dlbanner-tag { min-width: 40px; font-size: 10px; }
+  }
+
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .flash { animation: flash .5s ease; }
   @keyframes flash { 0% { background: var(--up-dim); } 100% { background: transparent; } }
@@ -389,6 +415,18 @@
 </head>
 <body>
 <div class="wrap">
+
+  <div class="dlbanner" id="dlbanner" role="note" aria-label="Limited-time deadline notice">
+    <div class="dlbanner-row" id="dlb1226">
+      <span class="dlbanner-tag">12/26</span>
+      <p class="dlbanner-txt" data-i18n="dlb_1226">Ends Dec 26, 2026 at 23:59 KST (14:59 UTC). The RichSignal Risk Suite + Trading Journal Bundle is $24.99 (regular total $48), with 24-month access to each tool, 5 summary tables and a 7-day refund. The Trading Journal Excel is $18.85 with code LAUNCH, down from $29, until the same time.</p>
+    </div>
+    <div class="dlbanner-row" id="dlb1228">
+      <span class="dlbanner-tag">12/28</span>
+      <p class="dlbanner-txt" data-i18n="dlb_1228">Ends Dec 28, 2026 at 23:59 KST (14:59 UTC). Pro Risk Suite is $9 with code LAUNCH9, down from $19, with 24-month access including v1.x updates and a 7-day refund. One-time payment, with no subscription and no auto-renewal after purchase.</p>
+    </div>
+    <p class="dlbanner-fine" data-i18n="dlb_fine">Educational tool only. Not investment or financial advice. No returns are guaranteed.</p>
+  </div>
 
   <div class="topbar">
     <div class="brand">
@@ -1257,6 +1295,9 @@
       strip_cta_launch: 'Pro Risk Suite 24개월 접근 $9 (정가 $19 · LAUNCH9) →',
       strip_cta_regular: 'Pro Risk Suite 24개월 접근 $19 →',
       strip_sub: '또는 7일 무료체험 후 월 $9',
+      dlb_1226: '2026년 12월 26일 23:59 KST(14:59 UTC) 마감. 번들은 정가 합 $48에서 $24.99, 각 24개월 접근·7일 환불입니다. 매매일지 Excel은 코드 LAUNCH로 $29에서 $18.85입니다.',
+      dlb_1228: '2026년 12월 28일 23:59 KST(14:59 UTC) 마감. Pro Risk Suite는 코드 LAUNCH9로 $19에서 $9, 24개월 접근(v1.x 업데이트 포함)·7일 환불, 일회성 결제입니다.',
+      dlb_fine: '㈜수오그룹 | 유사투자자문업 | 투자조언 아님 | 원금손실은 투자자 본인에게 귀속됩니다.',
       nudge_pos_txt: '진입 전 계산은 끝났습니다. 실제 매매 결과와 손절 준수 여부를 <strong>오프라인 Pro 매매일지</strong>에 기록해 보세요.',
       nudge_exp_txt: '시뮬레이션은 이론값입니다. 내 실제 승률과 R-multiple을 <strong>Pro 대시보드(CSV 지원)</strong>로 확인해 보세요.',
       nudge_gen_txt: '이 계산값은 창을 닫으면 사라집니다. 설치 없는 단일 HTML <strong>Pro 매매일지</strong>에 기록하고 복기하세요.',
@@ -1370,6 +1411,9 @@
       strip_cta_launch: 'Pro Risk Suite — 24-month access $9 (Reg. $19 · LAUNCH9) →',
       strip_cta_regular: 'Get Pro Risk Suite — 24-month access $19 →',
       strip_sub: 'Or 7-day free trial ($9/mo)',
+      dlb_1226: 'Ends Dec 26, 2026 at 23:59 KST (14:59 UTC). The RichSignal Risk Suite + Trading Journal Bundle is $24.99 (regular total $48), with 24-month access to each tool, 5 summary tables and a 7-day refund. The Trading Journal Excel is $18.85 with code LAUNCH, down from $29, until the same time.',
+      dlb_1228: 'Ends Dec 28, 2026 at 23:59 KST (14:59 UTC). Pro Risk Suite is $9 with code LAUNCH9, down from $19, with 24-month access including v1.x updates and a 7-day refund. One-time payment, with no subscription and no auto-renewal after purchase.',
+      dlb_fine: 'Educational tool only. Not investment or financial advice. No returns are guaranteed.',
       nudge_pos_txt: 'Pre-trade math is done. Log your actual entry, stop-loss adherence, and outcome in the <strong>Offline Pro Journal</strong>.',
       nudge_exp_txt: 'Simulations are just a baseline. Track your real win rate and R-multiple in the <strong>Pro Dashboard (CSV export)</strong>.',
       nudge_gen_txt: 'These numbers disappear when you close the tab. Save and review every trade in the single-file <strong>Pro Workbench</strong>.',
@@ -1543,7 +1587,26 @@
     }
     return true;
   }
+  /* Deadline notice banner — each row hides once its deadline passes.
+   * 12/26 23:59 KST = 2026-12-26 14:59 UTC / 12/28 23:59 KST = 2026-12-28 14:59 UTC. */
+  var DLB_DEADLINES = {
+    dlb1226: Date.parse('2026-12-26T14:59:00Z'),
+    dlb1228: Date.parse('2026-12-28T14:59:00Z')
+  };
+  function applyDeadlineBanner() {
+    var now = Date.now(), any = false;
+    Object.keys(DLB_DEADLINES).forEach(function (id) {
+      var row = document.getElementById(id);
+      if (!row) return;
+      var live = now < DLB_DEADLINES[id];
+      row.hidden = !live;
+      if (live) any = true;
+    });
+    var box = document.getElementById('dlbanner');
+    if (box) box.hidden = !any;
+  }
   function tickProOffer() {
+    applyDeadlineBanner();           // hide each banner row once its deadline has passed
     if (updateCountdown()) return;   // still before the deadline
     applyProOffer();                 // deadline just passed -> switch to $19
   }
@@ -1572,6 +1635,7 @@
     document.getElementById('langLabel').textContent = (lang === 'ko') ? 'EN' : 'KO';
     document.getElementById('langBtn').setAttribute('aria-label', (lang === 'ko') ? 'Switch to English' : 'Switch to Korean');
     applyProOffer();
+    applyDeadlineBanner();
     updateCountdown();
     renderAll();
   }
