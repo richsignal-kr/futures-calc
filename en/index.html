@@ -157,8 +157,7 @@
     white-space: normal; text-align: center;
   }
   .prostrip a.pbtn:hover { text-decoration: none; border-color: var(--accent); }
-  .prostrip-sub { font-size: 11.5px; color: var(--text-3); text-decoration: underline; white-space: nowrap; }
-  .prostrip-sub:hover { color: var(--text); }
+  .prostrip-sub { font-size: 11.5px; color: var(--text-3); white-space: normal; }
 
 
   /* ---------- hero ---------- */
@@ -417,10 +416,6 @@
 <div class="wrap">
 
   <div class="dlbanner" id="dlbanner" role="note" aria-label="Limited-time deadline notice">
-    <div class="dlbanner-row" id="dlb1226">
-      <span class="dlbanner-tag">12/26</span>
-      <p class="dlbanner-txt" data-i18n="dlb_1226">Ends Dec 26, 2026 at 23:59 KST (14:59 UTC). The RichSignal Risk Suite + Trading Journal Bundle is $24.99 (regular total $48), with 24-month access to each tool, 5 summary tables and a 7-day refund. The Trading Journal Excel is $18.85 with code LAUNCH, down from $29, until the same time.</p>
-    </div>
     <div class="dlbanner-row" id="dlb1228">
       <span class="dlbanner-tag">12/28</span>
       <p class="dlbanner-txt" data-i18n="dlb_1228">Ends Dec 28, 2026 at 23:59 KST (14:59 UTC). Pro Risk Suite is $9 with code LAUNCH9, down from $19, with 24-month access including v1.x updates and a 7-day refund. One-time payment, with no subscription and no auto-renewal after purchase.</p>
@@ -459,8 +454,7 @@
         <a class="pbtn" data-pro-link="top_strip" data-pro-cta="strip"
            href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=launch9"
            target="_blank" rel="noopener" data-i18n="strip_cta_launch">Pro Risk Suite — 24-month access $9 (Reg. $19 · LAUNCH9) →</a>
-        <a class="prostrip-sub" href="https://ocruser.gumroad.com/l/pro-risk-suite-monthly?utm_source=futures_calc&amp;utm_medium=top_strip_sub&amp;utm_campaign=monthly"
-           target="_blank" rel="noopener" data-i18n="strip_sub">Or 7-day free trial ($9/mo)</a>
+        <span class="prostrip-sub" data-i18n="pro_terms">One-time payment · no subscription · 24-month access · 7-day refund</span>
       </div>
     </div>
   </div>
@@ -804,8 +798,7 @@
                href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=launch9"
                target="_blank" rel="noopener" data-i18n="bpro_whop">Pay with Whop</a>
             <span>·</span>
-            <a href="https://ocruser.gumroad.com/l/pro-risk-suite-monthly?utm_source=futures_calc&amp;utm_medium=bottom_card_sub&amp;utm_campaign=monthly"
-               target="_blank" rel="noopener" data-i18n="bpro_monthly">7-day free trial, then $9/mo</a>
+            <span data-i18n="pro_terms">One-time payment · no subscription · 24-month access · 7-day refund</span>
           </div>
         </div>
       </div>
@@ -841,7 +834,7 @@
 
     <div class="exline">
       <span class="lbl" data-i18n="affLabel">Affiliate Program</span>
-      <span data-i18n="affNote">Earn 30% per sale, or 40% as a Whop member · no upfront cost</span>
+      <span data-i18n="affNote">Earn 30% per sale, or 40% as a Whop member · no upfront cost · 30-day attribution window · $10 minimum payout</span>
       <a href="https://whop.com/richsignal/affiliates" target="_blank" rel="noopener">whop.com/richsignal/affiliates →</a>
     </div>
 
@@ -1272,7 +1265,6 @@
     yt: 'https://www.youtube.com/@richsignal_kr',
     tg: 'https://t.me/Mamastrr',
     pro: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
-    proMonthly: 'https://ocruser.gumroad.com/l/pro-risk-suite-monthly',
     proWhop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
     orangex: 'https://www.xderi.pro/register?i=GJ4ATGS2',
     echobit: 'https://www.echobit.com/m/register/KH4cmX',
@@ -1300,9 +1292,8 @@
       strip_msg: '계산한 포지션, 기록과 복기까지 한 번에 — 오프라인 매매일지 · R:R 트래커 · CSV 내보내기',
       strip_cta_launch: 'Pro Risk Suite 24개월 접근 $9 (정가 $19 · LAUNCH9) →',
       strip_cta_regular: 'Pro Risk Suite 24개월 접근 $19 →',
-      strip_sub: '또는 7일 무료체험 후 월 $9',
-      dlb_1226: '2026년 12월 26일 23:59 KST(14:59 UTC) 마감. 번들은 정가 합 $48에서 $24.99, 각 24개월 접근·7일 환불입니다. 매매일지 Excel은 코드 LAUNCH로 $29에서 $18.85입니다.',
-      dlb_1228: '2026년 12월 28일 23:59 KST(14:59 UTC) 마감. Pro Risk Suite는 코드 LAUNCH9로 $19에서 $9, 24개월 접근(v1.x 업데이트 포함)·7일 환불, 일회성 결제입니다.',
+      pro_terms: '일회성 결제 · 구독 없음 · 24개월 접근 · 7일 환불',
+      dlb_1228: '2026년 12월 28일 23:59 KST(14:59 UTC) 마감. Pro Risk Suite는 코드 LAUNCH9로 $19에서 $9, 24개월 접근(v1.x 업데이트 포함)·7일 환불, 일회성 결제(구독·자동 갱신 없음)입니다.',
       dlb_fine: '㈜수오그룹 | 유사투자자문업 | 투자조언 아님 | 원금손실은 투자자 본인에게 귀속됩니다.',
       nudge_pos_txt: '진입 전 계산은 끝났습니다. 실제 매매 결과와 손절 준수 여부를 <strong>오프라인 Pro 매매일지</strong>에 기록해 보세요.',
       nudge_exp_txt: '시뮬레이션은 이론값입니다. 내 실제 승률과 R-multiple을 <strong>Pro 대시보드(CSV 지원)</strong>로 확인해 보세요.',
@@ -1334,7 +1325,6 @@
       bpro_cta_launch: 'Pro Risk Suite 24개월 접근 $9 받기 (정가 $19 · LAUNCH9) →',
       bpro_cta_regular: 'Pro Risk Suite 24개월 접근 $19 받기 →',
       bpro_whop: 'Whop으로 결제하기',
-      bpro_monthly: '7일 무료체험 후 월 $9',
       h1a: '돈을 잃지 않는 계산,', h1b: '진입 전에 끝내세요.',
       lede: '시드·리스크%·진입가·손절가만 넣으면 적정 수량과 청산가, 복리 목표, 기대값까지 한 번에. 설치도 회원가입도 없습니다.',
       tab1: '포지션 사이징', tab2: '물타기·청산가', tab3: '복리 목표', tab4: '손익비·기대값',
@@ -1366,7 +1356,7 @@
       bTgT: '제휴 혜택 안내', bTgD: '텔레그램 @Mamastrr 친구 추가 후 UID를 보내면 OrangeX·Echobit 수수료 할인과 이벤트 혜택을 안내합니다.', bTgA: '@Mamastrr →',
       exLabel: '거래소 가입', exNote: '제휴 링크 · 수수료 혜택은 텔레그램 안내',
       tvCta: '📊 차트·지지저항 확인: TradingView (첫 결제 $15 할인)', tvNote: '제휴 링크 · TradingView 공식 혜택',
-      affLabel: '제휴 프로그램', affNote: 'Whop에서 판매당 30% · Whop 멤버 40% 커미션 · 가입비 없음',
+      affLabel: '제휴 프로그램', affNote: 'Whop에서 판매당 30% · Whop 멤버 40% 커미션 · 가입비 없음 · 30일 어트리뷰션 기간 · 최소 지급액 $10',
       bProT: '오프라인 Pro 워크벤치', bProD: '매매일지·R:R 트래커·CSV 내보내기·리스크 플레이북 (단일 HTML, 설치 없음)', bProA: 'Pro $9 · Gumroad (24개월 접근) →', bProB: '$9 · Whop (24개월 접근) →',
       discT: '투자 조언이 아닙니다.',
       discB: '이 계산기는 사용자가 입력한 값에 수식을 적용해 보여주는 도구입니다. 수익을 보장하지 않으며, 실제 청산가는 거래소의 마진 모드(교차/격리), 펀딩비, 수수료 티어, 유지증거금 구간에 따라 달라집니다. 모든 매매 판단과 손실의 책임은 본인에게 있습니다.',
@@ -1417,8 +1407,7 @@
       strip_msg: 'Turn calculations into a trade log — Offline Journal, R:R Tracker & CSV Export',
       strip_cta_launch: 'Pro Risk Suite — 24-month access $9 (Reg. $19 · LAUNCH9) →',
       strip_cta_regular: 'Get Pro Risk Suite — 24-month access $19 →',
-      strip_sub: 'Or 7-day free trial ($9/mo)',
-      dlb_1226: 'Ends Dec 26, 2026 at 23:59 KST (14:59 UTC). The RichSignal Risk Suite + Trading Journal Bundle is $24.99 (regular total $48), with 24-month access to each tool, 5 summary tables and a 7-day refund. The Trading Journal Excel is $18.85 with code LAUNCH, down from $29, until the same time.',
+      pro_terms: 'One-time payment · no subscription · 24-month access · 7-day refund',
       dlb_1228: 'Ends Dec 28, 2026 at 23:59 KST (14:59 UTC). Pro Risk Suite is $9 with code LAUNCH9, down from $19, with 24-month access including v1.x updates and a 7-day refund. One-time payment, with no subscription and no auto-renewal after purchase.',
       dlb_fine: 'Educational tool only. Not investment or financial advice. No returns are guaranteed.',
       nudge_pos_txt: 'Pre-trade math is done. Log your actual entry, stop-loss adherence, and outcome in the <strong>Offline Pro Journal</strong>.',
@@ -1451,7 +1440,6 @@
       bpro_cta_launch: 'Get Pro Risk Suite — 24-month access $9 (Reg. $19 · LAUNCH9) →',
       bpro_cta_regular: 'Get Pro Risk Suite — 24-month access $19 →',
       bpro_whop: 'Pay with Whop',
-      bpro_monthly: '7-day free trial, then $9/mo',
       h1a: 'Do the math that keeps your money,', h1b: 'before you click Buy.',
       lede: 'Enter balance, risk %, entry and stop — get position size, liquidation price, compounding targets and expectancy in one screen. No install, no account.',
       tab1: 'Position sizing', tab2: 'DCA & liquidation', tab3: 'Compounding', tab4: 'R:R & expectancy',
@@ -1483,7 +1471,7 @@
       bTgT: 'Partner benefits', bTgD: 'Add @Mamastrr on Telegram and send your UID for OrangeX / Echobit fee discounts and event benefits.', bTgA: '@Mamastrr →',
       exLabel: 'Exchange sign-up', exNote: 'affiliate links · fee benefits via Telegram',
       tvCta: '📊 Check charts & support/resistance: TradingView ($15 off first payment)', tvNote: 'affiliate link · official TradingView offer',
-      affLabel: 'Affiliate Program', affNote: 'Earn 30% per sale, or 40% as a Whop member · no upfront cost',
+      affLabel: 'Affiliate Program', affNote: 'Earn 30% per sale, or 40% as a Whop member · no upfront cost · 30-day attribution window · $10 minimum payout',
       bProT: 'Offline Pro workbench', bProD: 'Trade journal, R:R tracker, CSV export and a risk playbook — one HTML file, no install', bProA: 'Pro $9 · Gumroad (24-month access) →', bProB: '$9 · Whop (24-mo access) →',
       discT: 'Not investment advice.',
       discB: 'This tool applies formulas to the numbers you type. It does not promise returns, and real liquidation prices depend on margin mode (cross/isolated), funding, fee tier and maintenance-margin brackets. Every trading decision and loss is yours.',
@@ -1595,10 +1583,9 @@
     }
     return true;
   }
-  /* Deadline notice banner — each row hides once its deadline passes.
-   * 12/26 23:59 KST = 2026-12-26 14:59 UTC / 12/28 23:59 KST = 2026-12-28 14:59 UTC. */
+  /* Deadline notice banner — the row hides once its deadline passes.
+   * 12/28 23:59 KST = 2026-12-28 14:59 UTC. (The 12/26 row was removed after it expired.) */
   var DLB_DEADLINES = {
-    dlb1226: Date.parse('2026-12-26T14:59:00Z'),
     dlb1228: Date.parse('2026-12-28T14:59:00Z')
   };
   function applyDeadlineBanner() {
