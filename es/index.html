@@ -1,0 +1,1986 @@
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>
+/* Localised page (/es/) — this URL always starts in its own language. */
+(function () {
+  window.__ftcLang = 'es';
+  document.documentElement.lang = 'es';
+})();
+</script>
+<title>Calculadora de Futuros - Tamaño de Posición y Riesgo</title>
+<meta name="description" content="Calculadora gratis de tamaño de posición para futuros: riesgo del stop, precio de liquidación, entrada promedio, riesgo:beneficio y expectativa. Sin registro.">
+<link rel="canonical" href="https://richsignal-kr.github.io/futures-calc/es/">
+<link rel="alternate" hreflang="ko" href="https://richsignal-kr.github.io/futures-calc/">
+<link rel="alternate" hreflang="en" href="https://richsignal-kr.github.io/futures-calc/en/">
+<link rel="alternate" hreflang="ja" href="https://richsignal-kr.github.io/futures-calc/ja/">
+<link rel="alternate" hreflang="es" href="https://richsignal-kr.github.io/futures-calc/es/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://richsignal-kr.github.io/futures-calc/zh-tw/">
+<link rel="alternate" hreflang="x-default" href="https://richsignal-kr.github.io/futures-calc/en/">
+<meta property="og:site_name" content="RichSignal">
+<meta property="og:title" content="Calculadora de Futuros - Tamaño de Posición y Riesgo">
+<meta property="og:description" content="Calculadora gratis de tamaño de posición para futuros: riesgo del stop, precio de liquidación, entrada promedio, riesgo:beneficio y expectativa. Sin registro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://richsignal-kr.github.io/futures-calc/es/">
+<meta property="og:image" content="https://richsignal-kr.github.io/futures-calc/en/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@richsignal_kr">
+<meta name="twitter:title" content="Calculadora de Futuros - Tamaño de Posición y Riesgo">
+<meta name="twitter:description" content="Calculadora gratis de tamaño de posición para futuros: riesgo del stop, precio de liquidación, entrada promedio, riesgo:beneficio y expectativa. Sin registro.">
+<meta name="twitter:image" content="https://richsignal-kr.github.io/futures-calc/en/og.png">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="ZhZexu05urKFclV1n_sIqyOyx5qWk-zX3crjot27r7s" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Calculadora de Futuros", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "url": "https://richsignal-kr.github.io/futures-calc/es/", "description": "Calculadora gratis de tamaño de posición para futuros: riesgo del stop, precio de liquidación, entrada promedio, riesgo:beneficio y expectativa. Sin registro.", "featureList": "Tamaño de posición y riesgo del stop, promedio a la baja y liquidación, simulador de interés compuesto, R:R y expectativa", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "RichSignal", "url": "https://www.youtube.com/@richsignal_kr"}}</script>
+<script type="application/ld+json" id="faqLd">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo el tamaño de posición en futuros?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el monto en riesgo entre la distancia al stop más las comisiones: tamaño = riesgo / (|entrada − stop| + comisión × (entrada + stop))."}}, {"@type": "Question", "name": "¿Cómo se calcula el precio de liquidación tras promediar a la baja?", "acceptedAnswer": {"@type": "Answer", "text": "La calculadora actualiza primero la entrada promedio y después estima el precio de liquidación a partir de ese promedio."}}, {"@type": "Question", "name": "¿Qué son la expectativa y el riesgo:beneficio?", "acceptedAnswer": {"@type": "Answer", "text": "La expectativa combina el win rate con la ganancia y la pérdida medias; el riesgo:beneficio compara la ganancia planeada con la pérdida planeada."}}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0e14'/%3E%3Cpath d='M7 22l5-7 4 4 4-6 5 6' stroke='%232ee6a8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #070a0f;
+    --bg-grad: radial-gradient(1100px 600px at 12% -8%, rgba(46,230,168,.10), transparent 60%),
+               radial-gradient(900px 520px at 92% 0%, rgba(96,165,250,.09), transparent 62%);
+    --panel: #0e141d;
+    --panel-2: #121a25;
+    --panel-3: #17202d;
+    --line: #1e2836;
+    --line-soft: rgba(255,255,255,.06);
+    --text: #e8eef7;
+    --text-2: #9fb0c4;
+    --text-3: #6b7d92;
+    --up: #2ee6a8;
+    --up-dim: rgba(46,230,168,.12);
+    --down: #ff5d7a;
+    --down-dim: rgba(255,93,122,.12);
+    --accent: #6ea8ff;
+    --accent-dim: rgba(110,168,255,.12);
+    --warn: #ffc35c;
+    --warn-dim: rgba(255,195,92,.12);
+    --radius: 16px;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', Roboto, sans-serif;
+    --shadow: 0 18px 40px -24px rgba(0,0,0,.9);
+  }
+  html[data-theme="light"] {
+    --bg: #f4f6fa;
+    --bg-grad: radial-gradient(1100px 600px at 10% -10%, rgba(16,185,129,.12), transparent 60%),
+               radial-gradient(900px 520px at 95% 0%, rgba(59,130,246,.10), transparent 62%);
+    --panel: #ffffff;
+    --panel-2: #f7f9fc;
+    --panel-3: #eef2f8;
+    --line: #e2e8f0;
+    --line-soft: rgba(15,23,42,.06);
+    --text: #0f172a;
+    --text-2: #4d5f74;
+    --text-3: #7d8fa4;
+    --up: #059669;
+    --up-dim: rgba(5,150,105,.10);
+    --down: #dc2626;
+    --down-dim: rgba(220,38,38,.09);
+    --accent: #2563eb;
+    --accent-dim: rgba(37,99,235,.09);
+    --warn: #b45309;
+    --warn-dim: rgba(180,83,9,.10);
+    --shadow: 0 18px 40px -28px rgba(15,23,42,.35);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 14px calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 2px 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .logo {
+    width: 30px; height: 30px; border-radius: 9px; flex: none;
+    background: linear-gradient(145deg, var(--up), #38bdf8);
+    display: grid; place-items: center;
+    box-shadow: 0 6px 16px -8px var(--up);
+  }
+  .logo svg { width: 18px; height: 18px; }
+  .brand-txt { display: flex; flex-direction: column; min-width: 0; }
+  .brand-name { font-weight: 800; font-size: 14.5px; letter-spacing: -.01em; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+  .tools { display: flex; align-items: center; gap: 7px; flex: none; }
+  .iconbtn {
+    height: 32px; min-width: 32px; padding: 0 9px;
+    border: 1px solid var(--line); background: var(--panel);
+    color: var(--text-2); border-radius: 10px; cursor: pointer;
+    font: 600 12px/1 var(--sans); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: .16s ease;
+  }
+  .iconbtn:hover { color: var(--text); border-color: var(--text-3); }
+  .iconbtn svg { width: 15px; height: 15px; }
+
+  /* ---------- pro strip ---------- */
+  .prostrip {
+    border: 1px solid var(--line); border-radius: 12px;
+    background: linear-gradient(90deg, var(--accent-dim), transparent 70%), var(--panel);
+    padding: 10px 12px; margin-bottom: 12px;
+  }
+  .prostrip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+  .prostrip-copy {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+    flex: 1 1 300px; min-width: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.45;
+  }
+  .prostrip-badge {
+    font: 800 10px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(110,168,255,.35);
+    padding: 4px 7px; border-radius: 6px;
+  }
+  .prostrip-timer {
+    font: 700 11.5px/1.2 var(--mono); color: var(--warn); background: var(--warn-dim);
+    border: 1px solid var(--line); padding: 3px 7px; border-radius: 6px; white-space: nowrap;
+  }
+  .prostrip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .prostrip a.pbtn {
+    font: 700 11.5px/1.25 var(--sans); padding: 7px 10px; border-radius: 8px; text-decoration: none;
+    border: 1px solid rgba(110,168,255,.45); background: var(--accent-dim); color: var(--accent);
+    white-space: normal; text-align: center;
+  }
+  .prostrip a.pbtn:hover { text-decoration: none; border-color: var(--accent); }
+  .prostrip-sub { font-size: 11.5px; color: var(--text-3); white-space: normal; }
+
+
+  /* ---------- hero ---------- */
+  h1 { font-size: clamp(21px, 4.6vw, 30px); line-height: 1.22; margin: 6px 0 6px; letter-spacing: -.025em; font-weight: 850; }
+  h1 .hl { background: linear-gradient(100deg, var(--up), #5ad1ff 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { color: var(--text-2); font-size: 13.5px; margin: 0 0 16px; max-width: 62ch; }
+
+  /* ---------- tabs ---------- */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    padding: 4px; margin: 0 0 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 13px;
+    position: sticky; top: 0; z-index: 20;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1 0 auto; border: 0; background: transparent; color: var(--text-2);
+    font: 600 12.8px/1 var(--sans); padding: 10px 12px; border-radius: 9px; cursor: pointer;
+    white-space: nowrap; transition: .15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .tab .n { font: 700 10px/1 var(--mono); color: var(--text-3); }
+  .tab[aria-selected="true"] { background: var(--panel-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .tab[aria-selected="true"] .n { color: var(--up); }
+  .tab:hover { color: var(--text); }
+
+  /* ---------- layout ---------- */
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 14px; align-items: start; }
+  @media (max-width: 860px) { .panel { grid-template-columns: minmax(0, 1fr); } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 12px; }
+  .card-h h2 { font-size: 13px; font-weight: 750; margin: 0; letter-spacing: .01em; }
+  .card-h .hint { font-size: 11px; color: var(--text-3); }
+
+  /* ---------- fields ---------- */
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+  .field label { font-size: 11.5px; color: var(--text-2); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+  .field .unit { color: var(--text-3); font-weight: 500; font: 500 10.5px/1 var(--mono); }
+  .inp {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 0 10px; transition: .15s ease;
+  }
+  .inp:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+  .inp input {
+    flex: 1; min-width: 0; width: 100%; background: transparent; border: 0; outline: 0;
+    color: var(--text); font: 600 15px/1 var(--mono); padding: 11px 0; text-align: right;
+    -moz-appearance: textfield; appearance: textfield;
+  }
+  .inp input::-webkit-outer-spin-button, .inp input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .inp .pre, .inp .suf { color: var(--text-3); font: 500 11px/1 var(--mono); flex: none; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  @media (max-width: 420px) { .grid2 { grid-template-columns: 1fr; } }
+  .seg { display: flex; gap: 4px; background: var(--panel-2); border: 1px solid var(--line); padding: 3px; border-radius: 10px; margin-bottom: 11px; }
+  .seg button {
+    flex: 1; border: 0; background: transparent; color: var(--text-2); cursor: pointer;
+    font: 650 12px/1 var(--sans); padding: 8px 6px; border-radius: 7px;
+  }
+  .seg button[aria-pressed="true"] { background: var(--panel-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .seg button[aria-pressed="true"][data-side="long"] { color: var(--up); }
+  .seg button[aria-pressed="true"][data-side="short"] { color: var(--down); }
+
+  /* ---------- results ---------- */
+  .res-hero {
+    background: linear-gradient(160deg, var(--up-dim), transparent 65%), var(--panel-2);
+    border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px;
+  }
+  .res-hero .lbl { font-size: 11.5px; color: var(--text-2); font-weight: 650; }
+  .res-hero .val { font: 800 clamp(26px, 6vw, 34px)/1.1 var(--mono); letter-spacing: -.02em; margin-top: 4px; color: var(--up); word-break: break-all; }
+  .res-hero .sub { font-size: 11.5px; color: var(--text-3); margin-top: 5px; }
+  .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kv {
+    background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 11px; padding: 10px 11px;
+    min-width: 0;
+  }
+  .kv .k { font-size: 10.8px; color: var(--text-3); font-weight: 600; display: block; margin-bottom: 3px; }
+  .kv .v { font: 750 15px/1.2 var(--mono); letter-spacing: -.01em; word-break: break-all; }
+  .kv .v.sm { font-size: 13px; }
+  .kv.wide { grid-column: 1 / -1; }
+  .v.up { color: var(--up); } .v.down { color: var(--down); } .v.warn { color: var(--warn); } .v.muted { color: var(--text-2); }
+  .note { font-size: 11.5px; color: var(--text-3); margin-top: 9px; line-height: 1.45; }
+  .jlink { font-size: 12.5px; color: var(--text-2); margin: 12px 0 0; line-height: 1.55; }
+  .jlink a { color: var(--accent); font-weight: 600; }
+  .formula {
+    font: 500 11px/1.55 var(--mono); color: var(--text-3);
+    background: var(--panel-2); border: 1px dashed var(--line); border-radius: 9px;
+    padding: 8px 10px; margin-top: 10px; overflow-x: auto; white-space: nowrap;
+  }
+  .warnbox {
+    display: none; gap: 8px; margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+    background: var(--warn-dim); border: 1px solid rgba(255,195,92,.28);
+    color: var(--warn); font-size: 11.8px; line-height: 1.45;
+  }
+  .warnbox.on { display: flex; }
+  .warnbox::before { content: "!"; font-weight: 800; flex: none; }
+
+  /* ---------- tables ---------- */
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.tbl th, table.tbl td { padding: 7px 6px; text-align: right; border-bottom: 1px solid var(--line-soft); }
+  table.tbl th { color: var(--text-3); font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: .03em; }
+  table.tbl th:first-child, table.tbl td:first-child { text-align: left; }
+  table.tbl td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl td.pos { color: var(--up); } table.tbl td.neg { color: var(--down); }
+  table.tbl td.liq { color: var(--down); font-weight: 700; }
+
+  /* ---------- dca rows ---------- */
+  .adds { display: flex; flex-direction: column; gap: 7px; margin: 2px 0 9px; }
+  .add-row { display: grid; grid-template-columns: 1fr 1fr 30px; gap: 6px; align-items: center; }
+  .add-row .inp input { font-size: 13px; padding: 9px 0; }
+  .del {
+    width: 30px; height: 34px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--text-3); cursor: pointer; font-size: 15px; line-height: 1;
+  }
+  .del:hover { color: var(--down); border-color: rgba(255,93,122,.4); }
+  .addbtn {
+    width: 100%; border: 1px dashed var(--line); background: transparent; color: var(--text-2);
+    border-radius: 10px; padding: 9px; font: 650 12px/1 var(--sans); cursor: pointer;
+  }
+  .addbtn:hover { color: var(--up); border-color: rgba(46,230,168,.45); }
+
+  /* ---------- chart ---------- */
+  .chart-wrap { position: relative; margin-top: 12px; }
+  canvas.chart { width: 100%; height: 168px; display: block; border-radius: 10px; background: var(--panel-2); }
+
+  /* ---------- banner / footer ---------- */
+  .faq { margin-top: 22px; padding: 18px 18px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  .faq h2 { margin: 0 0 10px; font-size: 16px; font-weight: 800; }
+  .faq-item { padding: 10px 0; border-top: 1px solid var(--line-soft); }
+  .faq h2 + .faq-item { border-top: 0; }
+  .faq-item h3 { margin: 0 0 4px; font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .faq-item p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--text-2); }
+  .footer { margin-top: 26px; }
+  .banner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 760px) { .banner-grid { grid-template-columns: 1fr; } }
+  .bcard {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px;
+    transition: .16s ease; position: relative; overflow: hidden;
+  }
+  .bcard:hover { border-color: var(--text-3); transform: translateY(-1px); }
+  .bcard .bk { font: 700 9.5px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--up); }
+  .bcard .bt { font-weight: 750; font-size: 13.5px; margin: 6px 0 3px; letter-spacing: -.01em; }
+  .bcard .bd { font-size: 11.5px; color: var(--text-2); line-height: 1.45; }
+  .bcard .ba { font: 700 11.5px/1 var(--sans); color: var(--accent); margin-top: 9px; display: inline-block; }
+  .bcard .bbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .bcard .bbtn {
+    font: 700 11px/1.15 var(--sans); padding: 7px 9px; border-radius: 8px; text-decoration: none;
+    border: 1px solid rgba(110,168,255,.4); background: var(--accent-dim); color: var(--accent);
+    display: inline-block; white-space: nowrap;
+  }
+  .bcard .bbtn:hover { border-color: var(--accent); }
+  .bcard .bbtn.alt { background: transparent; border-color: var(--line); color: var(--text-2); }
+  .bcard .bbtn.alt:hover { color: var(--accent); border-color: var(--accent); }
+  .bcard.bbit .bk { color: #f7931a; }
+  .bcard.bpro {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px 20px; align-items: center;
+    border-color: rgba(110,168,255,.32); background: linear-gradient(150deg, var(--accent-dim), transparent 70%), var(--panel);
+    border-radius: var(--radius); padding: 20px; cursor: default;
+  }
+  .bcard.bpro:hover { transform: none; border-color: rgba(110,168,255,.55); }
+  .bpro-eyebrow { font: 700 10px/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .bpro-title { margin: 0 0 8px; font-size: 18px; line-height: 1.35; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+  .bpro-desc { margin: 0 0 8px; font-size: 12.5px; line-height: 1.6; color: var(--text-2); }
+  .bpro-note { margin: 0; font-size: 11px; line-height: 1.5; color: var(--text-3); }
+  .bpro-cta { display: flex; flex-direction: column; gap: 9px; }
+  .bcard.bpro .bpro-cta .bbtn {
+    display: block; width: 100%; box-sizing: border-box; text-align: center; white-space: normal;
+    font: 800 12.5px/1.3 var(--sans); padding: 11px 12px; border-radius: 10px;
+    background: var(--accent); color: var(--panel); border: 1px solid transparent;
+  }
+  .bcard.bpro .bpro-cta .bbtn:hover { filter: brightness(1.06); }
+  .bpro-sublinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; font-size: 11.5px; color: var(--text-3); }
+  .bpro-sublinks a { color: var(--text-2); text-decoration: underline; }
+  .bpro-sublinks a:hover { color: var(--text); }
+
+  /* ---------- pro nudge (result-adjacent, G2 1) ---------- */
+  .pro-nudge {
+    margin-top: 12px; padding: 10px 12px;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-dim);
+    border-radius: 8px;
+    font-size: 12px; line-height: 1.55; color: var(--text-2);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+  }
+  .pro-nudge strong { color: var(--text); font-weight: 700; }
+  .pro-nudge-link { color: var(--accent); font-weight: 700; text-decoration: underline; white-space: nowrap; }
+  .pro-nudge-link:hover { opacity: .85; }
+
+  /* ---------- pro section: comparison table + bottom card (G2 3) ---------- */
+  .pro-section { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .cmp-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; overflow-x: auto; box-shadow: var(--shadow); }
+  .cmp-title { margin: 0 0 12px; font-size: 14px; font-weight: 750; color: var(--text); letter-spacing: -.01em; }
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 480px; }
+  .cmp-table th, .cmp-table td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; color: var(--text-2); vertical-align: top; }
+  .cmp-table th { font-size: 11px; color: var(--text-3); font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+  .cmp-table td:first-child { color: var(--text); font-weight: 600; }
+  .cmp-table .is-pro { color: var(--accent); font-weight: 600; }
+  .cmp-table .is-no { color: var(--text-3); }
+  .cmp-table tbody tr:last-child td { border-bottom: none; }
+  @media (max-width: 768px) { .bcard.bpro { grid-template-columns: 1fr; padding: 16px; } }
+  @media (max-width: 600px) {
+    .cmp-wrap { padding: 12px; }
+    .cmp-table { min-width: 0; font-size: 11px; }
+    .cmp-table th, .cmp-table td { padding: 7px 5px; }
+    .cmp-table th { font-size: 10px; white-space: normal; }
+  }
+  .exline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px;
+    font-size: 11.5px; color: var(--text-3); }
+  .exline a { color: var(--text-2); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .exline a:hover { color: var(--up); border-color: var(--up); }
+  .exline .lbl { font-weight: 650; }
+  .exline a.tvlink { font-weight: 700; color: var(--text); border-bottom-color: var(--text-3); }
+  .disclaimer { margin-top: 16px; font-size: 11px; color: var(--text-3); line-height: 1.6; }
+  .disclaimer b { color: var(--text-2); }
+  .footmeta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 10.5px; color: var(--text-3); }
+  .footmeta a { color: var(--text-2); text-decoration: none; }
+  .footmeta a:hover { color: var(--up); }
+  .qtbadge { margin-top: 14px; }
+  .qtbadge a { display: inline-block; line-height: 0; border-radius: 8px; opacity: .94; transition: opacity .15s ease; }
+  .qtbadge a:hover { opacity: 1; }
+  .qtbadge img { display: block; width: 180px; height: 54px; }
+  .qtbadge .qt-light { display: none; }
+  html[data-theme="light"] .qtbadge .qt-light { display: block; }
+  html[data-theme="light"] .qtbadge .qt-dark { display: none; }
+
+  /* ---------- deadline notice banner (Dec 28) ---------- */
+  .dlbanner {
+    border: 1px solid var(--line); border-left: 3px solid var(--warn);
+    border-radius: 12px; background: var(--panel);
+    padding: 10px 12px; margin: 10px 0 12px;
+    font-size: 12px; color: var(--text-2); line-height: 1.5;
+  }
+  .dlbanner[hidden], .dlbanner-row[hidden] { display: none !important; }
+  .dlbanner-row { display: flex; align-items: baseline; gap: 8px; }
+  .dlbanner-row + .dlbanner-row { margin-top: 5px; }
+  .dlbanner-tag {
+    flex: none; min-width: 46px; text-align: center;
+    font: 800 10.5px/1.6 var(--mono); letter-spacing: .02em;
+    color: var(--warn); background: var(--warn-dim);
+    border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
+  }
+  .dlbanner-txt { margin: 0; flex: 1; min-width: 0; }
+  .dlbanner-fine {
+    margin: 7px 0 0; padding-top: 6px; border-top: 1px solid var(--line-soft);
+    font-size: 10.5px; color: var(--text-3); line-height: 1.45;
+  }
+  @media (max-width: 480px) {
+    .dlbanner { font-size: 11.5px; padding: 9px 10px; }
+    .dlbanner-tag { min-width: 40px; font-size: 10px; }
+  }
+
+
+  /* ---------- language switcher (localised pages) ---------- */
+  .langsw { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+  .langsw a {
+    font: 600 11.5px/1 var(--sans); color: var(--text-2); text-decoration: none;
+    padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  }
+  .langsw a:hover { color: var(--text); border-color: var(--text-3); }
+  .langsw a[aria-current="page"] { color: var(--text); border-color: var(--accent); background: var(--accent-dim); font-weight: 700; }
+
+  /* ---------- shop: 3 product cards + free Excel ---------- */
+  .shop { margin-top: 26px; }
+  .shop-head h2 { font-size: 17px; font-weight: 800; margin: 0 0 4px; letter-spacing: -.01em; }
+  .shop-sub { color: var(--text-2); font-size: 12.5px; margin: 0 0 12px; max-width: 72ch; line-height: 1.55; }
+  .shop-free { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+    background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; padding: 11px 13px; margin-bottom: 12px; }
+  .shop-free-t { font-weight: 750; font-size: 13px; }
+  .shop-free-d { font-size: 11.5px; color: var(--text-2); }
+  .shop-free-btn { font: 700 12px/1.2 var(--sans); color: var(--accent); background: var(--accent-dim);
+    border: 1px solid rgba(110,168,255,.4); border-radius: 9px; padding: 9px 12px; text-decoration: none; white-space: nowrap; }
+  .shop-free-btn:hover { border-color: var(--accent); }
+  .shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 860px) { .shop-grid { grid-template-columns: 1fr; } }
+  .shop-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+    display: flex; flex-direction: column; gap: 7px; box-shadow: var(--shadow); min-width: 0; }
+  .shop-card.shop-pro { border-color: rgba(110,168,255,.32); background: linear-gradient(150deg, var(--accent-dim), transparent 70%), var(--panel); }
+  .shop-card.shop-bundle { border-color: rgba(46,230,168,.32); background: linear-gradient(150deg, var(--up-dim), transparent 70%), var(--panel); }
+  .shop-tag { font: 700 9.5px/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+  .shop-card.shop-bundle .shop-tag { color: var(--up); }
+  .shop-name { font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; }
+  .shop-price { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+  .shop-now { font: 800 26px/1.1 var(--mono); letter-spacing: -.02em; }
+  .shop-was { font: 600 12.5px/1 var(--mono); color: var(--text-3); }
+  .shop-note { font-size: 11.5px; color: var(--text-2); line-height: 1.5; }
+  .shop-desc { font-size: 12px; color: var(--text-2); line-height: 1.55; margin: 0; flex: 1; }
+  .shop-cta { display: block; text-align: center; font: 800 12.5px/1.3 var(--sans); padding: 10px 12px; border-radius: 10px;
+    background: var(--accent); color: var(--panel); text-decoration: none; }
+  .shop-card.shop-bundle .shop-cta { background: var(--up); }
+  .shop-cta:hover { filter: brightness(1.06); }
+  .shop-alt { font-size: 11px; color: var(--text-3); text-align: center; line-height: 1.5; }
+  .shop-alt a { color: var(--text-2); text-decoration: underline; }
+  .shop-alt a:hover { color: var(--text); }
+  .shop-terms { font-size: 10.5px; color: var(--text-3); line-height: 1.45; margin: 0; text-align: center; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .flash { animation: flash .5s ease; }
+  @keyframes flash { 0% { background: var(--up-dim); } 100% { background: transparent; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="dlbanner" id="dlbanner" role="note" aria-label="Aviso de plazo limitado">
+    <div class="dlbanner-row" id="dlb1228">
+      <span class="dlbanner-tag">12/28</span>
+      <p class="dlbanner-txt" data-i18n="dlb_1228">Termina el 28 de dic. de 2026 a las 23:59 KST (14:59 UTC). Pro Risk Suite cuesta $9 con el código LAUNCH9 (antes $19), con acceso de 24 meses que incluye actualizaciones v1.x y reembolso de 7 días. Pago único, sin suscripción ni renovación automática tras la compra.</p>
+    </div>
+    <p class="dlbanner-fine" data-i18n="dlb_fine">Solo herramienta educativa. No es asesoramiento de inversión ni financiero. No se garantizan rendimientos.</p>
+  </div>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 17l5-6 4 3.5L17 8l4 5" stroke="#04140f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="brand-txt">
+        <span class="brand-name" data-i18n="brand">Calculadora de Futuros</span>
+        <span class="brand-sub" data-i18n="brandSub">por RichSignal · gratis · sin registro</span>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="iconbtn" id="themeBtn" aria-label="Cambiar tema">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="langsw" aria-label="Language">
+    <a href="../" hreflang="ko" lang="ko">한국어</a>
+    <a href="../en/" hreflang="en" lang="en">English</a>
+    <a href="./" hreflang="ja" lang="ja">日本語</a>
+    <a href="../es/" hreflang="es" lang="es" aria-current="page">Español</a>
+    <a href="../zh-tw/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a>
+  </nav>
+
+  <div class="prostrip" id="prostrip">
+    <div class="prostrip-inner">
+      <div class="prostrip-copy">
+        <span class="prostrip-badge">PRO</span>
+        <span data-i18n="strip_msg">Convierte tus cálculos en un registro — diario offline, tracker R:R y exportación CSV</span>
+        <span class="prostrip-timer" id="proTimer" aria-live="polite"></span>
+      </div>
+      <div class="prostrip-actions">
+        <a class="pbtn" data-pro-link="top_strip" data-pro-cta="strip"
+           href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=launch9"
+           target="_blank" rel="noopener" data-i18n="strip_cta_launch">Pro Risk Suite — acceso 24 meses $9 (antes $19 · LAUNCH9) →</a>
+        <span class="prostrip-sub" data-i18n="pro_terms">Pago único · sin suscripción · acceso 24 meses · reembolso 7 días</span>
+      </div>
+    </div>
+  </div>
+
+  <h1><span data-i18n="h1a">Haz los números que cuidan tu dinero,</span> <span class="hl" data-i18n="h1b">antes de pulsar Comprar.</span></h1>
+  <p class="lede" data-i18n="lede">Ingresa saldo, % de riesgo, entrada y stop: obtén tamaño de posición, precio de liquidación, metas de interés compuesto y expectativa en una sola pantalla. Sin instalar ni cuenta.</p>
+
+  <div class="tabs" role="tablist" aria-label="Calculadoras">
+    <button class="tab" role="tab" id="tab-1" aria-controls="p-1" aria-selected="true"><span class="n">01</span><span data-i18n="tab1">Tamaño de posición</span></button>
+    <button class="tab" role="tab" id="tab-2" aria-controls="p-2" aria-selected="false"><span class="n">02</span><span data-i18n="tab2">Promedio y liquidación</span></button>
+    <button class="tab" role="tab" id="tab-3" aria-controls="p-3" aria-selected="false"><span class="n">03</span><span data-i18n="tab3">Interés compuesto</span></button>
+    <button class="tab" role="tab" id="tab-4" aria-controls="p-4" aria-selected="false"><span class="n">04</span><span data-i18n="tab4">R:R y expectativa</span></button>
+  </div>
+
+  <!-- ===================== PANEL 1 ===================== -->
+  <section class="panel" id="p-1" role="tabpanel" aria-labelledby="tab-1">
+    <div class="card">
+      <div class="card-h"><h2 data-i18n="p1Title">Tamaño de posición y riesgo del stop</h2><span class="hint" data-i18n="p1Hint">Fija primero la pérdida y calcula el tamaño</span></div>
+
+      <div class="field">
+        <label for="i-balance"><span data-i18n="fBalance">Saldo de la cuenta</span><span class="unit">USDT</span></label>
+        <div class="inp"><input id="i-balance" type="number" inputmode="decimal" value="10000" step="any" min="0"></div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-risk"><span data-i18n="fRisk">Riesgo por operación</span><span class="unit">%</span></label>
+          <div class="inp"><input id="i-risk" type="number" inputmode="decimal" value="1" step="any" min="0" max="100"></div>
+        </div>
+        <div class="field">
+          <label for="i-lev"><span data-i18n="fLev">Apalancamiento</span><span class="unit">x</span></label>
+          <div class="inp"><input id="i-lev" type="number" inputmode="decimal" value="10" step="any" min="1"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-entry"><span data-i18n="fEntry">Entrada</span><span class="unit">USDT</span></label>
+          <div class="inp"><input id="i-entry" type="number" inputmode="decimal" value="100" step="any" min="0"></div>
+        </div>
+        <div class="field">
+          <label for="i-stop"><span data-i18n="fStop">Stop</span><span class="unit">USDT</span></label>
+          <div class="inp"><input id="i-stop" type="number" inputmode="decimal" value="97" step="any" min="0"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-fee"><span data-i18n="fFee">Comisión (un lado)</span><span class="unit">%</span></label>
+        <div class="inp"><input id="i-fee" type="number" inputmode="decimal" value="0.05" step="any" min="0" max="2"></div>
+      </div>
+      <div class="warnbox" id="w1"></div>
+      <div class="formula" id="f1">qty = risk / (|entry − stop| + fee × (entry + stop))</div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="res-hero">
+          <span class="lbl" data-i18n="r1QtyLbl">Tamaño de posición</span>
+          <div class="val" id="r1-qty">—</div>
+          <div class="sub" id="r1-qty-sub">—</div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><span class="k" data-i18n="r1Risk">Pérdida máxima en el stop</span><span class="v down" id="r1-risk">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r1StopPct">Distancia al stop</span><span class="v muted" id="r1-stop">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r1Notional">Exposición nocional</span><span class="v" id="r1-notional">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r1Margin">Margen requerido</span><span class="v" id="r1-margin">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r1EffLev">Apalancamiento efectivo (vs saldo)</span><span class="v muted" id="r1-efflev">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r1Fee">Comisiones (ida y vuelta)</span><span class="v muted" id="r1-fee">—</span></div>
+        </div>
+        <div class="note" id="r1-note"></div>
+        <div class="pro-nudge">
+          <span data-i18n-html="nudge_pos_txt">Los cálculos previos están listos. Registra tu entrada real, el cumplimiento del stop y el resultado en el <strong>diario offline Pro</strong>.</strong>.</span>
+          <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
+             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Acceso 24 meses $9 (antes $19) →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 data-i18n="r1Targets">Objetivos en R</h2><span class="hint" data-i18n="r1TargetsHint">1R = distancia al stop</span></div>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+        <table class="tbl">
+          <thead><tr><th data-i18n="thR">R</th><th data-i18n="thPrice">Objetivo</th><th data-i18n="thPnl">P&amp;L</th></tr></thead>
+          <tbody id="r1-rbody"></tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 2 ===================== -->
+  <section class="panel" id="p-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+    <div class="card">
+      <div class="card-h"><h2 data-i18n="p2Title">Promedio a la baja y liquidación</h2><span class="hint" data-i18n="p2Hint">Riesgo tras añadir</span></div>
+
+      <div class="seg" id="seg2">
+        <button data-side="long" aria-pressed="true" data-i18n="long">Largo</button>
+        <button data-side="short" aria-pressed="false" data-i18n="short">Corto</button>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-qty0"><span data-i18n="fQty0">Tamaño actual</span><span class="unit" data-i18n="unitQtyS">contr.</span></label>
+          <div class="inp"><input id="i-qty0" type="number" inputmode="decimal" value="1" step="any" min="0"></div>
+        </div>
+        <div class="field">
+          <label for="i-avg0"><span data-i18n="fAvg0">Entrada promedio</span><span class="unit">USDT</span></label>
+          <div class="inp"><input id="i-avg0" type="number" inputmode="decimal" value="100" step="any" min="0"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-lev2"><span data-i18n="fLev">Apalancamiento</span><span class="unit">x</span></label>
+          <div class="inp"><input id="i-lev2" type="number" inputmode="decimal" value="10" step="any" min="1"></div>
+        </div>
+        <div class="field">
+          <label for="i-mmr"><span data-i18n="fMmr">Tasa de margen de mantenimiento</span><span class="unit">%</span></label>
+          <div class="inp"><input id="i-mmr" type="number" inputmode="decimal" value="0.5" step="any" min="0" max="50"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-fee2"><span data-i18n="fFee">Comisión (un lado)</span><span class="unit">%</span></label>
+        <div class="inp"><input id="i-fee2" type="number" inputmode="decimal" value="0.05" step="any" min="0" max="2"></div>
+      </div>
+
+      <label style="font-size:11.5px;color:var(--text-2);font-weight:600;display:block;margin:4px 0 6px" data-i18n="fAdds">Añadidos (promedio a la baja)</label>
+      <div class="adds" id="adds"></div>
+      <button class="addbtn" id="addBtn" data-i18n="addRow">+ Añadir otra entrada</button>
+      <div class="warnbox" id="w2"></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="res-hero">
+          <span class="lbl" data-i18n="r2AvgLbl">Nueva entrada promedio</span>
+          <div class="val" id="r2-avg">—</div>
+          <div class="sub" id="r2-avg-sub">—</div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><span class="k" data-i18n="r2Liq">Liquidación (tras añadir)</span><span class="v warn" id="r2-liq">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r2LiqBefore">Liquidación (antes de añadir)</span><span class="v muted" id="r2-liq-before">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r2LiqDist">Margen hasta liquidación</span><span class="v" id="r2-liq-dist">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r2Be">Punto de equilibrio (con comisiones)</span><span class="v" id="r2-be">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r2TotQty">Tamaño total</span><span class="v muted" id="r2-qty">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r2AddQty">Tamaño añadido</span><span class="v muted" id="r2-addqty">—</span></div>
+          <div class="kv wide"><span class="k" data-i18n="r2Notional">Nocional total / margen</span><span class="v sm" id="r2-notional">—</span></div>
+        </div>
+        <div class="note" id="r2-note"></div>
+        <div class="pro-nudge">
+          <span data-i18n-html="nudge_pos_txt">Los cálculos previos están listos. Registra tu entrada real, el cumplimiento del stop y el resultado en el <strong>diario offline Pro</strong>.</strong>.</span>
+          <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
+             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Acceso 24 meses $9 (antes $19) →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 data-i18n="r2Mx">Riesgo de apalancamiento (ROE)</h2><span class="hint" id="r2-mx-note">—</span></div>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+        <table class="tbl">
+          <thead><tr><th data-i18n="thMove">Movimiento</th><th>5x</th><th>10x</th><th>20x</th><th>50x</th><th>100x</th></tr></thead>
+          <tbody id="mx-body"></tbody>
+        </table>
+        </div>
+        <div class="note" data-i18n="r2MxNote">La liquidación ocurre aproximadamente cuando el precio se mueve en tu contra (1/apalancamiento − tasa de mantenimiento). En margen cruzado toda la billetera es el colchón.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 3 ===================== -->
+  <section class="panel" id="p-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+    <div class="card">
+      <div class="card-h"><h2 data-i18n="p3Title">Simulador de interés compuesto</h2><span class="hint" data-i18n="p3Hint">El retorno diario que de verdad necesitas</span></div>
+      <div class="field">
+        <label for="i-start"><span data-i18n="fStart">Capital inicial</span><span class="unit">USDT</span></label>
+        <div class="inp"><input id="i-start" type="number" inputmode="decimal" value="1000" step="any" min="0"></div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-daily"><span data-i18n="fDaily">Retorno diario</span><span class="unit">%</span></label>
+          <div class="inp"><input id="i-daily" type="number" inputmode="decimal" value="1" step="any"></div>
+        </div>
+        <div class="field">
+          <label for="i-days"><span data-i18n="fDays">Periodo (días de trading)</span><span class="unit" data-i18n="unitDaysS">días</span></label>
+          <div class="inp"><input id="i-days" type="number" inputmode="decimal" value="60" step="1" min="1"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-target"><span data-i18n="fTarget">Monto objetivo (opcional)</span><span class="unit">USDT</span></label>
+        <div class="inp"><input id="i-target" type="number" inputmode="decimal" value="10000" step="any" min="0"></div>
+      </div>
+      <div class="seg" id="seg3">
+        <button data-mode="compound" aria-pressed="true" data-i18n="compound">Compuesto</button>
+        <button data-mode="simple" aria-pressed="false" data-i18n="simple">Simple</button>
+      </div>
+      <div class="warnbox" id="w3"></div>
+      <div class="formula" id="f3">B = P₀ × (1 + d)ⁿ</div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="res-hero">
+          <span class="lbl" data-i18n="r3EndLbl">Saldo final</span>
+          <div class="val" id="r3-end">—</div>
+          <div class="sub" id="r3-end-sub">—</div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><span class="k" data-i18n="r3Profit">Ganancia total</span><span class="v" id="r3-profit">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r3Mult">Múltiplo</span><span class="v muted" id="r3-mult">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r3Month">Por mes (21d)</span><span class="v" id="r3-month">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r3Double">Tiempo para duplicar</span><span class="v muted" id="r3-double">—</span></div>
+          <div class="kv wide"><span class="k" data-i18n="r3TargetDaily">Retorno diario necesario para la meta</span><span class="v warn" id="r3-target-daily">—</span></div>
+        </div>
+        <div class="chart-wrap"><canvas class="chart" id="c3"></canvas></div>
+        <div class="note" id="r3-note"></div>
+        <div class="pro-nudge">
+          <span data-i18n-html="nudge_exp_txt">Las simulaciones son solo una base. Sigue tu win rate y R-múltiplo reales en el <strong>dashboard Pro (exportación CSV)</strong>.</strong>.</span>
+          <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
+             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Acceso 24 meses $9 (antes $19) →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANEL 4 ===================== -->
+  <section class="panel" id="p-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+    <div class="card">
+      <div class="card-h"><h2 data-i18n="p4Title">R:R y expectativa</h2><span class="hint" data-i18n="p4Hint">¿Esta estrategia de verdad paga?</span></div>
+      <div class="field">
+        <label for="i-win"><span data-i18n="fWin">Win rate</span><span class="unit">%</span></label>
+        <div class="inp"><input id="i-win" type="number" inputmode="decimal" value="45" step="any" min="0" max="100"></div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-avgwin"><span data-i18n="fAvgWin">Ganancia media</span><span class="unit">R</span></label>
+          <div class="inp"><input id="i-avgwin" type="number" inputmode="decimal" value="2" step="any" min="0"></div>
+        </div>
+        <div class="field">
+          <label for="i-avgloss"><span data-i18n="fAvgLoss">Pérdida media</span><span class="unit">R</span></label>
+          <div class="inp"><input id="i-avgloss" type="number" inputmode="decimal" value="1" step="any" min="0"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="i-risk4"><span data-i18n="fRisk">Riesgo por operación</span><span class="unit">%</span></label>
+          <div class="inp"><input id="i-risk4" type="number" inputmode="decimal" value="1" step="any" min="0"></div>
+        </div>
+        <div class="field">
+          <label for="i-trades"><span data-i18n="fTrades">Operaciones por mes</span><span class="unit" data-i18n="unitTradesS">ops</span></label>
+          <div class="inp"><input id="i-trades" type="number" inputmode="decimal" value="40" step="1" min="0"></div>
+        </div>
+      </div>
+      <div class="warnbox" id="w4"></div>
+      <div class="formula" id="f4">E[R] = p × W − (1 − p) × L</div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="res-hero">
+          <span class="lbl" data-i18n="r4ExpLbl">Expectativa por operación</span>
+          <div class="val" id="r4-exp">—</div>
+          <div class="sub" id="r4-exp-sub">—</div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><span class="k" data-i18n="r4Be">Win rate de equilibrio</span><span class="v" id="r4-be">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r4RR">Riesgo:beneficio</span><span class="v muted" id="r4-rr">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r4PF">Profit factor</span><span class="v" id="r4-pf">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r4Kelly">Fracción de Kelly (máx.)</span><span class="v muted" id="r4-kelly">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r4Month">Expectativa mensual (simple)</span><span class="v" id="r4-month">—</span></div>
+          <div class="kv"><span class="k" data-i18n="r4MonthC">Expectativa mensual (compuesta)</span><span class="v" id="r4-monthc">—</span></div>
+          <div class="kv wide"><span class="k" data-i18n="r4Total">Expectativa total mensual</span><span class="v sm" id="r4-total">—</span></div>
+        </div>
+        <div class="note" id="r4-note"></div>
+        <p class="jlink"><a href="../trading-journal-excel/" data-i18n="journalInline">Comprueba estos números con tus operaciones reales usando el mini diario de trading gratis en Excel (R-múltiplo y expectativa) →</a></p>
+        <div class="pro-nudge">
+          <span data-i18n-html="nudge_exp_txt">Las simulaciones son solo una base. Sigue tu win rate y R-múltiplo reales en el <strong>dashboard Pro (exportación CSV)</strong>.</strong>.</span>
+          <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
+             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Acceso 24 meses $9 (antes $19) →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SHOP / PRODUCTS ===================== -->
+  <section class="shop" id="shop" aria-labelledby="shopTitle">
+    <div class="shop-head">
+      <h2 id="shopTitle" data-i18n="shop_title">Herramientas y plantillas</h2>
+      <p class="shop-sub" data-i18n="shop_sub">La calculadora gratuita sigue siendo gratis. Estas son las herramientas de pago para registrar, revisar y validar tus operaciones.</p>
+    </div>
+    <div class="shop-free">
+      <div>
+        <div class="shop-free-t" data-i18n="free_t">Mini diario de trading gratis (Excel)</div>
+        <div class="shop-free-d" data-i18n="free_d">Una hoja de registro de operaciones con win rate y expectativa automáticos. .xlsx, sin registro.</div>
+      </div>
+      <a class="shop-free-btn" href="/futures-calc/trading-journal-excel/richsignal-mini-trading-journal.xlsx" download data-i18n="free_cta">Descargar el .xlsx gratis →</a>
+    </div>
+    <div class="shop-grid">
+      <article class="shop-card shop-pro">
+        <div class="shop-tag" data-i18n="shop_pro_tag">PRO RISK SUITE</div>
+        <div class="shop-name" data-i18n="shop_pro_name">Pro Risk Suite (workbench offline)</div>
+        <div class="shop-price"><span class="shop-now" data-shop-pro-price>$9</span><s class="shop-was" data-shop-pro-was>$19</s></div>
+        <div class="shop-note" data-shop-pro-note data-i18n="shop_pro_note_launch">Con el código LAUNCH9: $19 → $9 (hasta el 28 de dic. de 2026, 23:59 KST)</div>
+        <p class="shop-desc" data-i18n="shop_pro_desc">Diario offline · R-múltiplo · exportación CSV · playbook de riesgo. Un solo HTML, sin instalar.</p>
+        <a class="shop-cta" data-shop-pro-gum data-i18n="shop_pro_cta_launch" href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=shop_pro&amp;utm_campaign=launch9" target="_blank" rel="noopener">Comprar Pro Risk Suite por $9 (antes $19 · LAUNCH9) →</a>
+        <div class="shop-alt"><a data-shop-pro-whop href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=shop_pro_whop&amp;utm_campaign=launch9" target="_blank" rel="noopener" data-i18n="shop_whop">Pagar con Whop</a> · <a href="https://payhip.com/b/26OfI?utm_source=futures_calc&amp;utm_medium=shop_pro_payhip&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_payhip">Pagar con Payhip</a></div>
+        <p class="shop-terms" data-i18n="pro_terms">Pago único · sin suscripción · acceso 24 meses · reembolso 7 días</p>
+      </article>
+      <article class="shop-card shop-journal">
+        <div class="shop-tag" data-i18n="shop_journal_tag">TRADING JOURNAL TEMPLATE</div>
+        <div class="shop-name" data-i18n="shop_journal_name">Trading Journal Template (Excel)</div>
+        <div class="shop-price"><span class="shop-now">$29</span></div>
+        <div class="shop-note" data-i18n="shop_journal_note">$29 · pago único · acceso 24 meses</div>
+        <p class="shop-desc" data-i18n="shop_journal_desc">Versión completa del diario en Excel: R-múltiplo, win rate, expectativa y resúmenes de revisión.</p>
+        <a class="shop-cta" href="https://ocruser.gumroad.com/l/trading-journal-excel?utm_source=futures_calc&amp;utm_medium=shop_journal&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_journal_cta">Comprar Trading Journal por $29 →</a>
+        <div class="shop-alt"><a href="https://whop.com/richsignal/richsignal-pro-trading-journal-excel-dashboard/?utm_source=futures_calc&amp;utm_medium=shop_journal_whop&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_whop">Pagar con Whop</a> · <a href="https://payhip.com/b/MH1n3?utm_source=futures_calc&amp;utm_medium=shop_journal_payhip&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_payhip">Pagar con Payhip</a></div>
+        <p class="shop-terms" data-i18n="pro_terms">Pago único · sin suscripción · acceso 24 meses · reembolso 7 días</p>
+      </article>
+      <article class="shop-card shop-bundle">
+        <div class="shop-tag" data-i18n="shop_bundle_tag">BUNDLE · MEJOR PRECIO</div>
+        <div class="shop-name" data-i18n="shop_bundle_name">Bundle (Pro Risk Suite + Trading Journal)</div>
+        <div class="shop-price"><span class="shop-now">$24.99</span><s class="shop-was">$48</s></div>
+        <div class="shop-note" data-i18n="shop_bundle_note">Antes $48 · ahora $24.99</div>
+        <p class="shop-desc" data-i18n="shop_bundle_desc">Los dos juntos por $24.99 (precio normal $48). Acceso de 24 meses, pago único.</p>
+        <a class="shop-cta" href="https://ocruser.gumroad.com/l/risk-suite-journal-bundle?utm_source=futures_calc&amp;utm_medium=shop_bundle&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_bundle_cta">Comprar el bundle por $24.99 →</a>
+        <div class="shop-alt"><a href="https://whop.com/richsignal/richsignal-risk-suite-trading-journal-bundle/?utm_source=futures_calc&amp;utm_medium=shop_bundle_whop&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_whop">Pagar con Whop</a> · <a href="https://payhip.com/b/g6soj?utm_source=futures_calc&amp;utm_medium=shop_bundle_payhip&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_payhip">Pagar con Payhip</a></div>
+        <p class="shop-terms" data-i18n="pro_terms">Pago único · sin suscripción · acceso 24 meses · reembolso 7 días</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle" data-i18n="faq_title">Preguntas frecuentes (FAQ)</h2>
+    <div class="faq-item">
+      <h3 data-i18n="faq_q1">¿Cómo calculo el tamaño de posición en futuros?</h3>
+      <p data-i18n="faq_a1">Divide el monto en riesgo entre la distancia al stop más las comisiones: tamaño = riesgo / (|entrada − stop| + comisión × (entrada + stop)).</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-i18n="faq_q2">¿Cómo se calcula el precio de liquidación tras promediar a la baja?</h3>
+      <p data-i18n="faq_a2">La calculadora actualiza primero la entrada promedio y después estima el precio de liquidación a partir de ese promedio.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-i18n="faq_q3">¿Qué son la expectativa y el riesgo:beneficio?</h3>
+      <p data-i18n="faq_a3">La expectativa combina el win rate con la ganancia y la pérdida medias; el riesgo:beneficio compara la ganancia planeada con la pérdida planeada.</p>
+    </div>
+    <p class="jlink"><a href="../trading-journal-excel/" data-i18n="journalFaq">Registra tus operaciones con el mini diario de trading gratis en Excel (R-múltiplo y expectativa): win rate y expectativa automáticos →</a></p>
+  </section>
+
+  <!-- ===================== FOOTER / BANNERS ===================== -->
+  <footer class="footer">
+    <!-- ===================== PRO SECTION (G2 3) ===================== -->
+    <section class="pro-section" aria-labelledby="proSectionTitle">
+      <div class="cmp-wrap">
+        <h3 class="cmp-title" data-i18n="cmp_title">Calculadora gratis vs Pro Workbench</h3>
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th data-i18n="cmp_h_feat">Función</th>
+              <th data-i18n="cmp_h_free">Calculadora gratis</th>
+              <th class="is-pro" data-i18n="cmp_h_pro">Pro Workbench (un solo HTML)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="cmp_r1_f">Tamaño de posición · promedio a la baja · interés compuesto · expectativa</td>
+              <td data-i18n="cmp_r1_free">Ilimitado</td>
+              <td class="is-pro" data-i18n="cmp_r1_pro">Ilimitado</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r2_f">Diario de operaciones offline (entrada, stop, revisión)</td>
+              <td class="is-no">—</td>
+              <td class="is-pro" data-i18n="cmp_r2_pro">Incluido (se guarda localmente en tu dispositivo)</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r3_f">Tracker de R-múltiplo y win rate / expectativa en vivo</td>
+              <td class="is-no">—</td>
+              <td class="is-pro" data-i18n="cmp_r3_pro">Incluido (dashboard auto-calculado)</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r4_f">Exportación CSV del registro</td>
+              <td class="is-no">—</td>
+              <td class="is-pro" data-i18n="cmp_r4_pro">Incluido (un clic a Excel / Sheets)</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r5_f">Checklists extra y playbook de riesgo</td>
+              <td class="is-no">—</td>
+              <td class="is-pro" data-i18n="cmp_r5_pro">Incluido</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r6_f">Cómo funciona y precio</td>
+              <td data-i18n="cmp_r6_free">Gratis en la web (sin login)</td>
+              <td class="is-pro" data-pro-price-cell data-i18n="cmp_r6_pro_launch">Acceso 24 meses $9 (antes $19 · LAUNCH9)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bcard bpro">
+        <div class="bpro-body">
+          <div class="bpro-eyebrow">PRO WORKBENCH OFFLINE · UN SOLO HTML</div>
+          <h2 id="proSectionTitle" class="bpro-title" data-i18n="bpro_title">No te quedes en el cálculo — conserva tus propios datos</h2>
+          <p class="bpro-desc" data-i18n="bpro_desc">Diario offline · tracker de R-múltiplo · dashboard de expectativa/win rate · exportación CSV · checklists extra · playbook de riesgo. Un único HTML que abres en tu PC: sin instalar, sin registro.</p>
+          <p class="bpro-note" data-i18n="bpro_disclaimer">※ Esta herramienta sirve solo para registrar operaciones y calcular riesgo; no es asesoramiento de inversión ni garantiza rendimientos.</p>
+        </div>
+        <div class="bpro-cta">
+          <a class="bbtn" data-pro-link="bottom_card" data-pro-cta="card"
+             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=bottom_card&amp;utm_campaign=launch9"
+             target="_blank" rel="noopener" data-i18n="bpro_cta_launch">Obtener Pro Risk Suite — acceso 24 meses $9 (antes $19 · LAUNCH9) →</a>
+          <div class="bpro-sublinks">
+            <a data-pro-whop-link
+               href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=launch9"
+               target="_blank" rel="noopener" data-i18n="bpro_whop">Pagar con Whop</a>
+            <span>·</span>
+            <span data-i18n="pro_terms">Pago único · sin suscripción · acceso 24 meses · reembolso 7 días</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="banner-grid">
+      <a class="bcard" data-link="yt" target="_blank" rel="noopener">
+        <div class="bk">YOUTUBE · EN VIVO</div>
+        <div class="bt" data-i18n="bYtT">RichSignal en vivo</div>
+        <div class="bd" data-i18n="bYtD">Lun–Vie 09:30–18:30 KST — lectura de mercados y control de riesgo en vivo</div>
+        <span class="ba" data-i18n="bYtA">@richsignal_kr →</span>
+      </a>
+      <a class="bcard bbit" data-link="tg" target="_blank" rel="noopener">
+        <div class="bk">TELEGRAM</div>
+        <div class="bt" data-i18n="bTgT">Beneficios de socio</div>
+        <div class="bd" data-i18n="bTgD">Añade @Mamastrr en Telegram y envía tu UID para descuentos de comisiones en OrangeX / Echobit y beneficios de eventos.</div>
+        <span class="ba" data-i18n="bTgA">@Mamastrr →</span>
+      </a>
+    </div>
+
+    <div class="exline">
+      <span class="lbl" data-i18n="exLabel">Registro en exchanges</span>
+      <a data-link="orangex" target="_blank" rel="noopener sponsored">OrangeX</a>
+      <span>·</span>
+      <a data-link="echobit" target="_blank" rel="noopener sponsored">Echobit</a>
+      <span class="sep" style="margin-left:auto" data-i18n="exNote">enlaces de afiliado · beneficios de comisiones por Telegram</span>
+    </div>
+
+    <div class="exline">
+      <a class="tvlink" data-link="tv" target="_blank" rel="noopener sponsored" data-i18n="tvCta">📊 Mira gráficos y soportes/resistencias: TradingView ($15 de descuento en tu primer pago)</a>
+      <span class="sep" style="margin-left:auto" data-i18n="tvNote">enlace de afiliado · oferta oficial de TradingView</span>
+    </div>
+
+    <div class="exline">
+      <span class="lbl" data-i18n="affLabel">Programa de afiliados</span>
+      <span data-i18n="affNote">Gana 30% por venta, o 40% como miembro de Whop · sin costo inicial · 30-day attribution window · $10 minimum payout</span>
+      <a href="https://whop.com/richsignal/affiliates" target="_blank" rel="noopener">whop.com/richsignal/affiliates →</a>
+    </div>
+
+    <p class="disclaimer">
+      <b data-i18n="discT">No es asesoramiento de inversión.</b>
+      <span data-i18n="discB">Esta herramienta aplica fórmulas a los números que introduces. No promete rendimientos y los precios de liquidación reales dependen del modo de margen (cruzado/aislado), funding, nivel de comisiones y escalones de margen de mantenimiento. Cada decisión de trading y su pérdida son tuyas.</span>
+    </p>
+    <div class="qtbadge">
+      <a href="https://www.quicktoolz.com/products/richsignal-futures-trader-calculator" target="_blank" rel="noopener">
+        <img class="qt-dark" src="https://www.quicktoolz.com/badges/featured-dark.svg" alt="Featured on QuickToolz" width="180" height="54" loading="lazy" />
+        <img class="qt-light" src="https://www.quicktoolz.com/badges/featured-light.svg" alt="Featured on QuickToolz" width="180" height="54" loading="lazy" />
+      </a>
+    </div>
+    <div class="exline">
+      <span class="lbl" data-i18n="journalLbl">Diario gratis</span>
+      <a href="../trading-journal-excel/" data-i18n="journalLink">Mini diario de trading gratis en Excel (R-múltiplo y expectativa) →</a>
+      <span class="sep" style="margin-left:auto" data-i18n="journalNote">xlsx gratis · sin registro</span>
+    </div>
+    <div class="footmeta">
+      <span data-i18n="footL">© 2026 RichSignal · libre de compartir</span>
+      <span><a href="#" id="topLink" data-i18n="footTop">Volver arriba ↑</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+ * calc-core.js — pure maths for the Futures Trader Calculator
+ * No DOM access. Injected into both the free site (index.html) and the
+ * Pro workbench (pro-risk-suite.html) so both ship identical formulas.
+ * Units: prices in quote currency, sizes in contracts/coins,
+ *        percentages passed as whole numbers (e.g. 1.5 = 1.5%).
+ * ===================================================================== */
+(function (root) {
+  'use strict';
+
+  var EPS = 1e-12;
+
+  function num(v, fallback) {
+    var n = typeof v === 'number' ? v : parseFloat(String(v).replace(/,/g, ''));
+    if (!isFinite(n)) return fallback === undefined ? 0 : fallback;
+    return n;
+  }
+  function pos(v) { return v > 0; }
+
+  /* ------------------------------------------------------------------
+   * 1) POSITION SIZING
+   * Risk-first sizing: the stop distance (plus round-trip fees) decides
+   * how much notional you may carry for a given % account risk.
+   *
+   *   lossPerUnit = |entry - stop| + feeRate * (entry + stop)
+   *   qty         = riskAmount / lossPerUnit
+   *   notional    = qty * entry
+   *   margin      = notional / leverage
+   * ------------------------------------------------------------------ */
+  function positionSize(o) {
+    var balance = num(o.balance);
+    var riskPct = num(o.riskPct);
+    var entry = num(o.entry);
+    var stop = num(o.stop);
+    var leverage = num(o.leverage, 1);
+    var feeRate = num(o.feePct) / 100;
+    var out = {
+      ok: false,
+      errors: [],
+      balance: balance, riskPct: riskPct, entry: entry, stop: stop,
+      leverage: leverage, feePct: num(o.feePct)
+    };
+
+    if (!pos(balance)) out.errors.push('balance');
+    if (!pos(riskPct) || riskPct >= 100) out.errors.push('riskPct');
+    if (!pos(entry)) out.errors.push('entry');
+    if (!pos(stop)) out.errors.push('stop');
+    if (!pos(leverage)) out.errors.push('leverage');
+    if (pos(entry) && pos(stop) && Math.abs(entry - stop) < EPS) out.errors.push('stopEqualsEntry');
+    if (out.errors.length) return out;
+
+    var side = stop < entry ? 'long' : 'short';
+    var riskAmount = balance * riskPct / 100;
+    var dist = Math.abs(entry - stop);
+    var stopPct = dist / entry * 100;
+    var feePerUnit = feeRate * (entry + stop);
+
+    var qtyGross = riskAmount / dist;                      // fees ignored
+    var qtyNet = riskAmount / (dist + feePerUnit);         // fees included
+    var qty = qtyNet;
+    var notional = qty * entry;
+    var margin = notional / leverage;
+    var feeRoundTrip = qty * feePerUnit;
+    var lossPriceOnly = qty * dist;
+    var lossAtStop = lossPriceOnly + feeRoundTrip;         // == riskAmount
+
+    var requiredLeverage = notional / balance;             // leverage that exactly uses the balance as margin
+    var maxQtyByMargin = (balance * leverage) / entry;     // qty affordable with the chosen leverage
+    var marginPctOfBalance = margin / balance * 100;
+
+    out.ok = true;
+    out.side = side;
+    out.riskAmount = riskAmount;
+    out.dist = dist;
+    out.stopPct = stopPct;
+    out.qty = qty;
+    out.qtyGross = qtyGross;
+    out.notional = notional;
+    out.margin = margin;
+    out.marginPctOfBalance = marginPctOfBalance;
+    out.feeRoundTrip = feeRoundTrip;
+    out.lossPriceOnly = lossPriceOnly;
+    out.lossAtStop = lossAtStop;
+    out.requiredLeverage = requiredLeverage;
+    out.effectiveLeverage = notional / balance;
+    out.maxQtyByMargin = maxQtyByMargin;
+    out.marginShortfall = Math.max(0, margin - balance);
+    out.leverageShort = margin > balance + EPS;            // needs more leverage to fit the margin
+    out.tightStop = stopPct < 0.15;                        // <0.15% stop: fee & slippage dominate
+    // R multiples: profit targets expressed in stop distance
+    out.rTargets = [1, 1.5, 2, 3].map(function (r) {
+      return {
+        r: r,
+        price: side === 'long' ? entry + r * dist : entry - r * dist,
+        pnl: riskAmount * r
+      };
+    });
+    return out;
+  }
+
+  /* ------------------------------------------------------------------
+   * 2) DCA (average-down) + LIQUIDATION
+   *
+   *   avg      = SUM(qty_i * price_i) / SUM(qty_i)
+   *   liqLong  = avg * (1 - 1/L + mmr)
+   *   liqShort = avg * (1 + 1/L - mmr)
+   *   breakevenLong  = avg * (1 + f) / (1 - f)
+   *   breakevenShort = avg * (1 - f) / (1 + f)
+   *
+   * The liquidation formula assumes isolated margin with the position
+   * fully funded at avg/L and maintenance margin of mmr of notional.
+   * Cross margin moves the real trigger point (wallet-wide equity), so
+   * the output is a conservative reference, not an exchange guarantee.
+   * ------------------------------------------------------------------ */
+  function dcaPlan(o) {
+    var side = o.side === 'short' ? 'short' : 'long';
+    var qty0 = Math.max(0, num(o.qty0));
+    var avg0 = num(o.avg0);
+    var leverage = num(o.leverage, 1);
+    var mmr = num(o.mmrPct) / 100;
+    var feeRate = num(o.feePct) / 100;
+    var adds = Array.isArray(o.adds) ? o.adds : [];
+
+    var out = { ok: false, errors: [], side: side, adds: [] };
+    if (!pos(avg0)) out.errors.push('avg0');
+    if (!pos(leverage)) out.errors.push('leverage');
+    if (qty0 <= 0 && adds.length === 0) out.errors.push('qty0');
+    if (mmr < 0 || mmr >= 1) out.errors.push('mmr');
+    if (out.errors.length) return out;
+
+    function liq(avg, lev, m) {
+      if (!pos(avg) || !pos(lev)) return NaN;
+      var raw = side === 'long' ? avg * (1 - 1 / lev + m) : avg * (1 + 1 / lev - m);
+      if (!isFinite(raw) || raw <= 0) return NaN;             // would be liquidated at/above entry
+      var crossed = side === 'long' ? raw >= avg : raw <= avg;
+      return crossed ? NaN : raw;
+    }
+
+    var sumQty = qty0;
+    var sumCost = qty0 * avg0;
+    adds.forEach(function (a) {
+      var p = num(a.price), q = num(a.qty);
+      var row = { price: p, qty: q, notional: p * q, valid: pos(p) && pos(q) };
+      if (row.valid) { sumQty += q; sumCost += p * q; }
+      out.adds.push(row);
+    });
+
+    var avg = sumQty > 0 ? sumCost / sumQty : NaN;
+    var avgBefore = qty0 > 0 ? avg0 : NaN;
+    var liqAfter = liq(avg, leverage, mmr);
+    var liqBefore = qty0 > 0 ? liq(avg0, leverage, mmr) : NaN;
+    var be = side === 'long' ? avg * (1 + feeRate) / (1 - feeRate)
+                             : avg * (1 - feeRate) / (1 + feeRate);
+
+    out.ok = true;
+    out.qty0 = qty0;
+    out.avg0 = avg0;
+    out.addedQty = sumQty - qty0;
+    out.totalQty = sumQty;
+    out.totalNotional = sumCost;
+    out.avg = avg;
+    out.avgBefore = avgBefore;
+    out.avgShift = pos(avgBefore) ? (avg - avgBefore) / avgBefore * 100 : NaN;
+    out.avgShiftFavorable = pos(avgBefore)
+      ? (side === 'long' ? avg < avgBefore : avg > avgBefore)
+      : false;
+    out.liq = liqAfter;
+    out.liqBefore = liqBefore;
+    out.liqDistancePct = pos(liqAfter) ? Math.abs(avg - liqAfter) / avg * 100 : NaN;
+    out.breakeven = be;
+    out.breakevenDistancePct = Math.abs(be - avg) / avg * 100;
+    out.margin = sumQty > 0 ? (avg * sumQty) / leverage : NaN;
+    out.liqImpossible = !pos(liqAfter);
+    out.liqWarning = pos(leverage) && (1 / leverage) <= mmr;
+    out.liqMovePct = pos(liqAfter) ? Math.abs(avg - liqAfter) / avg * 100 : NaN;
+    return out;
+  }
+
+  /* ------------------------------------------------------------------
+   * 3) COMPOUNDING
+   *   compound: B = P0 * (1 + d)^n
+   *   simple  : B = P0 * (1 + d * n)
+   *   required daily rate for a target: d = (T/P0)^(1/n) - 1
+   *   doubling time: n = ln(2) / ln(1 + d)
+   * ------------------------------------------------------------------ */
+  function compound(o) {
+    var start = num(o.start);
+    var dailyPct = num(o.dailyPct);
+    var days = Math.floor(num(o.days));
+    var mode = o.mode === 'simple' ? 'simple' : 'compound';
+    var out = { ok: false, errors: [] };
+    if (!pos(start)) out.errors.push('start');
+    if (!isFinite(dailyPct)) out.errors.push('dailyPct');
+    if (days < 1) out.errors.push('days');
+    if (out.errors.length) return out;
+
+    var d = dailyPct / 100;
+    var balance = mode === 'simple' ? start * (1 + d * Math.min(days, 1e6))
+                                    : start * Math.pow(1 + d, days);
+    var peak = start, maxDD = 0;      // straight-line sanity path (no volatility modelled)
+    var path = [];
+    var steps = Math.min(days, 400);
+    var stride = Math.max(1, Math.round(days / steps));
+    for (var i = 0; i <= days; i += stride) {
+      var v = mode === 'simple' ? start * (1 + d * i) : start * Math.pow(1 + d, i);
+      path.push({ day: i, balance: v });
+      if (v > peak) peak = v;
+      var dd = (peak - v) / peak * 100;
+      if (dd > maxDD) maxDD = dd;
+    }
+    if (path.length === 0 || path[path.length - 1].day !== days) {
+      path.push({ day: days, balance: balance });
+    }
+    var perMonth = d > -1 ? Math.pow(1 + d, 21) - 1 : -1;   // 21 trading days
+
+    out.ok = true;
+    out.mode = mode;
+    out.start = start;
+    out.days = days;
+    out.dailyPct = dailyPct;
+    out.balance = balance;
+    out.profit = balance - start;
+    out.profitPct = (balance / start - 1) * 100;
+    out.multiple = balance / start;
+    out.path = path;
+    out.monthlyPct = perMonth * 100;
+    out.doubleDays = d > 0 ? Math.log(2) / Math.log(1 + d) : NaN;
+    out.halfDays = d < 0 ? Math.log(0.5) / Math.log(1 + d) : NaN;
+
+    if (pos(o.target) && days > 0) {
+      var target = num(o.target);
+      var req = Math.pow(target / start, 1 / days) - 1;
+      out.target = target;
+      out.targetDailyPct = req * 100;
+      out.targetReachable = isFinite(req) && req > -1;
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------------
+   * 4) R:R EXPECTANCY
+   *   E[R]        = p*avgWin - (1-p)*avgLoss
+   *   BE win rate = avgLoss / (avgWin + avgLoss)
+   *   profit factor = (p*avgWin) / ((1-p)*avgLoss)
+   *   Kelly       = p - (1-p) / (avgWin/avgLoss)
+   * ------------------------------------------------------------------ */
+  function expectancy(o) {
+    var winPct = num(o.winPct);
+    var avgWinR = num(o.avgWinR);
+    var avgLossR = num(o.avgLossR);
+    var riskPct = num(o.riskPct);
+    var trades = num(o.trades);
+    var balance = num(o.balance);
+    var out = { ok: false, errors: [] };
+    if (!(winPct >= 0 && winPct <= 100)) out.errors.push('winPct');
+    if (!pos(avgWinR)) out.errors.push('avgWinR');
+    if (!pos(avgLossR)) out.errors.push('avgLossR');
+    if (!pos(riskPct) || riskPct >= 100) out.errors.push('riskPct');
+    if (out.errors.length) return out;
+
+    var p = winPct / 100;
+    var q = 1 - p;
+    var expR = p * avgWinR - q * avgLossR;
+    var beWin = avgLossR / (avgWinR + avgLossR) * 100;
+    var pf = q > 0 ? (p * avgWinR) / (q * avgLossR) : Infinity;
+    var rr = avgWinR / avgLossR;
+    var kelly = p - q / rr;
+    var perTradePct = expR * riskPct;
+    var monthlyPct = perTradePct * trades;                       // linear
+    var monthlyComp = Math.pow(1 + perTradePct / 100, trades) - 1; // reinvested
+    var endLinear = balance > 0 ? balance * (1 + monthlyPct / 100) : NaN;
+    var endCompound = balance > 0 ? balance * Math.pow(1 + perTradePct / 100, trades) : NaN;
+    var maxWinStreak = 1 - Math.pow(q, Math.max(1, Math.round(trades * p) || 1));
+
+    out.ok = true;
+    out.winPct = winPct;
+    out.p = p;
+    out.avgWinR = avgWinR;
+    out.avgLossR = avgLossR;
+    out.rr = rr;
+    out.expR = expR;
+    out.beWin = beWin;
+    out.pf = pf;
+    out.kelly = kelly;
+    out.riskPct = riskPct;
+    out.perTradePct = perTradePct;
+    out.monthlyPct = monthlyPct;
+    out.monthlyCompPct = monthlyComp * 100;
+    out.trades = trades;
+    out.edge = expR > 0;
+    out.beMarginPct = winPct - beWin;         // how far above break-even
+    out.endLinear = endLinear;
+    out.endCompound = endCompound;
+    out.perTradeLoss = riskPct * avgLossR;    // % of account per losing trade
+    out.monthlyLossPct = riskPct * avgLossR * Math.max(1, trades * q);
+    // expected no. of R gained over the sample
+    out.totalR = expR * trades;
+    return out;
+  }
+
+  /* ------------------------------------------------------------------
+   * 5) LEVERAGE RISK MATRIX
+   * For a given price move and leverage: ROE = move% * leverage.
+   * Liquidation when move% >= 1/L - mmr (approx., isolated margin).
+   * ------------------------------------------------------------------ */
+  function leverageMatrix(o) {
+    var moves = Array.isArray(o.moves) ? o.moves : [-1, -2, -3, -5, -10, -20];
+    var levs = Array.isArray(o.levs) ? o.levs : [3, 5, 10, 20, 50];
+    var mmr = num(o.mmrPct) / 100;
+    var rows = moves.map(function (m) {
+      return {
+        move: m,
+        cells: levs.map(function (L) {
+          var roe = m * L;
+          var liqAt = (1 / L - mmr) * 100;      // adverse move that wipes the margin
+          return {
+            leverage: L,
+            roe: roe,
+            liquidated: Math.abs(m) >= liqAt && m < 0,
+            liqAt: liqAt
+          };
+        })
+      };
+    });
+    return { levs: levs, moves: moves, rows: rows, mmrPct: num(o.mmrPct) };
+  }
+
+  /* ------------------------------------------------------------------
+   * 6) JOURNAL / TRADE STATS (used by the Pro build)
+   * ------------------------------------------------------------------ */
+  function tradeStats(trades) {
+    trades = Array.isArray(trades) ? trades : [];
+    var closed = trades.filter(function (t) { return t && t.status === 'closed' && isFinite(t.pnl); });
+    var wins = closed.filter(function (t) { return t.pnl > 0; });
+    var losses = closed.filter(function (t) { return t.pnl < 0; });
+    var grossWin = wins.reduce(function (s, t) { return s + t.pnl; }, 0);
+    var grossLoss = Math.abs(losses.reduce(function (s, t) { return s + t.pnl; }, 0));
+    var pnl = closed.reduce(function (s, t) { return s + t.pnl; }, 0);
+    var rs = closed.map(function (t) { return num(t.rMultiple); }).filter(function (v) { return isFinite(v); });
+    var avgR = rs.length ? rs.reduce(function (a, b) { return a + b; }, 0) / rs.length : NaN;
+    var winR = closed.filter(function (t) { return t.pnl > 0 && isFinite(t.rMultiple); })
+      .map(function (t) { return t.rMultiple; });
+    var lossR = closed.filter(function (t) { return t.pnl < 0 && isFinite(t.rMultiple); })
+      .map(function (t) { return Math.abs(t.rMultiple); });
+    function avg(a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : NaN; }
+    var eq = [], run = 0;
+    closed.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); })
+      .forEach(function (t) { run += t.pnl; eq.push({ date: t.date, equity: run, pnl: t.pnl, symbol: t.symbol }); });
+    var peak = 0, maxDD = 0;
+    eq.forEach(function (p) { if (p.equity > peak) peak = p.equity; var dd = peak - p.equity; if (dd > maxDD) maxDD = dd; });
+    var bySymbol = {};
+    closed.forEach(function (t) {
+      var k = t.symbol || '—';
+      bySymbol[k] = bySymbol[k] || { symbol: k, n: 0, pnl: 0, wins: 0 };
+      bySymbol[k].n++; bySymbol[k].pnl += t.pnl; if (t.pnl > 0) bySymbol[k].wins++;
+    });
+    return {
+      count: closed.length,
+      wins: wins.length,
+      losses: losses.length,
+      winRate: closed.length ? wins.length / closed.length * 100 : NaN,
+      pnl: pnl,
+      grossWin: grossWin,
+      grossLoss: grossLoss,
+      profitFactor: grossLoss > 0 ? grossWin / grossLoss : (grossWin > 0 ? Infinity : NaN),
+      avgWin: avg(wins.map(function (t) { return t.pnl; })),
+      avgLoss: avg(losses.map(function (t) { return t.pnl; })),
+      best: closed.length ? Math.max.apply(null, closed.map(function (t) { return t.pnl; })) : NaN,
+      worst: closed.length ? Math.min.apply(null, closed.map(function (t) { return t.pnl; })) : NaN,
+      avgR: avgR,
+      avgWinR: avg(winR),
+      avgLossR: avg(lossR),
+      expectancyR: closed.length && isFinite(avgR) ? avgR : NaN,
+      equity: eq,
+      maxDD: maxDD,
+      bySymbol: Object.keys(bySymbol).map(function (k) { return bySymbol[k]; })
+        .sort(function (a, b) { return b.pnl - a.pnl; }),
+      open: trades.filter(function (t) { return t && t.status !== 'closed'; }).length
+    };
+  }
+
+  var api = {
+    version: '1.0.0',
+    num: num,
+    positionSize: positionSize,
+    dcaPlan: dcaPlan,
+    compound: compound,
+    expectancy: expectancy,
+    leverageMatrix: leverageMatrix,
+    tradeStats: tradeStats
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.CalcCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+   * 링크 설정 — 제휴 링크는 여기에서 관리합니다.
+   * ------------------------------------------------------------------ */
+  var LINKS = {
+    yt: 'https://www.youtube.com/@richsignal_kr',
+    tg: 'https://t.me/Mamastrr',
+    pro: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
+    proWhop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
+    orangex: 'https://www.xderi.pro/register?i=GJ4ATGS2',
+    echobit: 'https://www.echobit.com/m/register/KH4cmX',
+    tv: 'https://www.tradingview.com/?aff_id=1177915&source=FuturesCalc'
+  };
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var C = window.CalcCore;
+
+  /* ================= i18n (single language: this URL is its own edition) ================= */
+  var I18N = {};
+  I18N["es"] = {"brand": "Calculadora de Futuros", "brandSub": "por RichSignal · gratis · sin registro", "proStrip": "Pro Workbench en inglés con diario offline, exportación CSV y tracker R:R", "bnHead": "Pro Workbench: precio de lanzamiento $9 (antes $19)", "bnSub": "Diario offline · exportación CSV · tracker R:R. Las calculadoras siguen gratis.", "bnGum": "Obtener Pro $9 · Gumroad →", "bnWhop": "$9 · Whop (acceso 24 meses)", "bnTrust": "Calculadoras gratis: sin registro · el diario Pro funciona offline", "proLink": "Ver el pack Pro →", "proLifetimeCta": "Acceso 24 meses $9 (antes $19, código LAUNCH9)", "strip_msg": "Convierte tus cálculos en un registro — diario offline, tracker R:R y exportación CSV", "strip_cta_launch": "Pro Risk Suite — acceso 24 meses $9 (antes $19 · LAUNCH9) →", "strip_cta_regular": "Obtener Pro Risk Suite — acceso 24 meses $19 →", "pro_terms": "Pago único · sin suscripción · acceso 24 meses · reembolso 7 días", "dlb_1228": "Termina el 28 de dic. de 2026 a las 23:59 KST (14:59 UTC). Pro Risk Suite cuesta $9 con el código LAUNCH9 (antes $19), con acceso de 24 meses que incluye actualizaciones v1.x y reembolso de 7 días. Pago único, sin suscripción ni renovación automática tras la compra.", "dlb_fine": "Solo herramienta educativa. No es asesoramiento de inversión ni financiero. No se garantizan rendimientos.", "nudge_pos_txt": "Los cálculos previos están listos. Registra tu entrada real, el cumplimiento del stop y el resultado en el <strong>diario offline Pro</strong>.", "nudge_exp_txt": "Las simulaciones son solo una base. Sigue tu win rate y R-múltiplo reales en el <strong>dashboard Pro (exportación CSV)</strong>.", "nudge_gen_txt": "Estos números desaparecen al cerrar la pestaña. Guarda y revisa cada operación en el <strong>Pro Workbench</strong> de un solo archivo.", "nudge_cta_launch": "Acceso 24 meses $9 (antes $19) →", "nudge_cta_regular": "Ver Pro Workbench ($19) →", "cmp_title": "Calculadora gratis vs Pro Workbench", "cmp_h_feat": "Función", "cmp_h_free": "Calculadora gratis", "cmp_h_pro": "Pro Workbench (un solo HTML)", "cmp_r1_f": "Tamaño de posición · promedio a la baja · interés compuesto · expectativa", "cmp_r1_free": "Ilimitado", "cmp_r1_pro": "Ilimitado", "cmp_r2_f": "Diario de operaciones offline (entrada, stop, revisión)", "cmp_r2_pro": "Incluido (se guarda localmente en tu dispositivo)", "cmp_r3_f": "Tracker de R-múltiplo y win rate / expectativa en vivo", "cmp_r3_pro": "Incluido (dashboard auto-calculado)", "cmp_r4_f": "Exportación CSV del registro", "cmp_r4_pro": "Incluido (un clic a Excel / Sheets)", "cmp_r5_f": "Checklists extra y playbook de riesgo", "cmp_r5_pro": "Incluido", "cmp_r6_f": "Cómo funciona y precio", "cmp_r6_free": "Gratis en la web (sin login)", "cmp_r6_pro_launch": "Acceso 24 meses $9 (antes $19 · LAUNCH9)", "cmp_r6_pro_regular": "Acceso 24 meses $19", "bpro_title": "No te quedes en el cálculo — conserva tus propios datos", "bpro_desc": "Diario offline · tracker de R-múltiplo · dashboard de expectativa/win rate · exportación CSV · checklists extra · playbook de riesgo. Un único HTML que abres en tu PC: sin instalar, sin registro.", "bpro_disclaimer": "※ Esta herramienta sirve solo para registrar operaciones y calcular riesgo; no es asesoramiento de inversión ni garantiza rendimientos.", "bpro_cta_launch": "Obtener Pro Risk Suite — acceso 24 meses $9 (antes $19 · LAUNCH9) →", "bpro_cta_regular": "Obtener Pro Risk Suite — acceso 24 meses $19 →", "bpro_whop": "Pagar con Whop", "h1a": "Haz los números que cuidan tu dinero,", "h1b": "antes de pulsar Comprar.", "lede": "Ingresa saldo, % de riesgo, entrada y stop: obtén tamaño de posición, precio de liquidación, metas de interés compuesto y expectativa en una sola pantalla. Sin instalar ni cuenta.", "tab1": "Tamaño de posición", "tab2": "Promedio y liquidación", "tab3": "Interés compuesto", "tab4": "R:R y expectativa", "p1Title": "Tamaño de posición y riesgo del stop", "p1Hint": "Fija primero la pérdida y calcula el tamaño", "fBalance": "Saldo de la cuenta", "fRisk": "Riesgo por operación", "fLev": "Apalancamiento", "fEntry": "Entrada", "fStop": "Stop", "fFee": "Comisión (un lado)", "fQty0": "Tamaño actual", "fAvg0": "Entrada promedio", "fMmr": "Tasa de margen de mantenimiento", "fAdds": "Añadidos (promedio a la baja)", "addRow": "+ Añadir otra entrada", "r1QtyLbl": "Tamaño de posición", "r1Risk": "Pérdida máxima en el stop", "r1StopPct": "Distancia al stop", "r1Notional": "Exposición nocional", "r1Margin": "Margen requerido", "r1EffLev": "Apalancamiento efectivo (vs saldo)", "r1Fee": "Comisiones (ida y vuelta)", "r1Targets": "Objetivos en R", "r1TargetsHint": "1R = distancia al stop", "thR": "R", "thPrice": "Objetivo", "thPnl": "P&L", "thMove": "Movimiento", "p2Title": "Promedio a la baja y liquidación", "p2Hint": "Riesgo tras añadir", "long": "Largo", "short": "Corto", "r2AvgLbl": "Nueva entrada promedio", "r2Liq": "Liquidación (tras añadir)", "r2LiqBefore": "Liquidación (antes de añadir)", "r2LiqDist": "Margen hasta liquidación", "r2Be": "Punto de equilibrio (con comisiones)", "r2TotQty": "Tamaño total", "r2AddQty": "Tamaño añadido", "r2Notional": "Nocional total / margen", "r2Mx": "Riesgo de apalancamiento (ROE)", "r2MxNote": "La liquidación ocurre aproximadamente cuando el precio se mueve en tu contra (1/apalancamiento − tasa de mantenimiento). En margen cruzado toda la billetera es el colchón.", "p3Title": "Simulador de interés compuesto", "p3Hint": "El retorno diario que de verdad necesitas", "fStart": "Capital inicial", "fDaily": "Retorno diario", "fDays": "Periodo (días de trading)", "fTarget": "Monto objetivo (opcional)", "compound": "Compuesto", "simple": "Simple", "r3EndLbl": "Saldo final", "r3Profit": "Ganancia total", "r3Mult": "Múltiplo", "r3Month": "Por mes (21d)", "r3Double": "Tiempo para duplicar", "r3TargetDaily": "Retorno diario necesario para la meta", "p4Title": "R:R y expectativa", "p4Hint": "¿Esta estrategia de verdad paga?", "fWin": "Win rate", "fAvgWin": "Ganancia media", "fAvgLoss": "Pérdida media", "fTrades": "Operaciones por mes", "r4ExpLbl": "Expectativa por operación", "r4Be": "Win rate de equilibrio", "r4RR": "Riesgo:beneficio", "r4PF": "Profit factor", "r4Kelly": "Fracción de Kelly (máx.)", "r4Month": "Expectativa mensual (simple)", "r4MonthC": "Expectativa mensual (compuesta)", "r4Total": "Expectativa total mensual", "bYtT": "RichSignal en vivo", "bYtD": "Lun–Vie 09:30–18:30 KST — lectura de mercados y control de riesgo en vivo", "bYtA": "@richsignal_kr →", "bTgT": "Beneficios de socio", "bTgD": "Añade @Mamastrr en Telegram y envía tu UID para descuentos de comisiones en OrangeX / Echobit y beneficios de eventos.", "bTgA": "@Mamastrr →", "exLabel": "Registro en exchanges", "exNote": "enlaces de afiliado · beneficios de comisiones por Telegram", "tvCta": "📊 Mira gráficos y soportes/resistencias: TradingView ($15 de descuento en tu primer pago)", "tvNote": "enlace de afiliado · oferta oficial de TradingView", "affLabel": "Programa de afiliados", "affNote": "Gana 30% por venta, o 40% como miembro de Whop · sin costo inicial · 30-day attribution window · $10 minimum payout", "bProT": "Pro Workbench offline", "bProD": "Diario de operaciones, tracker R:R, exportación CSV y playbook de riesgo — un archivo HTML, sin instalar", "bProA": "Pro $9 · Gumroad (acceso 24 meses) →", "bProB": "$9 · Whop (acceso 24 meses) →", "discT": "No es asesoramiento de inversión.", "discB": "Esta herramienta aplica fórmulas a los números que introduces. No promete rendimientos y los precios de liquidación reales dependen del modo de margen (cruzado/aislado), funding, nivel de comisiones y escalones de margen de mantenimiento. Cada decisión de trading y su pérdida son tuyas.", "footL": "© 2026 RichSignal · libre de compartir", "footTop": "Volver arriba ↑", "docTitle": "Calculadora de Futuros - Tamaño de Posición y Riesgo", "docDesc": "Calculadora gratis de tamaño de posición para futuros: riesgo del stop, precio de liquidación, entrada promedio, riesgo:beneficio y expectativa. Sin registro.", "faq_title": "Preguntas frecuentes (FAQ)", "faq_q1": "¿Cómo calculo el tamaño de posición en futuros?", "faq_a1": "Divide el monto en riesgo entre la distancia al stop más las comisiones: tamaño = riesgo / (|entrada − stop| + comisión × (entrada + stop)).", "faq_q2": "¿Cómo se calcula el precio de liquidación tras promediar a la baja?", "faq_a2": "La calculadora actualiza primero la entrada promedio y después estima el precio de liquidación a partir de ese promedio.", "faq_q3": "¿Qué son la expectativa y el riesgo:beneficio?", "faq_a3": "La expectativa combina el win rate con la ganancia y la pérdida medias; el riesgo:beneficio compara la ganancia planeada con la pérdida planeada.", "journalLbl": "Diario gratis", "journalLink": "Mini diario de trading gratis en Excel (R-múltiplo y expectativa) →", "journalNote": "xlsx gratis · sin registro", "journalInline": "Comprueba estos números con tus operaciones reales usando el mini diario de trading gratis en Excel (R-múltiplo y expectativa) →", "journalFaq": "Registra tus operaciones con el mini diario de trading gratis en Excel (R-múltiplo y expectativa): win rate y expectativa automáticos →", "unitQty": "contratos", "unitDays": "días", "unitTrades": "ops", "unitNone": "—", "unitQtyS": "contr.", "unitDaysS": "días", "unitTradesS": "ops", "qtySub": "entrada {e} · stop {s} · riesgo {p}%", "warnMargin": "El margen requerido ({m}) supera tu saldo ({b}). Sube el apalancamiento por encima de {l}x o reduce el tamaño.", "warnTight": "El stop mide menos de 0.15% — las comisiones y el deslizamiento dominarán. Amplía 1R.", "warnStopEq": "El stop es igual a la entrada.", "warnInvalid": "Revisa los datos ingresados.", "noteMarginOk": "El margen usa el {p}% del saldo. Apalancamiento efectivo {l}x.", "noteLoss": "Una operación cerrada en el stop cuesta un {p}% fijo de la cuenta ({a}), comisiones incluidas.", "avgSub": "{q} de tamaño · nocional {n} · prom. {d}", "avgUp": "El promedio se movió {d}% en tu contra tras añadir", "avgDown": "El promedio mejoró {d}% tras añadir", "liqNone": "Sin liquidación", "liqWarn": "Con este apalancamiento el margen de mantenimiento supera al margen inicial, así que el precio de liquidación queda del lado equivocado de la entrada. Baja el apalancamiento.", "noteLiq": "Liquidación {l} · {d}% de margen desde el promedio. En margen cruzado toda la billetera es el colchón.", "beNone": "—", "mxNote": "Calculado con promedio {a}, mantenimiento {m}%", "endSub": "{d} días · {x}x", "monthNone": "—", "targetNone": "Ingresa un monto objetivo", "targetOk": "necesita {d}%/día (ingresaste {a}%)", "targetHard": "Llegar en este plazo exige {d}%/día — con reinversión y de forma optimista.", "expSub": "con {p}% de riesgo por operación = {e}% de la cuenta", "beLine": "Bajo un win rate de {b}% la expectativa a largo plazo es negativa. Tu dato está {m}pp por encima.", "beBad": "Tu win rate está por debajo del punto de equilibrio de {b}% — esto pierde con el tiempo.", "kellyBad": "Kelly es negativo — reduce el riesgo o mejora la relación riesgo:beneficio.", "totalLine": "{n} operaciones → {r}R esperados · {p}% simple · una pérdida cuesta {l}% de la cuenta", "f1": "tamaño = riesgo ÷ (|entrada − stop| + comisión × (entrada + stop))", "f3": "B = P₀ × (1 + d)ⁿ", "f4": "E[R] = p × W − (1 − p) × L", "timer_prefix": "Termina en ", "warnFast": "Con un {d}%/día, 21 días son un {m}%. En la práctica primero fallan el drawdown y la psicología: planifica con la mitad.", "kellyNeg": "negativo", "shop_title": "Herramientas y plantillas", "shop_sub": "La calculadora gratuita sigue siendo gratis. Estas son las herramientas de pago para registrar, revisar y validar tus operaciones.", "free_t": "Mini diario de trading gratis (Excel)", "free_d": "Una hoja de registro de operaciones con win rate y expectativa automáticos. .xlsx, sin registro.", "free_cta": "Descargar el .xlsx gratis →", "shop_pro_tag": "PRO RISK SUITE", "shop_pro_name": "Pro Risk Suite (workbench offline)", "shop_pro_desc": "Diario offline · R-múltiplo · exportación CSV · playbook de riesgo. Un solo HTML, sin instalar.", "shop_pro_note_launch": "Con el código LAUNCH9: $19 → $9 (hasta el 28 de dic. de 2026, 23:59 KST)", "shop_pro_note_regular": "Acceso de 24 meses · pago único", "shop_pro_cta_launch": "Comprar Pro Risk Suite por $9 (antes $19 · LAUNCH9) →", "shop_pro_cta_regular": "Comprar Pro Risk Suite por $19 →", "shop_journal_tag": "TRADING JOURNAL TEMPLATE", "shop_journal_name": "Trading Journal Template (Excel)", "shop_journal_desc": "Versión completa del diario en Excel: R-múltiplo, win rate, expectativa y resúmenes de revisión.", "shop_journal_cta": "Comprar Trading Journal por $29 →", "shop_journal_note": "$29 · pago único · acceso 24 meses", "shop_bundle_tag": "BUNDLE · MEJOR PRECIO", "shop_bundle_name": "Bundle (Pro Risk Suite + Trading Journal)", "shop_bundle_desc": "Los dos juntos por $24.99 (precio normal $48). Acceso de 24 meses, pago único.", "shop_bundle_cta": "Comprar el bundle por $24.99 →", "shop_bundle_note": "Antes $48 · ahora $24.99", "shop_whop": "Pagar con Whop", "shop_payhip": "Pagar con Payhip", "shop_was": "antes"};
+  var lang = "es";
+  var HTML_LANG = "es";
+  var OG_LOCALE = "es_ES";
+  var NUM_LOCALE = "es-ES";
+  function t(k) { return (I18N[lang] && I18N[lang][k] !== undefined) ? I18N[lang][k] : k; }
+  /* ------------------------------------------------------------------
+   * Pro offer state (G2 5) — LAUNCH9 ($9) runs until 2026-12-28 14:59 UTC
+   * (2026-12-28 23:59 KST). After that every Pro link, label and the
+   * comparison-table price cell switch to the regular $19 offer.
+   * ------------------------------------------------------------------ */
+  var PRO_DEADLINE = Date.parse('2026-12-28T14:59:00Z'); // = 2026-12-28 23:59 KST
+  var PRO_UTM_SOURCE = 'futures_calc';
+  var PRO_LINK = {
+    gumroadLaunch: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
+    gumroadRegular: 'https://ocruser.gumroad.com/l/pro-risk-suite',
+    whopLaunch: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
+    whopRegular: 'https://whop.com/checkout/plan_kH48WBPCjXvfV'
+  };
+  function proIsLaunch() { return Date.now() < PRO_DEADLINE; }
+  function proUrl(base, medium, campaign) {
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    return base + sep + 'utm_source=' + PRO_UTM_SOURCE + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=' + campaign;
+  }
+  function applyProOffer() {
+    var launch = proIsLaunch();
+    var campaign = launch ? 'launch9' : 'regular19';
+    $$('[data-pro-link]').forEach(function (a) {
+      var medium = a.getAttribute('data-pro-link');
+      var cta = a.getAttribute('data-pro-cta');
+      a.href = proUrl(launch ? PRO_LINK.gumroadLaunch : PRO_LINK.gumroadRegular, medium, campaign);
+      var key = cta === 'strip' ? (launch ? 'strip_cta_launch' : 'strip_cta_regular')
+              : cta === 'card' ? (launch ? 'bpro_cta_launch' : 'bpro_cta_regular')
+              : (launch ? 'nudge_cta_launch' : 'nudge_cta_regular');
+      a.textContent = t(key);
+      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+    });
+    $$('[data-pro-whop-link]').forEach(function (a) {
+      a.href = proUrl(launch ? PRO_LINK.whopLaunch : PRO_LINK.whopRegular, 'bottom_card_whop', campaign);
+      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+    });
+    $$('[data-pro-price-cell]').forEach(function (el) {
+      el.textContent = t(launch ? 'cmp_r6_pro_launch' : 'cmp_r6_pro_regular');
+      el.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+    });
+    var timerEl = document.getElementById('proTimer');
+    if (timerEl && !launch) timerEl.style.display = 'none';
+    /* shop cards: Pro price/CTA follow the same LAUNCH9 -> regular switch */
+    $$('[data-shop-pro-gum]').forEach(function (a) {
+      a.href = proUrl(launch ? PRO_LINK.gumroadLaunch : PRO_LINK.gumroadRegular, 'shop_pro', campaign);
+      a.textContent = t(launch ? 'shop_pro_cta_launch' : 'shop_pro_cta_regular');
+      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+    });
+    $$('[data-shop-pro-whop]').forEach(function (a) {
+      a.href = proUrl(launch ? PRO_LINK.whopLaunch : PRO_LINK.whopRegular, 'shop_pro_whop', campaign);
+      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+    });
+    $$('[data-shop-pro-price]').forEach(function (el) {
+      el.textContent = launch ? '$9' : '$19';
+      el.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+    });
+    $$('[data-shop-pro-was]').forEach(function (el) { el.style.display = launch ? '' : 'none'; });
+    $$('[data-shop-pro-note]').forEach(function (el) {
+      el.textContent = t(launch ? 'shop_pro_note_launch' : 'shop_pro_note_regular');
+    });
+  }
+  var countdownTimer = null;
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function updateCountdown() {
+    var timerEl = document.getElementById('proTimer');
+    var diff = PRO_DEADLINE - Date.now();
+    if (diff <= 0) {
+      if (timerEl) timerEl.style.display = 'none';
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      return false;
+    }
+    if (timerEl) {
+      timerEl.style.display = '';
+      var h = Math.floor(diff / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      timerEl.textContent = t('timer_prefix') + pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+    }
+    return true;
+  }
+  /* Deadline notice banner — the row hides once its deadline passes.
+   * 12/28 23:59 KST = 2026-12-28 14:59 UTC. (Expired rows stay hidden.) */
+  var DLB_DEADLINES = {
+    dlb1228: Date.parse('2026-12-28T14:59:00Z')
+  };
+  function applyDeadlineBanner() {
+    var now = Date.now(), any = false;
+    Object.keys(DLB_DEADLINES).forEach(function (id) {
+      var row = document.getElementById(id);
+      if (!row) return;
+      var live = now < DLB_DEADLINES[id];
+      row.hidden = !live;
+      if (live) any = true;
+    });
+    var box = document.getElementById('dlbanner');
+    if (box) box.hidden = !any;
+  }
+  function tickProOffer() {
+    applyDeadlineBanner();           // hide each banner row once its deadline has passed
+    if (updateCountdown()) return;   // still before the deadline
+    applyProOffer();                 // deadline just passed -> switch to $19
+  }
+  /* FAQPage JSON-LD stays identical to the visible FAQ text and follows the UI language */
+  function applyFaqLd() {
+    var el = document.getElementById('faqLd');
+    if (!el || !window.JSON) return;
+    var items = [];
+    for (var n = 1; n <= 3; n++) {
+      items.push({
+        '@type': 'Question',
+        name: t('faq_q' + n),
+        acceptedAnswer: { '@type': 'Answer', text: t('faq_a' + n) }
+      });
+    }
+    el.textContent = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      inLanguage: HTML_LANG, mainEntity: items
+    });
+  }
+  function applyI18n() {
+    document.documentElement.lang = HTML_LANG;
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (I18N[lang] && I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    $$('[data-i18n-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-html');
+      if (I18N[lang] && I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    if (!document.getElementById('f1').dataset.locked) document.getElementById('f1').textContent = t('f1');
+    document.getElementById('f3').textContent = t('f3');
+    document.getElementById('f4').textContent = t('f4');
+    /* title & description follow the UI language (tab, bookmarks, shares) */
+    document.title = t('docTitle');
+    [['name', 'description', 'docDesc'], ['property', 'og:title', 'docTitle'],
+     ['property', 'og:description', 'docDesc']].forEach(function (m) {
+      var el = document.querySelector('meta[' + m[0] + '="' + m[1] + '"]');
+      if (el && I18N[lang] && I18N[lang][m[2]]) el.setAttribute('content', I18N[lang][m[2]]);
+    });
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute('content', OG_LOCALE);
+    applyFaqLd();
+    applyProOffer();
+    applyDeadlineBanner();
+    updateCountdown();
+    renderAll();
+  }
+  function tmpl(s, map) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; });
+  }
+
+  /* ================= formatting ================= */
+  var sym = 'USDT';
+  function nf(v, d) {
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    var dec = d;
+    if (dec === undefined) {
+      var a = Math.abs(v);
+      dec = a >= 1000 ? 2 : a >= 1 ? 2 : a >= 0.01 ? 4 : 8;
+    }
+    return new Intl.NumberFormat(NUM_LOCALE, {
+      minimumFractionDigits: dec, maximumFractionDigits: dec
+    }).format(v);
+  }
+  function money(v, d) { return (isFinite(v) ? nf(v, d) : '—') + ' ' + sym; }
+  function pct(v, d) { return (isFinite(v) ? nf(v, d === undefined ? 2 : d) : '—') + '%'; }
+  function signed(v, d, s) {
+    if (!isFinite(v)) return '—';
+    var t2 = nf(Math.abs(v), d);
+    return (v > 0 ? '+' : v < 0 ? '−' : '') + t2 + (s || '');
+  }
+  function qtyFmt(v) {
+    if (!isFinite(v)) return '—';
+    var a = Math.abs(v);
+    return nf(v, a >= 1000 ? 2 : a >= 1 ? 4 : a >= 0.001 ? 6 : 8);
+  }
+  function val(id) {
+    var el = document.getElementById(id);
+    if (!el) return 0;
+    var n = parseFloat(String(el.value).replace(/,/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function setText(id, txt, cls) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = txt;
+    if (cls !== undefined) el.className = cls;
+  }
+  function setWarn(id, msg) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.classList.add('on'); }
+    else { el.textContent = ''; el.classList.remove('on'); }
+  }
+
+  /* ================= tabs ================= */
+  var tabs = $$('.tab');
+  function selectTab(n) {
+    tabs.forEach(function (b) {
+      var on = b.id === 'tab-' + n;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      var p = document.getElementById('p-' + b.id.split('-')[1]);
+      if (p) p.hidden = !on;
+    });
+    if (n === 3) drawCurve();
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () { selectTab(b.id.replace('tab-', '')); });
+  });
+  $('#topLink').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ================= theme & links ================= */
+  var themeBtn = $('#themeBtn');
+  var savedTheme = localStorage.getItem('ftc-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+  themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('ftc-theme', next);
+    drawCurve();
+  });
+  $$('[data-link]').forEach(function (a) {
+    var k = a.getAttribute('data-link');
+    if (LINKS[k]) a.href = LINKS[k];
+  });
+
+  /* ================= panel 1 ================= */
+  function render1() {
+    var r = C.positionSize({
+      balance: val('i-balance'), riskPct: val('i-risk'), entry: val('i-entry'),
+      stop: val('i-stop'), leverage: val('i-lev'), feePct: val('i-fee')
+    });
+    var rbody = document.getElementById('r1-rbody');
+    if (!r.ok) {
+      setText('r1-qty', '—', 'val');
+      setText('r1-qty-sub', t('warnInvalid'));
+      ['r1-risk', 'r1-stop', 'r1-notional', 'r1-margin', 'r1-efflev', 'r1-fee'].forEach(function (id) { setText(id, '—'); });
+      rbody.innerHTML = '';
+      setWarn('w1', r.errors.indexOf('stopEqualsEntry') >= 0 ? t('warnStopEq') : t('warnInvalid'));
+      return;
+    }
+    setText('r1-qty', qtyFmt(r.qty) + ' ' + t('unitQty'), 'val');
+    setText('r1-qty-sub', tmpl(t('qtySub'), {
+      e: nf(r.entry, 4), s: nf(r.stop, 4), p: nf(r.riskPct, 2)
+    }));
+    setText('r1-risk', money(-r.lossAtStop, 2), 'v down');
+    setText('r1-stop', pct(r.stopPct, 2) + ' · ' + (r.side === 'long' ? 'LONG' : 'SHORT'), 'v muted');
+    setText('r1-notional', money(r.notional, 2), 'v');
+    setText('r1-margin', money(r.margin, 2), 'v');
+    setText('r1-efflev', nf(r.effectiveLeverage, 2) + 'x', 'v muted');
+    setText('r1-fee', money(r.feeRoundTrip, 2), 'v muted');
+    setText('r1-note', tmpl(t('noteLoss'), { p: nf(r.riskPct, 2), a: money(r.riskAmount, 2) }) + ' ' +
+      tmpl(t('noteMarginOk'), { p: nf(r.marginPctOfBalance, 1), l: nf(r.effectiveLeverage, 2) }));
+
+    var warn = '';
+    if (r.leverageShort) warn = tmpl(t('warnMargin'), {
+      m: money(r.margin, 2), b: money(r.balance, 2), l: nf(Math.ceil(r.requiredLeverage * 100) / 100, 2)
+    });
+    else if (r.tightStop) warn = t('warnTight');
+    setWarn('w1', warn);
+
+    document.getElementById('f1').textContent = t('f1');
+    rbody.innerHTML = r.rTargets.map(function (x) {
+      return '<tr><td>' + x.r.toFixed(1) + 'R</td><td>' + nf(x.price, 4) + '</td><td class="pos">+' + nf(x.pnl, 2) + '</td></tr>';
+    }).join('');
+  }
+
+  /* ================= panel 2 ================= */
+  var side = 'long';
+  var adds = [{ price: 90, qty: 1 }];
+  function renderAdds() {
+    var box = document.getElementById('adds');
+    box.innerHTML = adds.map(function (a, i) {
+      return '<div class="add-row">' +
+        '<div class="inp"><input type="number" inputmode="decimal" step="any" min="0" data-add="price" data-i="' + i + '" value="' + a.price + '" aria-label="price"></div>' +
+        '<div class="inp"><input type="number" inputmode="decimal" step="any" min="0" data-add="qty" data-i="' + i + '" value="' + a.qty + '" aria-label="qty"></div>' +
+        '<button class="del" data-del="' + i + '" aria-label="remove">×</button>' +
+        '</div>';
+    }).join('');
+  }
+  document.getElementById('adds').addEventListener('input', function (e) {
+    var f = e.target.getAttribute('data-add');
+    if (!f) return;
+    var i = +e.target.getAttribute('data-i');
+    var n = parseFloat(e.target.value);
+    adds[i][f] = isFinite(n) ? n : 0;
+    render2();
+  });
+  document.getElementById('adds').addEventListener('click', function (e) {
+    var i = e.target.getAttribute('data-del');
+    if (i === null) return;
+    adds.splice(+i, 1);
+    renderAdds();
+    render2();
+  });
+  document.getElementById('addBtn').addEventListener('click', function () {
+    var last = adds[adds.length - 1] || { price: val('i-avg0') * 0.95 || 95, qty: 1 };
+    adds.push({ price: Math.round((last.price * 0.96 || 95) * 100) / 100, qty: last.qty || 1 });
+    renderAdds();
+    render2();
+  });
+  $$('#seg2 button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      side = b.getAttribute('data-side');
+      $$('#seg2 button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      render2();
+    });
+  });
+
+  function render2() {
+    var r = C.dcaPlan({
+      side: side, qty0: val('i-qty0'), avg0: val('i-avg0'), leverage: val('i-lev2'),
+      mmrPct: val('i-mmr'), feePct: val('i-fee2'), adds: adds
+    });
+    if (!r.ok) {
+      setText('r2-avg', '—', 'val');
+      setText('r2-avg-sub', t('warnInvalid'));
+      ['r2-liq', 'r2-liq-before', 'r2-liq-dist', 'r2-be', 'r2-qty', 'r2-addqty', 'r2-notional'].forEach(function (id) { setText(id, '—'); });
+      document.getElementById('mx-body').innerHTML = '';
+      setWarn('w2', t('warnInvalid'));
+      return;
+    }
+    setText('r2-avg', nf(r.avg, 4), 'val');
+    var shift = Math.abs(r.avgShift);
+    setText('r2-avg-sub', tmpl(t('avgSub'), {
+      q: qtyFmt(r.totalQty), n: money(r.totalNotional, 2), d: nf(r.avg, 4)
+    }) + (isFinite(r.avgShift) ? ' · ' + (r.avg < r.avgBefore ? '▼ ' : '▲ ') + nf(shift, 2) + '%' : ''));
+
+    var liqTxt = posNum(r.liq) ? nf(r.liq, 4) : t('liqNone');
+    setText('r2-liq', liqTxt, posNum(r.liq) ? 'v warn' : 'v muted');
+    setText('r2-liq-before', posNum(r.liqBefore) ? nf(r.liqBefore, 4) : t('liqNone'), 'v muted');
+    setText('r2-liq-dist', posNum(r.liq) ? pct(r.liqDistancePct, 2) : '—', posNum(r.liq) ? 'v' : 'v muted');
+    setText('r2-be', nf(r.breakeven, 4), 'v');
+    setText('r2-qty', qtyFmt(r.totalQty), 'v muted');
+    setText('r2-addqty', '+' + qtyFmt(r.addedQty), 'v muted');
+    setText('r2-notional', money(r.totalNotional, 2) + ' / ' + money(r.margin, 2), 'v sm');
+
+    var warn = '';
+    if (r.liqWarning) warn = t('liqWarn');
+    setWarn('w2', warn);
+    setText('r2-note', posNum(r.liq) ? tmpl(t('noteLiq'), { l: nf(r.liq, 4), d: nf(r.liqDistancePct, 2) }) : '');
+
+    // leverage matrix
+    var m = C.leverageMatrix({ mmrPct: val('i-mmr'), levs: [5, 10, 20, 50, 100] });
+    document.getElementById('mx-body').innerHTML = m.rows.map(function (row) {
+      return '<tr><td>' + nf(row.move, 0) + '%</td>' + row.cells.map(function (c) {
+        return '<td class="' + (c.liquidated ? 'liq' : c.roe >= 0 ? 'pos' : 'neg') + '">' +
+          (c.liquidated ? 'LIQ' : signed(c.roe, 0, '%')) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    setText('r2-mx-note', tmpl(t('mxNote'), { a: nf(r.avg, 2), m: nf(val('i-mmr'), 2) }));
+  }
+  function posNum(v) { return isFinite(v) && v > 0; }
+
+  /* ================= panel 3 ================= */
+  var mode3 = 'compound';
+  $$('#seg3 button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode3 = b.getAttribute('data-mode');
+      $$('#seg3 button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      render3();
+    });
+  });
+  var lastCurve = [];
+  function render3() {
+    var r = C.compound({
+      start: val('i-start'), dailyPct: val('i-daily'), days: val('i-days'),
+      mode: mode3, target: val('i-target')
+    });
+    if (!r.ok) {
+      setText('r3-end', '—', 'val');
+      setText('r3-end-sub', t('warnInvalid'));
+      ['r3-profit', 'r3-mult', 'r3-month', 'r3-double', 'r3-target-daily'].forEach(function (id) { setText(id, '—'); });
+      lastCurve = [];
+      setWarn('w3', t('warnInvalid'));
+      drawCurve();
+      return;
+    }
+    lastCurve = r.path;
+    setText('r3-end', money(r.balance, 2), 'val');
+    setText('r3-end-sub', tmpl(t('endSub'), { d: r.days, x: nf(r.multiple, 2) }));
+    setText('r3-profit', signed(r.profit, 2) + ' ' + sym + ' (' + signed(r.profitPct, 1, '%') + ')',
+      r.profit >= 0 ? 'v up' : 'v down');
+    setText('r3-mult', nf(r.multiple, 2) + 'x', 'v muted');
+    setText('r3-month', r.dailyPct > -100 ? signed(r.monthlyPct, 2, '%') : '—', r.monthlyPct >= 0 ? 'v' : 'v down');
+    setText('r3-double', isFinite(r.doubleDays) ? nf(Math.ceil(r.doubleDays), 0) + ' ' + t('unitDays') : (isFinite(r.halfDays) ? '−' + nf(Math.ceil(r.halfDays), 0) + ' ' + t('unitDays') : '—'), 'v muted');
+    if (r.target) {
+      setText('r3-target-daily', signed(r.targetDailyPct, 3, '%'), r.targetDailyPct > 0 ? 'v warn' : 'v');
+      setText('r3-note', tmpl(t('targetHard'), { d: nf(r.targetDailyPct, 3) }));
+    } else {
+      setText('r3-target-daily', t('targetNone'), 'v muted');
+      setText('r3-note', '');
+    }
+    setWarn('w3', r.dailyPct >= 5 ? tmpl(t('warnFast'), { d: nf(r.dailyPct, 1), m: nf(r.monthlyPct, 0) }) : '');
+    document.getElementById('f3').textContent = mode3 === 'compound' ? t('f3') : 'B = P₀ × (1 + d × n)';
+    drawCurve();
+  }
+
+  function drawCurve() {
+    var cv = document.getElementById('c3');
+    if (!cv) return;
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth || 320, h = cv.clientHeight || 168;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    var ctx = cv.getContext ? cv.getContext('2d') : null;
+    if (!ctx) return;   // 캔버스 없는 환경(구형 브라우저·프린트 미리보기)에서도 계산은 그대로
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var pts = lastCurve;
+    var css = getComputedStyle(document.documentElement);
+    var up = css.getPropertyValue('--up').trim() || '#2ee6a8';
+    var line = css.getPropertyValue('--line').trim() || '#1e2836';
+    var t3 = css.getPropertyValue('--text-3').trim() || '#6b7d92';
+    var padL = 8, padR = 8, padT = 12, padB = 18;
+    if (!pts || pts.length < 2) {
+      ctx.fillStyle = t3; ctx.font = '11px ui-monospace, monospace';
+      ctx.fillText('—', w / 2 - 4, h / 2);
+      return;
+    }
+    var min = Math.min.apply(null, pts.map(function (p) { return p.balance; }));
+    var max = Math.max.apply(null, pts.map(function (p) { return p.balance; }));
+    if (max === min) { max = min + 1; }
+    var span = max - min;
+    min -= span * 0.08; max += span * 0.08;
+    var xs = function (i) { return padL + (w - padL - padR) * (i / (pts.length - 1)); };
+    var ys = function (v) { return padT + (h - padT - padB) * (1 - (v - min) / (max - min)); };
+
+    ctx.strokeStyle = line; ctx.lineWidth = 1;
+    for (var g = 0; g <= 3; g++) {
+      var yy = padT + (h - padT - padB) * g / 3;
+      ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w - padR, yy); ctx.stroke();
+    }
+    var grad = ctx.createLinearGradient(0, padT, 0, h - padB);
+    grad.addColorStop(0, 'rgba(46,230,168,.28)');
+    grad.addColorStop(1, 'rgba(46,230,168,0)');
+    ctx.beginPath();
+    pts.forEach(function (p, i) { i ? ctx.lineTo(xs(i), ys(p.balance)) : ctx.moveTo(xs(i), ys(p.balance)); });
+    ctx.lineTo(xs(pts.length - 1), h - padB);
+    ctx.lineTo(xs(0), h - padB);
+    ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+
+    ctx.beginPath();
+    pts.forEach(function (p, i) { i ? ctx.lineTo(xs(i), ys(p.balance)) : ctx.moveTo(xs(i), ys(p.balance)); });
+    ctx.strokeStyle = up; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+
+    ctx.fillStyle = t3; ctx.font = '10px ui-monospace, monospace';
+    ctx.fillText(nf(max, 0), padL + 2, padT + 9);
+    ctx.fillText(nf(min, 0), padL + 2, h - padB - 3);
+    ctx.textAlign = 'right';
+    ctx.fillText('D' + pts[pts.length - 1].day, w - padR - 2, h - padB - 3);
+    ctx.textAlign = 'left';
+  }
+  window.addEventListener('resize', function () { drawCurve(); });
+
+  /* ================= panel 4 ================= */
+  function render4() {
+    var r = C.expectancy({
+      winPct: val('i-win'), avgWinR: val('i-avgwin'), avgLossR: val('i-avgloss'),
+      riskPct: val('i-risk4'), trades: val('i-trades'), balance: 1000
+    });
+    if (!r.ok) {
+      setText('r4-exp', '—', 'val');
+      setText('r4-exp-sub', t('warnInvalid'));
+      ['r4-be', 'r4-rr', 'r4-pf', 'r4-kelly', 'r4-month', 'r4-monthc', 'r4-total'].forEach(function (id) { setText(id, '—'); });
+      setWarn('w4', t('warnInvalid'));
+      return;
+    }
+    setText('r4-exp', signed(r.expR, 3, 'R'), 'val' + (r.edge ? '' : ' down'));
+    document.getElementById('r4-exp').style.color = r.edge ? '' : 'var(--down)';
+    setText('r4-exp-sub', tmpl(t('expSub'), { p: nf(r.riskPct, 2), e: signed(r.perTradePct, 3) }));
+    setText('r4-be', pct(r.beWin, 1), 'v');
+    setText('r4-rr', '1 : ' + nf(r.rr, 2), 'v muted');
+    setText('r4-pf', isFinite(r.pf) ? nf(r.pf, 2) : '∞', r.pf >= 1 ? 'v up' : 'v down');
+    setText('r4-kelly', r.kelly > 0 ? pct(r.kelly * 100, 1) : t('kellyNeg'), r.kelly > 0 ? 'v muted' : 'v down');
+    setText('r4-month', signed(r.monthlyPct, 2, '%'), r.monthlyPct >= 0 ? 'v up' : 'v down');
+    setText('r4-monthc', signed(r.monthlyCompPct, 2, '%'), r.monthlyCompPct >= 0 ? 'v up' : 'v down');
+    setText('r4-total', tmpl(t('totalLine'), {
+      n: nf(r.trades, 0), r: signed(r.totalR, 2), p: signed(r.monthlyPct, 2), l: nf(r.perTradeLoss, 2)
+    }), 'v sm');
+    setText('r4-note', r.edge
+      ? tmpl(t('beLine'), { b: nf(r.beWin, 1), m: signed(r.beMarginPct, 1) })
+      : tmpl(t('beBad'), { b: nf(r.beWin, 1) }));
+    setWarn('w4', r.kelly <= 0 ? t('kellyBad') : '');
+    document.getElementById('f4').textContent = t('f4');
+  }
+
+  /* ================= boot ================= */
+  function renderAll() { render1(); render2(); render3(); render4(); }
+  ['i-balance', 'i-risk', 'i-entry', 'i-stop', 'i-lev', 'i-fee'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render1);
+  });
+  ['i-qty0', 'i-avg0', 'i-lev2', 'i-mmr', 'i-fee2'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render2);
+  });
+  ['i-start', 'i-daily', 'i-days', 'i-target'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render3);
+  });
+  ['i-win', 'i-avgwin', 'i-avgloss', 'i-risk4', 'i-trades'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render4);
+  });
+
+  renderAdds();
+  applyI18n();
+  if (proIsLaunch()) countdownTimer = setInterval(tickProOffer, 1000);
+  // URL hash: #pro, #tab2 등으로 바로 열기
+  var h = (location.hash || '').replace('#', '');
+  if (h === 'tab2' || h === 'tab3' || h === 'tab4') selectTab(h.slice(-1));
+  if (window.CalcCore && window.CalcCore.version) {
+    var meta = document.createElement('meta');
+    meta.name = 'generator';
+    meta.content = 'futures-calc v' + window.CalcCore.version;
+    document.head.appendChild(meta);
+  }
+})();
+</script>
+
+<style>
+.rs-nudge{margin:.6rem 0 0;font-size:.85rem;line-height:1.45;opacity:.8}
+.rs-nudge a{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+</style>
+<script>
+/* =====================================================================
+ * Result-adjacent Pro nudge — one muted line right under a result.
+ * Shows only after the visitor has actually worked a calculator (3+ edits),
+ * only when that result means something, and once per calculator per session.
+ * ===================================================================== */
+(function () {
+  'use strict';
+  var PRO_URL = 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9';
+  var T = {"size": "¿Guardar esta configuración (tamaño, stop, 1R)? El diario Pro la registra offline como una fila CSV.", "liq": "¿Revisar este margen hasta la liquidación junto a tu stop en cada operación? El diario Pro lo marca al registrar.", "ev": "La expectativa es negativa con estos datos. Registra tu R real por operación en el diario Pro y pruébalo con datos.", "link": "Ver Pro"};
+  var RULES = [
+    { key: 'size', root: '#p-1', anchor: '#r1-qty-sub', text: T.size,
+      when: function () { var el = document.getElementById('r1-qty'); return !!el && /\d/.test(el.textContent); } },
+    { key: 'liq', root: '#p-2', anchor: '#r2-note', text: T.liq,
+      when: function () { var el = document.getElementById('r2-liq'); return !!el && /\d/.test(el.textContent); } },
+    { key: 'ev', root: '#p-4', anchor: '#r4-exp', text: T.ev,
+      when: function () { var el = document.getElementById('r4-exp'); return !!el && /^\s*[\u2212-]/.test(el.textContent); } }
+  ];
+  function seen(k) { try { return sessionStorage.getItem('rsn_' + k) === '1'; } catch (e) { return false; } }
+  function mark(k) { try { sessionStorage.setItem('rsn_' + k, '1'); } catch (e) {} }
+  function show(rule) {
+    var anchor = document.querySelector(rule.anchor);
+    if (!anchor) return;
+    var host = anchor.closest('.res-hero') || anchor;
+    if (host.parentNode && host.parentNode.querySelector('.rs-nudge')) return;
+    var p = document.createElement('p');
+    p.className = 'rs-nudge';
+    p.appendChild(document.createTextNode(rule.text + ' '));
+    var a = document.createElement('a');
+    a.href = (Date.now() < Date.parse('2026-12-28T14:59:00Z')) ? PRO_URL : 'https://ocruser.gumroad.com/l/pro-risk-suite';
+    a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = T.link;
+    p.appendChild(a);
+    host.insertAdjacentElement('afterend', p);
+  }
+  RULES.forEach(function (rule) {
+    var root = document.querySelector(rule.root);
+    if (!root || seen(rule.key)) return;
+    var edits = 0, timer = null;
+    root.addEventListener('input', function () {
+      edits++;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (edits < 3 || seen(rule.key)) return;
+        if (rule.when && !rule.when()) return;
+        show(rule);
+        mark(rule.key);
+      }, 900);
+    });
+  });
+})();
+</script>
+</body>
+</html>
