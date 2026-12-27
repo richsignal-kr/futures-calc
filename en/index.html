@@ -38,6 +38,7 @@
 <meta name="twitter:description" content="Free futures position size calculator for stop risk, liquidation price, average entry, risk reward and expectancy. No sign-up.">
 <meta name="twitter:image" content="https://richsignal-kr.github.io/futures-calc/en/og.png">
 <meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="ZhZexu05urKFclV1n_sIqyOyx5qWk-zX3crjot27r7s" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Futures Trader Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "url": "https://richsignal-kr.github.io/futures-calc/en/", "description": "Free futures position size calculator for stop risk, liquidation price, average entry, risk reward and expectancy. No sign-up.", "featureList": "Position sizing and stop risk, DCA and liquidation price, compounding simulator, R:R and expectancy", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "RichSignal", "url": "https://www.youtube.com/@richsignal_kr"}}</script>
 <script type="application/ld+json" id="faqLd">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How do I calculate position size for a futures trade?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your risk amount by stop distance plus fees, using qty = risk / (|entry - stop| + fee x (entry + stop))."}}, {"@type": "Question", "name": "How is liquidation price calculated after averaging down?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator updates average entry first, then estimates liquidation price from that average."}}, {"@type": "Question", "name": "What is expectancy and risk-reward?", "acceptedAnswer": {"@type": "Answer", "text": "Expectancy combines win rate with average gain and loss. Risk-reward compares planned gain with planned loss."}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0e14'/%3E%3Cpath d='M7 22l5-7 4 4 4-6 5 6' stroke='%232ee6a8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -244,6 +245,8 @@
   .kv.wide { grid-column: 1 / -1; }
   .v.up { color: var(--up); } .v.down { color: var(--down); } .v.warn { color: var(--warn); } .v.muted { color: var(--text-2); }
   .note { font-size: 11.5px; color: var(--text-3); margin-top: 9px; line-height: 1.45; }
+  .jlink { font-size: 12.5px; color: var(--text-2); margin: 12px 0 0; line-height: 1.55; }
+  .jlink a { color: var(--accent); font-weight: 600; }
   .formula {
     font: 500 11px/1.55 var(--mono); color: var(--text-3);
     background: var(--panel-2); border: 1px dashed var(--line); border-radius: 9px;
@@ -730,6 +733,7 @@
           <div class="kv wide"><span class="k" data-i18n="r4Total">Monthly total expectation</span><span class="v sm" id="r4-total">—</span></div>
         </div>
         <div class="note" id="r4-note"></div>
+        <p class="jlink"><a href="../trading-journal-excel/" data-i18n="journalInline">Check these numbers against your real trades with the free mini trading journal Excel (R-multiple & expectancy) →</a></p>
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">Simulations are just a baseline. Track your real win rate and R-multiple in the <strong>Pro Dashboard (CSV export)</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
@@ -755,6 +759,7 @@
       <h3 data-i18n="faq_q3">What is expectancy and risk-reward?</h3>
       <p data-i18n="faq_a3">Expectancy combines win rate with average gain and loss. Risk-reward compares planned gain with planned loss.</p>
     </div>
+    <p class="jlink"><a href="../trading-journal-excel/" data-i18n="journalFaq">Log your trades with the free mini trading journal Excel (R-multiple & expectancy) — automatic win rate and expectancy →</a></p>
   </section>
 
   <!-- ===================== FOOTER / BANNERS ===================== -->
@@ -1397,6 +1402,8 @@
       faq_q2: '물타기 후 청산가는 어떻게 보나요?', faq_a2: '평단가를 먼저 갱신한 뒤 그 평단가 기준으로 청산가를 추정합니다.',
       faq_q3: '기대값과 손익비는 무엇인가요?', faq_a3: '기대값은 승률과 평균 손익을 합친 값이고, 손익비는 계획 이익과 손실의 비율입니다.',
       journalLbl: '무료 매매일지', journalLink: '무료 미니 매매일지 엑셀 (R배수·기대값) →', journalNote: '무료 .xlsx · 가입 없음',
+      journalInline: '계산 결과를 실제 승률·R배수로 검증하려면 무료 미니 매매일지 엑셀 (R-multiple · expectancy) 받기 →',
+      journalFaq: '매매 기록은 무료 미니 매매일지 엑셀 (R-multiple · expectancy)로 — 승률·기대값 자동 계산 →',
       unitQty: '개', unitDays: '일', unitTrades: '회', unitNone: '—',
       unitQtyS: '개', unitDaysS: '일', unitTradesS: '회',
       qtySub: '진입 {e} · 손절 {s} · 리스크 {p}%',
@@ -1517,6 +1524,8 @@
       faq_q2: 'How is liquidation price calculated after averaging down?', faq_a2: 'The calculator updates average entry first, then estimates liquidation price from that average.',
       faq_q3: 'What is expectancy and risk-reward?', faq_a3: 'Expectancy combines win rate with average gain and loss. Risk-reward compares planned gain with planned loss.',
       journalLbl: 'Free journal', journalLink: 'Free mini trading journal Excel (R-multiple & expectancy) →', journalNote: 'free .xlsx · no sign-up',
+      journalInline: 'Check these numbers against your real trades with the free mini trading journal Excel (R-multiple & expectancy) →',
+      journalFaq: 'Log your trades with the free mini trading journal Excel (R-multiple & expectancy) — automatic win rate and expectancy →',
       unitQty: 'qty', unitDays: 'days', unitTrades: 'trades', unitNone: '—',
       unitQtyS: 'qty', unitDaysS: 'days', unitTradesS: 'trades',
       qtySub: 'entry {e} · stop {s} · risk {p}%',
