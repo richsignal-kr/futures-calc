@@ -1,1 +1,326 @@
-placeholder
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Free Trading Journal Excel Template (R-Multiple &amp; Expectancy)</title>
+<meta name="description" content="Download a free trading journal spreadsheet with R-multiple, win rate and expectancy. Upgrade to the full Excel journal for $29, one-time.">
+<link rel="canonical" href="https://richsignal-kr.github.io/futures-calc/trading-journal-excel/">
+<meta property="og:site_name" content="RichSignal">
+<meta property="og:title" content="Free Trading Journal Excel Template (R-Multiple &amp; Expectancy)">
+<meta property="og:description" content="A free one-sheet trading journal with auto net P&amp;L, risk and R-multiple, plus win rate and expectancy. Instant download, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://richsignal-kr.github.io/futures-calc/trading-journal-excel/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@richsignal_kr">
+<meta name="twitter:title" content="Free Trading Journal Excel Template (R-Multiple &amp; Expectancy)">
+<meta name="twitter:description" content="A free one-sheet trading journal with auto net P&amp;L, risk and R-multiple, plus win rate and expectancy.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What should a trading journal Excel include?", "acceptedAnswer": {"@type": "Answer", "text": "At minimum: date, symbol, side, entry, exit, size, fees, initial stop and a short note. This template adds a Trade Log sheet that calculates gross P&L, net P&L, risk in dollars and R-multiple automatically, plus a summary with win rate, average win, average loss and expectancy."}}, {"@type": "Question", "name": "Excel or Google Sheets for a trading journal?", "acceptedAnswer": {"@type": "Answer", "text": "Either works. This file is a standard .xlsx with no macros, so it opens in Microsoft Excel and LibreOffice Calc, and it imports into Google Sheets."}}, {"@type": "Question", "name": "How do I calculate expectancy in a journal?", "acceptedAnswer": {"@type": "Answer", "text": "Expectancy per trade in R is the average R-multiple of your closed trades: win rate × average win in R − loss rate × average loss in R. The summary block calculates it for you from the R-Multiple column."}}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0e14'/%3E%3Cpath d='M7 22l5-7 4 4 4-6 5 6' stroke='%232ee6a8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #070a0f;
+    --bg-grad: radial-gradient(1100px 600px at 12% -8%, rgba(46,230,168,.10), transparent 60%),
+               radial-gradient(900px 520px at 92% 0%, rgba(96,165,250,.09), transparent 62%);
+    --panel: #0e141d;
+    --panel-2: #121a25;
+    --line: #1e2836;
+    --line-soft: rgba(255,255,255,.06);
+    --text: #e8eef7;
+    --text-2: #9fb0c4;
+    --text-3: #6b7d92;
+    --up: #2ee6a8;
+    --accent: #6ea8ff;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.6;
+         background: var(--bg-grad), var(--bg); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 20px; }
+  .brand { font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -.01em; }
+  .brand:hover { color: var(--up); }
+  .top nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+  .top nav a { color: var(--text-2); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .top nav a:hover { color: var(--up); border-color: var(--up); }
+
+  .hero { padding: 48px 0 26px; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--up); text-transform: uppercase; }
+  h1 { margin: 10px 0 12px; font-size: clamp(30px, 5vw, 46px); line-height: 1.12; letter-spacing: -.025em; font-weight: 850; }
+  .lede { margin: 0; max-width: 720px; font-size: 17px; color: var(--text-2); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 10px; }
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 12px; font-weight: 800; font-size: 15px;
+         text-decoration: none; border: 1px solid transparent; transition: filter .15s ease; }
+  .btn.primary { background: var(--up); color: #052016; }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn.ghost { border-color: var(--line); color: var(--text); background: var(--panel-2); }
+  .btn.ghost:hover { border-color: var(--accent); }
+  .btn.gold { background: var(--accent); color: #06152c; }
+  .btn.gold:hover { filter: brightness(1.07); }
+  .fine { margin: 6px 0 0; font-size: 12.5px; color: var(--text-3); }
+  .ko-line { margin: 18px 0 0; font-size: 13.5px; }
+  .ko-line a { color: var(--text-2); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .ko-line a:hover { color: var(--up); border-color: var(--up); }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .stats li { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+              font-size: 12px; color: var(--text-2); }
+  .stats b { color: var(--text); }
+
+  section.block { padding: 26px 0; }
+  h2 { margin: 0 0 14px; font-size: 23px; letter-spacing: -.015em; line-height: 1.25; }
+  h3 { margin: 0 0 6px; font-size: 15px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .card h3 { font-size: 16px; }
+  .card p { margin: 0 0 8px; color: var(--text-2); font-size: 13.5px; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 13.5px; }
+  .card li { margin: 4px 0; }
+  .card li b, .card p b { color: var(--text); }
+
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 13.5px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  thead th { color: var(--text-2); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; background: var(--panel-2); }
+  thead th.is-pro { color: var(--up); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--text-2); width: 22%; }
+  td.is-pro { color: var(--text); }
+
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+  @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
+  .plan { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .plan.featured { border-color: rgba(46,230,168,.45); }
+  .plan .tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--up); margin-bottom: 6px; }
+  .plan h3 { font-size: 18px; line-height: 1.3; margin-bottom: 8px; }
+  .price { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 12px; }
+  .price .amt { font-size: 34px; font-weight: 850; letter-spacing: -.02em; }
+  .price .per { font-size: 12.5px; color: var(--text-3); }
+  .plan ul { margin: 0 0 16px; padding-left: 18px; color: var(--text-2); font-size: 13.5px; }
+  .plan li { margin: 4px 0; }
+  .plan .cta { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+  .plan .alt { font-size: 12.5px; text-align: center; color: var(--text-3); }
+  .plan .alt a { color: var(--text-2); }
+  .terms { font-size: 11.5px; color: var(--text-3); text-align: center; }
+
+  .faq { display: grid; gap: 10px; }
+  .faq-item { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .faq-item h3 { margin: 0 0 5px; font-size: 15px; }
+  .faq-item p { margin: 0; color: var(--text-2); font-size: 13.5px; }
+
+  footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 22px 0 34px; font-size: 12px; color: var(--text-3); }
+  .disc { margin: 0 0 10px; line-height: 1.6; }
+  .disc b { color: var(--text-2); }
+  .fl { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .fl a { color: var(--text-2); text-decoration: none; }
+  .fl a:hover { color: var(--up); }
+  .fl .sp { margin-left: auto; }
+  @media (max-width: 600px) { .fl .sp { margin-left: 0; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../en/">RichSignal · Futures Trader Calculator</a>
+    <nav aria-label="Site">
+      <a href="../en/">Calculator (EN)</a>
+      <a href="../">한국어 계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Free template · .xlsx · no sign-up</div>
+      <h1>Free Trading Journal Excel Template</h1>
+      <p class="lede">One clean Trade Log sheet that turns entry, exit, fees and initial stop into gross P&amp;L, net P&amp;L, risk in dollars and R-multiple — with a live summary of win rate, average win/loss and expectancy.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="richsignal-mini-trading-journal.xlsx" download>Download the free mini Excel (.xlsx) →</a>
+        <a class="btn ghost" href="#pro">See the Pro version ($29) ↓</a>
+      </div>
+      <p class="fine">No email, no account. Opens in Microsoft Excel and LibreOffice Calc; import it into Google Sheets if you prefer.</p>
+      <ul class="stats">
+        <li><b>1</b> sheet — Trade Log</li>
+        <li><b>102</b> trade rows ready</li>
+        <li><b>5</b> auto-calculated columns</li>
+        <li><b>0</b> macros</li>
+      </ul>
+      <p class="ko-line"><a href="../">한국어 계산기: 선물 포지션 사이즈 계산기 →</a></p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="insideTitle">
+    <div class="wrap">
+      <h2 id="insideTitle">What's inside the free template</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Trade Log sheet</h3>
+          <ul>
+            <li><b>You type:</b> Date, Symbol, Side (Long/Short dropdown), Entry, Exit, Qty, Fees (USD), Initial Stop, Notes.</li>
+            <li><b>Fees (USD)</b> is the total you paid for the trade — entry + exit.</li>
+            <li><b>Auto-calculated:</b> Gross P&amp;L, Net P&amp;L (Gross − Fees), Risk ($) = |Entry − Stop| × Qty, R-Multiple = Net P&amp;L ÷ Risk ($), and Result (Win / Loss / Break-even).</li>
+            <li>Two sample trades show how it works — delete them and start logging your own.</li>
+            <li>Frozen header, auto-filter and number formats already set. No macros — your data stays on your own computer.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Summary block (automatic)</h3>
+          <ul>
+            <li>Closed trades and win rate</li>
+            <li>Average win ($) and average loss ($)</li>
+            <li>Total net P&amp;L ($)</li>
+            <li>Average win (R) and average loss (R)</li>
+            <li>Expectancy (R per trade)</li>
+            <li>Profit factor</li>
+          </ul>
+          <p style="margin-top:10px">Everything updates as you fill the Trade Log. This is the same R-multiple logic the <a href="../en/">free futures calculator</a> uses for its expectancy tab.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="compareTitle">
+    <div class="wrap">
+      <h2 id="compareTitle">Free mini template vs Pro Trading Journal</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Free mini template (this download)</th>
+              <th scope="col" class="is-pro">Pro Trading Journal — Excel Dashboard ($29)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Price</td>
+              <td>Free</td>
+              <td class="is-pro">$29 — one-time payment</td>
+            </tr>
+            <tr>
+              <td>Sheets</td>
+              <td>1 — Trade Log</td>
+              <td class="is-pro">4 — Trade Log (210 trades), Dashboard, Weekly Review, Settings &amp; Guide</td>
+            </tr>
+            <tr>
+              <td>Trade log columns</td>
+              <td>Gross P&amp;L, net P&amp;L, risk ($), R-multiple, result</td>
+              <td class="is-pro">Same, plus ROI % on margin, 1R risk, leverage, funding, weekday, Setup / Emotion / Mistake tags and a review note</td>
+            </tr>
+            <tr>
+              <td>Performance view</td>
+              <td>Summary block: win rate, average win/loss, expectancy (R), profit factor</td>
+              <td class="is-pro">8 KPI cards (Net P&amp;L, Win Rate, Profit Factor, Expectancy per trade, Total Trades, Payoff Ratio, Avg R-Multiple, Max Drawdown), an auto equity curve and a Net P&amp;L by Setup chart</td>
+            </tr>
+            <tr>
+              <td>Breakdowns</td>
+              <td>—</td>
+              <td class="is-pro">5 tables: by Setup, Emotion, Weekday, Symbol and Mistake — trades, win rate, net P&amp;L, avg R, share</td>
+            </tr>
+            <tr>
+              <td>Weekly review</td>
+              <td>—</td>
+              <td class="is-pro">One-page weekly review with a mistake checklist and a 6-week snapshot</td>
+            </tr>
+            <tr>
+              <td>Interface language</td>
+              <td>English</td>
+              <td class="is-pro">English + 한국어 labels on every tab</td>
+            </tr>
+            <tr>
+              <td>Access &amp; refund</td>
+              <td>Free to download</td>
+              <td class="is-pro">24-month access · 7-day refund · one-time payment, no subscription</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pro" aria-labelledby="proTitle">
+    <div class="wrap">
+      <h2 id="proTitle">Upgrade when the free sheet isn't enough</h2>
+      <div class="plans">
+        <div class="plan featured">
+          <div class="tag">Full workbook</div>
+          <h3>RichSignal Pro Trading Journal — Excel Dashboard</h3>
+          <div class="price"><span class="amt">$29</span><span class="per">one-time payment</span></div>
+          <ul>
+            <li>4 sheets: Trade Log (210 trades), Dashboard, Weekly Review, Settings &amp; Guide</li>
+            <li>8 KPI cards + equity curve + Net P&amp;L by Setup chart, all automatic</li>
+            <li>5 breakdown tables: Setup, Emotion, Weekday, Symbol, Mistake</li>
+            <li>ROI % on margin, leverage, funding, tagging and a weekly review page</li>
+            <li>English + 한국어 labels · no macros · Excel 2016+ / Microsoft 365 / LibreOffice Calc 7+</li>
+          </ul>
+          <div class="cta">
+            <a class="btn gold" href="https://ocruser.gumroad.com/l/trading-journal-excel?utm_source=trading_journal_excel&amp;utm_medium=pro_card" target="_blank" rel="noopener">Get Pro Trading Journal — $29 →</a>
+            <div class="alt">or <a href="https://whop.com/richsignal/richsignal-pro-trading-journal-excel-dashboard/" target="_blank" rel="noopener">pay on Whop</a></div>
+            <div class="terms">One-time payment · no subscription · 24-month access · 7-day refund</div>
+          </div>
+        </div>
+        <div class="plan">
+          <div class="tag">Bundle</div>
+          <h3>Risk Suite + Trading Journal Bundle</h3>
+          <div class="price"><span class="amt">$24.99</span><span class="per">regular total $48</span></div>
+          <ul>
+            <li><b>RichSignal Pro Trading Journal</b> ($29): the 4-sheet Excel dashboard above</li>
+            <li><b>Pro Risk Suite</b> ($19): an offline, single-file futures risk workbench — position sizing from your stop, liquidation and averaging-down calculators, compounding and expectancy, a private trade journal and dashboard</li>
+            <li>Both products in your Gumroad library after checkout</li>
+            <li>24-month access with v1.x updates · one-time payment, no subscription · 7-day refund</li>
+          </ul>
+          <div class="cta">
+            <a class="btn primary" href="https://ocruser.gumroad.com/l/risk-suite-journal-bundle?utm_source=trading_journal_excel&amp;utm_medium=bundle_card" target="_blank" rel="noopener">Get the bundle — $24.99 →</a>
+            <div class="alt">or <a href="https://whop.com/richsignal/richsignal-risk-suite-trading-journal-bundle/" target="_blank" rel="noopener">on Whop</a></div>
+            <div class="terms">One-time payment · no subscription · 24-month access · 7-day refund</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <h2 id="faqTitle">Trading journal template FAQ</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>What should a trading journal Excel include?</h3>
+          <p>At minimum: date, symbol, side, entry, exit, size, fees, initial stop and a short note. This template adds a Trade Log sheet that calculates gross P&amp;L, net P&amp;L, risk in dollars and R-multiple automatically, plus a summary with win rate, average win, average loss and expectancy.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Excel or Google Sheets for a trading journal?</h3>
+          <p>Either works. This file is a standard .xlsx with no macros, so it opens in Microsoft Excel and LibreOffice Calc, and it imports into Google Sheets.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I calculate expectancy in a journal?</h3>
+          <p>Expectancy per trade in R is the average R-multiple of your closed trades: win rate × average win in R − loss rate × average loss in R. The summary block calculates it for you from the R-Multiple column.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disc"><b>Educational tool only.</b> Not investment or financial advice. No returns are guaranteed. Futures and leveraged products carry substantial risk of loss.</p>
+    <div class="fl">
+      <a href="../en/">Futures Trader Calculator</a>
+      <a href="../">한국어 계산기</a>
+      <a href="https://www.youtube.com/@richsignal_kr" target="_blank" rel="noopener">YouTube @richsignal_kr</a>
+      <span class="sp">© 2026 RichSignal · free to share</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
