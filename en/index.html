@@ -16,15 +16,15 @@
   document.documentElement.lang = want;
 })();
 </script>
-<title>Futures Trader Calculator — free position size, liquidation & expectancy</title>
-<meta name="description" content="Free futures trading calculator: risk-first position sizing, DCA and liquidation price, compounding targets and expectancy in one screen. No sign-up, works offline.">
+<title>Futures Trader Calculator - Position Size and Risk</title>
+<meta name="description" content="Free futures position size calculator for stop risk, liquidation price, average entry, risk reward and expectancy. No sign-up.">
 <link rel="canonical" href="https://richsignal-kr.github.io/futures-calc/en/">
 <link rel="alternate" hreflang="en" href="https://richsignal-kr.github.io/futures-calc/en/">
 <link rel="alternate" hreflang="ko" href="https://richsignal-kr.github.io/futures-calc/">
 <link rel="alternate" hreflang="x-default" href="https://richsignal-kr.github.io/futures-calc/en/">
 <meta property="og:site_name" content="RichSignal">
-<meta property="og:title" content="Futures Trader Calculator — position size, liquidation price & expectancy">
-<meta property="og:description" content="Risk-first position sizing, DCA & liquidation price, compounding and expectancy for futures traders — free, no sign-up, offline-friendly.">
+<meta property="og:title" content="Futures Trader Calculator - Position Size and Risk">
+<meta property="og:description" content="Free futures position size calculator for stop risk, liquidation price, average entry, risk reward and expectancy. No sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://richsignal-kr.github.io/futures-calc/en/">
 <meta property="og:image" content="https://richsignal-kr.github.io/futures-calc/en/og.png">
@@ -34,11 +34,12 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@richsignal_kr">
-<meta name="twitter:title" content="Futures Trader Calculator — position size, liquidation price & expectancy">
-<meta name="twitter:description" content="Risk-first position sizing, DCA & liquidation price, compounding and expectancy for futures traders — free, no sign-up, offline-friendly.">
+<meta name="twitter:title" content="Futures Trader Calculator - Position Size and Risk">
+<meta name="twitter:description" content="Free futures position size calculator for stop risk, liquidation price, average entry, risk reward and expectancy. No sign-up.">
 <meta name="twitter:image" content="https://richsignal-kr.github.io/futures-calc/en/og.png">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Futures Trader Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "url": "https://richsignal-kr.github.io/futures-calc/en/", "description": "Free futures trading calculator: risk-first position sizing, DCA and liquidation price, compounding targets and expectancy in one screen. No sign-up, works offline.", "featureList": "Position sizing and stop risk, DCA and liquidation price, compounding simulator, R:R and expectancy", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "RichSignal", "url": "https://www.youtube.com/@richsignal_kr"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Futures Trader Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "url": "https://richsignal-kr.github.io/futures-calc/en/", "description": "Free futures position size calculator for stop risk, liquidation price, average entry, risk reward and expectancy. No sign-up.", "featureList": "Position sizing and stop risk, DCA and liquidation price, compounding simulator, R:R and expectancy", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "RichSignal", "url": "https://www.youtube.com/@richsignal_kr"}}</script>
+<script type="application/ld+json" id="faqLd">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How do I calculate position size for a futures trade?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your risk amount by stop distance plus fees, using qty = risk / (|entry - stop| + fee x (entry + stop))."}}, {"@type": "Question", "name": "How is liquidation price calculated after averaging down?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator updates average entry first, then estimates liquidation price from that average."}}, {"@type": "Question", "name": "What is expectancy and risk-reward?", "acceptedAnswer": {"@type": "Answer", "text": "Expectancy combines win rate with average gain and loss. Risk-reward compares planned gain with planned loss."}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0e14'/%3E%3Cpath d='M7 22l5-7 4 4 4-6 5 6' stroke='%232ee6a8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -286,6 +287,12 @@
   canvas.chart { width: 100%; height: 168px; display: block; border-radius: 10px; background: var(--panel-2); }
 
   /* ---------- banner / footer ---------- */
+  .faq { margin-top: 22px; padding: 18px 18px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  .faq h2 { margin: 0 0 10px; font-size: 16px; font-weight: 800; }
+  .faq-item { padding: 10px 0; border-top: 1px solid var(--line-soft); }
+  .faq h2 + .faq-item { border-top: 0; }
+  .faq-item h3 { margin: 0 0 4px; font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .faq-item p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--text-2); }
   .footer { margin-top: 26px; }
   .banner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 760px) { .banner-grid { grid-template-columns: 1fr; } }
@@ -733,6 +740,23 @@
     </div>
   </section>
 
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle" data-i18n="faq_title">Frequently asked questions (FAQ)</h2>
+    <div class="faq-item">
+      <h3 data-i18n="faq_q1">How do I calculate position size for a futures trade?</h3>
+      <p data-i18n="faq_a1">Divide your risk amount by stop distance plus fees, using qty = risk / (|entry - stop| + fee x (entry + stop)).</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-i18n="faq_q2">How is liquidation price calculated after averaging down?</h3>
+      <p data-i18n="faq_a2">The calculator updates average entry first, then estimates liquidation price from that average.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-i18n="faq_q3">What is expectancy and risk-reward?</h3>
+      <p data-i18n="faq_a3">Expectancy combines win rate with average gain and loss. Risk-reward compares planned gain with planned loss.</p>
+    </div>
+  </section>
+
   <!-- ===================== FOOTER / BANNERS ===================== -->
   <footer class="footer">
     <!-- ===================== PRO SECTION (G2 3) ===================== -->
@@ -847,6 +871,11 @@
         <img class="qt-dark" src="https://www.quicktoolz.com/badges/featured-dark.svg" alt="Featured on QuickToolz" width="180" height="54" loading="lazy" />
         <img class="qt-light" src="https://www.quicktoolz.com/badges/featured-light.svg" alt="Featured on QuickToolz" width="180" height="54" loading="lazy" />
       </a>
+    </div>
+    <div class="exline">
+      <span class="lbl" data-i18n="journalLbl">Free journal</span>
+      <a href="../trading-journal-excel/" data-i18n="journalLink">Free mini trading journal Excel (R-multiple & expectancy) →</a>
+      <span class="sep" style="margin-left:auto" data-i18n="journalNote">free .xlsx · no sign-up</span>
     </div>
     <div class="footmeta">
       <span data-i18n="footL">© 2026 RichSignal · free to share</span>
@@ -1361,8 +1390,13 @@
       discT: '투자 조언이 아닙니다.',
       discB: '이 계산기는 사용자가 입력한 값에 수식을 적용해 보여주는 도구입니다. 수익을 보장하지 않으며, 실제 청산가는 거래소의 마진 모드(교차/격리), 펀딩비, 수수료 티어, 유지증거금 구간에 따라 달라집니다. 모든 매매 판단과 손실의 책임은 본인에게 있습니다.',
       footL: '© 2026 RichSignal · 무료 배포용', footTop: '맨 위로 ↑',
-      docTitle: '선물 트레이더 계산기 — 포지션 사이징·청산가·기대값 무료 계산',
-      docDesc: '포지션 사이징, 물타기 평단·청산가, 복리 목표, 손익비 기대값을 한 화면에서 계산하는 무료 선물 트레이딩 계산기. 설치·회원가입 없음.',
+      docTitle: '선물 포지션 사이즈 계산기',
+      docDesc: '무료 선물 계산기. 포지션 사이즈, 청산가, 평단가, 손익비와 기대값을 가입 없이 계산합니다.',
+      faq_title: '자주 묻는 질문',
+      faq_q1: '선물 포지션 사이즈는 어떻게 계산하나요?', faq_a1: '감수할 손실액을 손절 거리와 수수료 합으로 나눠 수량을 구합니다.',
+      faq_q2: '물타기 후 청산가는 어떻게 보나요?', faq_a2: '평단가를 먼저 갱신한 뒤 그 평단가 기준으로 청산가를 추정합니다.',
+      faq_q3: '기대값과 손익비는 무엇인가요?', faq_a3: '기대값은 승률과 평균 손익을 합친 값이고, 손익비는 계획 이익과 손실의 비율입니다.',
+      journalLbl: '무료 매매일지', journalLink: '무료 미니 매매일지 엑셀 (R배수·기대값) →', journalNote: '무료 .xlsx · 가입 없음',
       unitQty: '개', unitDays: '일', unitTrades: '회', unitNone: '—',
       unitQtyS: '개', unitDaysS: '일', unitTradesS: '회',
       qtySub: '진입 {e} · 손절 {s} · 리스크 {p}%',
@@ -1476,8 +1510,13 @@
       discT: 'Not investment advice.',
       discB: 'This tool applies formulas to the numbers you type. It does not promise returns, and real liquidation prices depend on margin mode (cross/isolated), funding, fee tier and maintenance-margin brackets. Every trading decision and loss is yours.',
       footL: '© 2026 RichSignal · free to share', footTop: 'Back to top ↑',
-      docTitle: 'Futures Trader Calculator — free position size, liquidation & expectancy',
-      docDesc: 'Free futures trading calculator: risk-first position sizing, DCA and liquidation price, compounding targets and expectancy. No sign-up, works offline.',
+      docTitle: 'Futures Trader Calculator - Position Size and Risk',
+      docDesc: 'Free futures position size calculator for stop risk, liquidation price, average entry, risk reward and expectancy. No sign-up.',
+      faq_title: 'Frequently asked questions (FAQ)',
+      faq_q1: 'How do I calculate position size for a futures trade?', faq_a1: 'Divide your risk amount by stop distance plus fees, using qty = risk / (|entry - stop| + fee x (entry + stop)).',
+      faq_q2: 'How is liquidation price calculated after averaging down?', faq_a2: 'The calculator updates average entry first, then estimates liquidation price from that average.',
+      faq_q3: 'What is expectancy and risk-reward?', faq_a3: 'Expectancy combines win rate with average gain and loss. Risk-reward compares planned gain with planned loss.',
+      journalLbl: 'Free journal', journalLink: 'Free mini trading journal Excel (R-multiple & expectancy) →', journalNote: 'free .xlsx · no sign-up',
       unitQty: 'qty', unitDays: 'days', unitTrades: 'trades', unitNone: '—',
       unitQtyS: 'qty', unitDaysS: 'days', unitTradesS: 'trades',
       qtySub: 'entry {e} · stop {s} · risk {p}%',
@@ -1605,6 +1644,23 @@
     if (updateCountdown()) return;   // still before the deadline
     applyProOffer();                 // deadline just passed -> switch to $19
   }
+  /* FAQPage JSON-LD stays identical to the visible FAQ text and follows the UI language */
+  function applyFaqLd() {
+    var el = document.getElementById('faqLd');
+    if (!el || !window.JSON) return;
+    var items = [];
+    for (var n = 1; n <= 3; n++) {
+      items.push({
+        '@type': 'Question',
+        name: t('faq_q' + n),
+        acceptedAnswer: { '@type': 'Answer', text: t('faq_a' + n) }
+      });
+    }
+    el.textContent = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      inLanguage: lang, mainEntity: items
+    });
+  }
   function applyI18n() {
     document.documentElement.lang = lang;
     $$('[data-i18n]').forEach(function (el) {
@@ -1627,6 +1683,7 @@
     });
     var ogl = document.querySelector('meta[property="og:locale"]');
     if (ogl) ogl.setAttribute('content', lang === 'ko' ? 'ko_KR' : 'en_US');
+    applyFaqLd();
     document.getElementById('langLabel').textContent = (lang === 'ko') ? 'EN' : 'KO';
     document.getElementById('langBtn').setAttribute('aria-label', (lang === 'ko') ? 'Switch to English' : 'Switch to Korean');
     applyProOffer();
