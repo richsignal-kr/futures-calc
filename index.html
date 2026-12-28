@@ -33,6 +33,9 @@
 <link rel="canonical" href="https://richsignal-kr.github.io/futures-calc/">
 <link rel="alternate" hreflang="en" href="https://richsignal-kr.github.io/futures-calc/en/">
 <link rel="alternate" hreflang="ko" href="https://richsignal-kr.github.io/futures-calc/">
+<link rel="alternate" hreflang="ja" href="https://richsignal-kr.github.io/futures-calc/ja/">
+<link rel="alternate" hreflang="es" href="https://richsignal-kr.github.io/futures-calc/es/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://richsignal-kr.github.io/futures-calc/zh-tw/">
 <link rel="alternate" hreflang="x-default" href="https://richsignal-kr.github.io/futures-calc/en/">
 <meta property="og:site_name" content="RichSignal">
 <meta property="og:url" content="https://richsignal-kr.github.io/futures-calc/">
@@ -422,6 +425,16 @@
     .dlbanner-tag { min-width: 40px; font-size: 10px; }
   }
 
+
+  /* ---------- language switcher (localised pages) ---------- */
+  .langsw { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+  .langsw a {
+    font: 600 11.5px/1 var(--sans); color: var(--text-2); text-decoration: none;
+    padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  }
+  .langsw a:hover { color: var(--text); border-color: var(--text-3); }
+  .langsw a[aria-current="page"] { color: var(--text); border-color: var(--accent); background: var(--accent-dim); font-weight: 700; }
+
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .flash { animation: flash .5s ease; }
   @keyframes flash { 0% { background: var(--up-dim); } 100% { background: transparent; } }
@@ -458,6 +471,14 @@
       </button>
     </div>
   </div>
+
+  <nav class="langsw" aria-label="Language">
+    <a href="./" hreflang="ko" lang="ko" aria-current="page">한국어</a>
+    <a href="./en/" hreflang="en" lang="en">English</a>
+    <a href="./ja/" hreflang="ja" lang="ja">日本語</a>
+    <a href="./es/" hreflang="es" lang="es">Español</a>
+    <a href="./zh-tw/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a>
+  </nav>
 
   <div class="prostrip" id="prostrip">
     <div class="prostrip-inner">
