@@ -158,10 +158,6 @@
     color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(110,168,255,.35);
     padding: 4px 7px; border-radius: 6px;
   }
-  .prostrip-timer {
-    font: 700 11.5px/1.2 var(--mono); color: var(--warn); background: var(--warn-dim);
-    border: 1px solid var(--line); padding: 3px 7px; border-radius: 6px; white-space: nowrap;
-  }
   .prostrip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .prostrip a.pbtn {
     font: 700 11.5px/1.25 var(--sans); padding: 7px 10px; border-radius: 8px; text-decoration: none;
@@ -399,33 +395,6 @@
   html[data-theme="light"] .qtbadge .qt-light { display: block; }
   html[data-theme="light"] .qtbadge .qt-dark { display: none; }
 
-  /* ---------- deadline notice banner (Dec 26 / Dec 28) ---------- */
-  .dlbanner {
-    border: 1px solid var(--line); border-left: 3px solid var(--warn);
-    border-radius: 12px; background: var(--panel);
-    padding: 10px 12px; margin: 10px 0 12px;
-    font-size: 12px; color: var(--text-2); line-height: 1.5;
-  }
-  .dlbanner[hidden], .dlbanner-row[hidden] { display: none !important; }
-  .dlbanner-row { display: flex; align-items: baseline; gap: 8px; }
-  .dlbanner-row + .dlbanner-row { margin-top: 5px; }
-  .dlbanner-tag {
-    flex: none; min-width: 46px; text-align: center;
-    font: 800 10.5px/1.6 var(--mono); letter-spacing: .02em;
-    color: var(--warn); background: var(--warn-dim);
-    border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
-  }
-  .dlbanner-txt { margin: 0; flex: 1; min-width: 0; }
-  .dlbanner-fine {
-    margin: 7px 0 0; padding-top: 6px; border-top: 1px solid var(--line-soft);
-    font-size: 10.5px; color: var(--text-3); line-height: 1.45;
-  }
-  @media (max-width: 480px) {
-    .dlbanner { font-size: 11.5px; padding: 9px 10px; }
-    .dlbanner-tag { min-width: 40px; font-size: 10px; }
-  }
-
-
   /* ---------- language switcher (localised pages) ---------- */
   .langsw { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
   .langsw a {
@@ -443,14 +412,6 @@
 </head>
 <body>
 <div class="wrap">
-
-  <div class="dlbanner" id="dlbanner" role="note" aria-label="기간 한정 마감 안내">
-    <div class="dlbanner-row" id="dlb1228">
-      <span class="dlbanner-tag">12/28</span>
-      <p class="dlbanner-txt" data-i18n="dlb_1228">2026년 12월 28일 23:59 KST(14:59 UTC) 마감. Pro Risk Suite는 코드 LAUNCH9로 $19에서 $9, 24개월 접근(v1.x 업데이트 포함)·7일 환불, 일회성 결제입니다.</p>
-    </div>
-    <p class="dlbanner-fine" data-i18n="dlb_fine">㈜수오그룹 | 유사투자자문업 | 투자조언 아님 | 원금손실은 투자자 본인에게 귀속됩니다.</p>
-  </div>
 
   <div class="topbar">
     <div class="brand">
@@ -485,12 +446,11 @@
       <div class="prostrip-copy">
         <span class="prostrip-badge">PRO</span>
         <span data-i18n="strip_msg">계산한 포지션, 기록과 복기까지 한 번에 — 오프라인 매매일지 · R:R 트래커 · CSV 내보내기</span>
-        <span class="prostrip-timer" id="proTimer" aria-live="polite"></span>
       </div>
       <div class="prostrip-actions">
         <a class="pbtn" data-pro-link="top_strip" data-pro-cta="strip"
-           href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=launch9"
-           target="_blank" rel="noopener" data-i18n="strip_cta_launch">Pro Risk Suite 24개월 접근 $9 (정가 $19 · LAUNCH9) →</a>
+           href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=regular19"
+           target="_blank" rel="noopener" data-i18n="strip_cta_regular">Pro Risk Suite 24개월 접근 $19 →</a>
         <span class="prostrip-sub" data-i18n="pro_terms">일회성 결제 · 구독 없음 · 24개월 접근 · 7일 환불</span>
       </div>
     </div>
@@ -562,8 +522,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_pos_txt">진입 전 계산은 끝났습니다. 실제 매매 결과와 손절 준수 여부를 <strong>오프라인 Pro 매매일지</strong>에 기록해 보세요.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24개월 접근 $9 (정가 $19) →</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">오프라인 Pro 보기 ($19) →</a>
         </div>
       </div>
       <div class="card">
@@ -638,8 +598,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_pos_txt">진입 전 계산은 끝났습니다. 실제 매매 결과와 손절 준수 여부를 <strong>오프라인 Pro 매매일지</strong>에 기록해 보세요.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24개월 접근 $9 (정가 $19) →</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">오프라인 Pro 보기 ($19) →</a>
         </div>
       </div>
       <div class="card">
@@ -704,8 +664,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">시뮬레이션은 이론값입니다. 내 실제 승률과 R-multiple을 <strong>Pro 대시보드(CSV 지원)</strong>로 확인해 보세요.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24개월 접근 $9 (정가 $19) →</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">오프라인 Pro 보기 ($19) →</a>
         </div>
       </div>
     </div>
@@ -764,8 +724,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">시뮬레이션은 이론값입니다. 내 실제 승률과 R-multiple을 <strong>Pro 대시보드(CSV 지원)</strong>로 확인해 보세요.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24개월 접근 $9 (정가 $19) →</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">오프라인 Pro 보기 ($19) →</a>
         </div>
       </div>
     </div>
@@ -832,7 +792,7 @@
             <tr>
               <td data-i18n="cmp_r6_f">이용 방식 및 비용</td>
               <td data-i18n="cmp_r6_free">웹 무료 (로그인 없음)</td>
-              <td class="is-pro" data-pro-price-cell data-i18n="cmp_r6_pro_launch">24개월 접근 $9 (정가 $19 · LAUNCH9)</td>
+              <td class="is-pro" data-pro-price-cell data-i18n="cmp_r6_pro_regular">24개월 접근 $19</td>
             </tr>
           </tbody>
         </table>
@@ -847,11 +807,11 @@
         </div>
         <div class="bpro-cta">
           <a class="bbtn" data-pro-link="bottom_card" data-pro-cta="card"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=bottom_card&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="bpro_cta_launch">Pro Risk Suite 24개월 접근 $9 받기 (정가 $19 · LAUNCH9) →</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=bottom_card&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="bpro_cta_regular">Pro Risk Suite 24개월 접근 $19 받기 →</a>
           <div class="bpro-sublinks">
             <a data-pro-whop-link
-               href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=launch9"
+               href="https://whop.com/checkout/plan_kH48WBPCjXvfV?utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=regular19"
                target="_blank" rel="noopener" data-i18n="bpro_whop">Whop으로 결제하기</a>
             <span>·</span>
             <span data-i18n="pro_terms">일회성 결제 · 구독 없음 · 24개월 접근 · 7일 환불</span>
@@ -1325,7 +1285,7 @@
   var LINKS = {
     yt: 'https://www.youtube.com/@richsignal_kr',
     tg: 'https://t.me/Mamastrr',
-    pro: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
+    pro: 'https://ocruser.gumroad.com/l/pro-risk-suite',
     orangex: 'https://www.xderi.pro/register?i=GJ4ATGS2',
     echobit: 'https://www.echobit.com/m/register/KH4cmX',
     tv: 'https://www.tradingview.com/?aff_id=1177915&source=FuturesCalc'
@@ -1342,18 +1302,13 @@
       brandSub: 'by 리치시그널 · 무료 · 로그인 없음',
       proStrip: '오프라인 매매일지 · CSV 내보내기 · R:R 트래커가 포함된 영문 Pro 워크벤치',
       proLink: '자세히 보기 →',
-      proLifetimeCta: 'Pro Risk Suite 24개월 접근 $9 (정가 $19, 코드 LAUNCH9)',
       /* G2 conversion patch */
       strip_msg: '계산한 포지션, 기록과 복기까지 한 번에 — 오프라인 매매일지 · R:R 트래커 · CSV 내보내기',
-      strip_cta_launch: 'Pro Risk Suite 24개월 접근 $9 (정가 $19 · LAUNCH9) →',
       strip_cta_regular: 'Pro Risk Suite 24개월 접근 $19 →',
       pro_terms: '일회성 결제 · 구독 없음 · 24개월 접근 · 7일 환불',
-      dlb_1228: '2026년 12월 28일 23:59 KST(14:59 UTC) 마감. Pro Risk Suite는 코드 LAUNCH9로 $19에서 $9, 24개월 접근(v1.x 업데이트 포함)·7일 환불, 일회성 결제(구독·자동 갱신 없음)입니다.',
-      dlb_fine: '㈜수오그룹 | 유사투자자문업 | 투자조언 아님 | 원금손실은 투자자 본인에게 귀속됩니다.',
       nudge_pos_txt: '진입 전 계산은 끝났습니다. 실제 매매 결과와 손절 준수 여부를 <strong>오프라인 Pro 매매일지</strong>에 기록해 보세요.',
       nudge_exp_txt: '시뮬레이션은 이론값입니다. 내 실제 승률과 R-multiple을 <strong>Pro 대시보드(CSV 지원)</strong>로 확인해 보세요.',
       nudge_gen_txt: '이 계산값은 창을 닫으면 사라집니다. 설치 없는 단일 HTML <strong>Pro 매매일지</strong>에 기록하고 복기하세요.',
-      nudge_cta_launch: '24개월 접근 $9 (정가 $19) →',
       nudge_cta_regular: '오프라인 Pro 보기 ($19) →',
       cmp_title: '무료 계산기 vs Pro 워크벤치',
       cmp_h_feat: '기능',
@@ -1372,12 +1327,10 @@
       cmp_r5_pro: '포함',
       cmp_r6_f: '이용 방식 및 비용',
       cmp_r6_free: '웹 무료 (로그인 없음)',
-      cmp_r6_pro_launch: '24개월 접근 $9 (정가 $19 · LAUNCH9)',
       cmp_r6_pro_regular: '24개월 접근 $19',
       bpro_title: '계산에서 끝내지 말고, 내 매매 데이터로 남기세요',
       bpro_desc: '오프라인 매매일지 · R-multiple 트래커 · 기대값/승률 대시보드 · CSV 내보내기 · 보너스 체크리스트 · 리스크 플레이북까지. 설치나 회원가입 없이 내 PC에서 바로 여는 단일 HTML 워크벤치입니다. (영문 UI 제공)',
       bpro_disclaimer: '※ 본 도구는 매매 기록 및 리스크 계산 보조용이며, 투자 자문이나 수익을 보장하지 않습니다.',
-      bpro_cta_launch: 'Pro Risk Suite 24개월 접근 $9 받기 (정가 $19 · LAUNCH9) →',
       bpro_cta_regular: 'Pro Risk Suite 24개월 접근 $19 받기 →',
       bpro_whop: 'Whop으로 결제하기',
       h1a: '돈을 잃지 않는 계산,', h1b: '진입 전에 끝내세요.',
@@ -1412,7 +1365,7 @@
       exLabel: '거래소 가입', exNote: '제휴 링크 · 수수료 혜택은 텔레그램 안내',
       tvCta: '📊 차트·지지저항 확인: TradingView (첫 결제 $15 할인)', tvNote: '제휴 링크 · TradingView 공식 혜택',
       affLabel: '제휴 프로그램', affNote: 'Whop에서 판매당 30% · Whop 멤버 40% 커미션 · 가입비 없음 · 30일 어트리뷰션 기간 · 최소 지급액 $10',
-      bProT: '오프라인 Pro 워크벤치', bProD: '매매일지·R:R 트래커·CSV 내보내기·리스크 플레이북 (단일 HTML, 설치 없음)', bProA: 'Pro Risk Suite 24개월 접근 $9 (정가 $19, 코드 LAUNCH9) →',
+      bProT: '오프라인 Pro 워크벤치', bProD: '매매일지·R:R 트래커·CSV 내보내기·리스크 플레이북 (단일 HTML, 설치 없음)',
       discT: '투자 조언이 아닙니다.',
       discB: '이 계산기는 사용자가 입력한 값에 수식을 적용해 보여주는 도구입니다. 수익을 보장하지 않으며, 실제 청산가는 거래소의 마진 모드(교차/격리), 펀딩비, 수수료 티어, 유지증거금 구간에 따라 달라집니다. 모든 매매 판단과 손실의 책임은 본인에게 있습니다.',
       footL: '© 2026 RichSignal · 무료 배포용', footTop: '맨 위로 ↑',
@@ -1459,18 +1412,13 @@
       brandSub: 'by RichSignal · free · no sign-up',
       proStrip: 'English Pro workbench with offline trade journal, CSV export and an R:R tracker',
       proLink: 'See the Pro pack →',
-      proLifetimeCta: '24-month access $9 (was $19, code LAUNCH9)',
       /* G2 conversion patch */
       strip_msg: 'Turn calculations into a trade log — Offline Journal, R:R Tracker & CSV Export',
-      strip_cta_launch: 'Pro Risk Suite — 24-month access $9 (Reg. $19 · LAUNCH9) →',
       strip_cta_regular: 'Get Pro Risk Suite — 24-month access $19 →',
       pro_terms: 'One-time payment · no subscription · 24-month access · 7-day refund',
-      dlb_1228: 'Ends Dec 28, 2026 at 23:59 KST (14:59 UTC). Pro Risk Suite is $9 with code LAUNCH9, down from $19, with 24-month access including v1.x updates and a 7-day refund. One-time payment, with no subscription and no auto-renewal after purchase.',
-      dlb_fine: 'Educational tool only. Not investment or financial advice. No returns are guaranteed.',
       nudge_pos_txt: 'Pre-trade math is done. Log your actual entry, stop-loss adherence, and outcome in the <strong>Offline Pro Journal</strong>.',
       nudge_exp_txt: 'Simulations are just a baseline. Track your real win rate and R-multiple in the <strong>Pro Dashboard (CSV export)</strong>.',
       nudge_gen_txt: 'These numbers disappear when you close the tab. Save and review every trade in the single-file <strong>Pro Workbench</strong>.',
-      nudge_cta_launch: '24-month access $9 (Reg. $19) →',
       nudge_cta_regular: 'Explore Pro Workbench ($19) →',
       cmp_title: 'Free calculator vs Pro Workbench',
       cmp_h_feat: 'Feature',
@@ -1489,12 +1437,10 @@
       cmp_r5_pro: 'Included',
       cmp_r6_f: 'How it runs & price',
       cmp_r6_free: 'Free on the web (no login)',
-      cmp_r6_pro_launch: '24-month access $9 (Reg. $19 · LAUNCH9)',
       cmp_r6_pro_regular: '24-month access $19',
       bpro_title: 'Don’t stop at the calculation — keep your own trade data',
       bpro_desc: 'Offline trade journal · R-multiple tracker · expectancy / win-rate dashboard · CSV export · bonus checklists · risk playbook. A single HTML workbench you open on your own PC — no install, no sign-up.',
       bpro_disclaimer: '※ This tool is for trade logging and risk calculations only; it is not investment advice and does not guarantee returns.',
-      bpro_cta_launch: 'Get Pro Risk Suite — 24-month access $9 (Reg. $19 · LAUNCH9) →',
       bpro_cta_regular: 'Get Pro Risk Suite — 24-month access $19 →',
       bpro_whop: 'Pay with Whop',
       h1a: 'Do the math that keeps your money,', h1b: 'before you click Buy.',
@@ -1529,7 +1475,7 @@
       exLabel: 'Exchange sign-up', exNote: 'affiliate links · fee benefits via Telegram',
       tvCta: '📊 Check charts & support/resistance: TradingView ($15 off first payment)', tvNote: 'affiliate link · official TradingView offer',
       affLabel: 'Affiliate Program', affNote: 'Earn 30% per sale, or 40% as a Whop member · no upfront cost · 30-day attribution window · $10 minimum payout',
-      bProT: 'Offline Pro workbench', bProD: 'Trade journal, R:R tracker, CSV export and a risk playbook — one HTML file, no install', bProA: '24-month access $9 (was $19, code LAUNCH9) →',
+      bProT: 'Offline Pro workbench', bProD: 'Trade journal, R:R tracker, CSV export and a risk playbook — one HTML file, no install',
       discT: 'Not investment advice.',
       discB: 'This tool applies formulas to the numbers you type. It does not promise returns, and real liquidation prices depend on margin mode (cross/isolated), funding, fee tier and maintenance-margin brackets. Every trading decision and loss is yours.',
       footL: '© 2026 RichSignal · free to share', footTop: 'Back to top ↑',
@@ -1587,87 +1533,37 @@
   var lang = resolveLang();
   function t(k) { return (I18N[lang] && I18N[lang][k]) || (I18N.ko[k] || k); }
   /* ------------------------------------------------------------------
-   * Pro offer state (G2 5) — LAUNCH9 ($9) runs until 2026-12-28 14:59 UTC
-   * (2026-12-28 23:59 KST). After that every Pro link, label and the
-   * comparison-table price cell switch to the regular $19 offer.
+   * Pro offer — regular $19 offer. Every Pro link, label and the
+   * comparison-table price cell point to the regular $19 offer.
    * ------------------------------------------------------------------ */
-  var PRO_DEADLINE = Date.parse('2026-12-28T14:59:00Z'); // = 2026-12-28 23:59 KST
   var PRO_UTM_SOURCE = 'futures_calc';
   var PRO_LINK = {
-    gumroadLaunch: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
-    gumroadRegular: 'https://ocruser.gumroad.com/l/pro-risk-suite',
-    whopLaunch: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
-    whopRegular: 'https://whop.com/checkout/plan_kH48WBPCjXvfV'
+    gumroad: 'https://ocruser.gumroad.com/l/pro-risk-suite',
+    whop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV'
   };
-  function proIsLaunch() { return Date.now() < PRO_DEADLINE; }
-  function proUrl(base, medium, campaign) {
+  function proUrl(base, medium) {
     var sep = base.indexOf('?') >= 0 ? '&' : '?';
-    return base + sep + 'utm_source=' + PRO_UTM_SOURCE + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=' + campaign;
+    return base + sep + 'utm_source=' + PRO_UTM_SOURCE + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=regular19';
   }
   function applyProOffer() {
-    var launch = proIsLaunch();
-    var campaign = launch ? 'launch9' : 'regular19';
     $$('[data-pro-link]').forEach(function (a) {
       var medium = a.getAttribute('data-pro-link');
       var cta = a.getAttribute('data-pro-cta');
-      a.href = proUrl(launch ? PRO_LINK.gumroadLaunch : PRO_LINK.gumroadRegular, medium, campaign);
-      var key = cta === 'strip' ? (launch ? 'strip_cta_launch' : 'strip_cta_regular')
-              : cta === 'card' ? (launch ? 'bpro_cta_launch' : 'bpro_cta_regular')
-              : (launch ? 'nudge_cta_launch' : 'nudge_cta_regular');
+      a.href = proUrl(PRO_LINK.gumroad, medium);
+      var key = cta === 'strip' ? 'strip_cta_regular'
+              : cta === 'card' ? 'bpro_cta_regular'
+              : 'nudge_cta_regular';
       a.textContent = t(key);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-pro-whop-link]').forEach(function (a) {
-      a.href = proUrl(launch ? PRO_LINK.whopLaunch : PRO_LINK.whopRegular, 'bottom_card_whop', campaign);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.href = proUrl(PRO_LINK.whop, 'bottom_card_whop');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-pro-price-cell]').forEach(function (el) {
-      el.textContent = t(launch ? 'cmp_r6_pro_launch' : 'cmp_r6_pro_regular');
-      el.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      el.textContent = t('cmp_r6_pro_regular');
+      el.setAttribute('data-offer', 'regular19');
     });
-    var timerEl = document.getElementById('proTimer');
-    if (timerEl && !launch) timerEl.style.display = 'none';
-  }
-  var countdownTimer = null;
-  function pad2(n) { return String(n).padStart(2, '0'); }
-  function updateCountdown() {
-    var timerEl = document.getElementById('proTimer');
-    var diff = PRO_DEADLINE - Date.now();
-    if (diff <= 0) {
-      if (timerEl) timerEl.style.display = 'none';
-      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
-      return false;
-    }
-    if (timerEl) {
-      timerEl.style.display = '';
-      var h = Math.floor(diff / 3600000);
-      var m = Math.floor((diff % 3600000) / 60000);
-      var s = Math.floor((diff % 60000) / 1000);
-      timerEl.textContent = (lang === 'en' ? 'Ends in ' : '특가 마감 ') + pad2(h) + ':' + pad2(m) + ':' + pad2(s);
-    }
-    return true;
-  }
-  /* Deadline notice banner — the row hides once its deadline passes.
-   * 12/28 23:59 KST = 2026-12-28 14:59 UTC. (The 12/26 row was removed after it expired.) */
-  var DLB_DEADLINES = {
-    dlb1228: Date.parse('2026-12-28T14:59:00Z')
-  };
-  function applyDeadlineBanner() {
-    var now = Date.now(), any = false;
-    Object.keys(DLB_DEADLINES).forEach(function (id) {
-      var row = document.getElementById(id);
-      if (!row) return;
-      var live = now < DLB_DEADLINES[id];
-      row.hidden = !live;
-      if (live) any = true;
-    });
-    var box = document.getElementById('dlbanner');
-    if (box) box.hidden = !any;
-  }
-  function tickProOffer() {
-    applyDeadlineBanner();           // hide each banner row once its deadline has passed
-    if (updateCountdown()) return;   // still before the deadline
-    applyProOffer();                 // deadline just passed -> switch to $19
   }
   /* FAQPage JSON-LD stays identical to the visible FAQ text and follows the UI language */
   function applyFaqLd() {
@@ -1712,8 +1608,6 @@
     document.getElementById('langLabel').textContent = (lang === 'ko') ? 'EN' : 'KO';
     document.getElementById('langBtn').setAttribute('aria-label', (lang === 'ko') ? 'Switch to English' : 'Switch to Korean');
     applyProOffer();
-    applyDeadlineBanner();
-    updateCountdown();
     renderAll();
   }
   function tmpl(s, map) {
@@ -2089,7 +1983,6 @@
 
   renderAdds();
   applyI18n();
-  if (proIsLaunch()) countdownTimer = setInterval(tickProOffer, 1000);
   // URL hash: #pro, #tab2 등으로 바로 열기
   var h = (location.hash || '').replace('#', '');
   if (h === 'tab2' || h === 'tab3' || h === 'tab4') selectTab(h.slice(-1));
