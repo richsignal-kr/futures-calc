@@ -145,10 +145,6 @@
     color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(110,168,255,.35);
     padding: 4px 7px; border-radius: 6px;
   }
-  .prostrip-timer {
-    font: 700 11.5px/1.2 var(--mono); color: var(--warn); background: var(--warn-dim);
-    border: 1px solid var(--line); padding: 3px 7px; border-radius: 6px; white-space: nowrap;
-  }
   .prostrip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .prostrip a.pbtn {
     font: 700 11.5px/1.25 var(--sans); padding: 7px 10px; border-radius: 8px; text-decoration: none;
@@ -387,33 +383,6 @@
   html[data-theme="light"] .qtbadge .qt-light { display: block; }
   html[data-theme="light"] .qtbadge .qt-dark { display: none; }
 
-  /* ---------- deadline notice banner (Dec 28) ---------- */
-  .dlbanner {
-    border: 1px solid var(--line); border-left: 3px solid var(--warn);
-    border-radius: 12px; background: var(--panel);
-    padding: 10px 12px; margin: 10px 0 12px;
-    font-size: 12px; color: var(--text-2); line-height: 1.5;
-  }
-  .dlbanner[hidden], .dlbanner-row[hidden] { display: none !important; }
-  .dlbanner-row { display: flex; align-items: baseline; gap: 8px; }
-  .dlbanner-row + .dlbanner-row { margin-top: 5px; }
-  .dlbanner-tag {
-    flex: none; min-width: 46px; text-align: center;
-    font: 800 10.5px/1.6 var(--mono); letter-spacing: .02em;
-    color: var(--warn); background: var(--warn-dim);
-    border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
-  }
-  .dlbanner-txt { margin: 0; flex: 1; min-width: 0; }
-  .dlbanner-fine {
-    margin: 7px 0 0; padding-top: 6px; border-top: 1px solid var(--line-soft);
-    font-size: 10.5px; color: var(--text-3); line-height: 1.45;
-  }
-  @media (max-width: 480px) {
-    .dlbanner { font-size: 11.5px; padding: 9px 10px; }
-    .dlbanner-tag { min-width: 40px; font-size: 10px; }
-  }
-
-
   /* ---------- language switcher (localised pages) ---------- */
   .langsw { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
   .langsw a {
@@ -466,14 +435,6 @@
 <body>
 <div class="wrap">
 
-  <div class="dlbanner" id="dlbanner" role="note" aria-label="限時優惠公告">
-    <div class="dlbanner-row" id="dlb1228">
-      <span class="dlbanner-tag">12/28</span>
-      <p class="dlbanner-txt" data-i18n="dlb_1228">2026 年 12 月 28 日 23:59 KST（14:59 UTC）截止。Pro Risk Suite 使用折扣碼 LAUNCH9 只要 $9（原價 $19），含 24 個月存取（含 v1.x 更新）與 7 天退款。一次付款，購買後無訂閱、無自動續訂。</p>
-    </div>
-    <p class="dlbanner-fine" data-i18n="dlb_fine">僅為教育工具，非投資或財務建議，不保證收益。</p>
-  </div>
-
   <div class="topbar">
     <div class="brand">
       <div class="logo" aria-hidden="true">
@@ -504,12 +465,11 @@
       <div class="prostrip-copy">
         <span class="prostrip-badge">PRO</span>
         <span data-i18n="strip_msg">把計算變成交易紀錄 — 離線日誌、R:R 追蹤器與 CSV 匯出</span>
-        <span class="prostrip-timer" id="proTimer" aria-live="polite"></span>
       </div>
       <div class="prostrip-actions">
         <a class="pbtn" data-pro-link="top_strip" data-pro-cta="strip"
-           href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=launch9"
-           target="_blank" rel="noopener" data-i18n="strip_cta_launch">Pro Risk Suite — 24 個月存取 $9（原價 $19 · LAUNCH9）→</a>
+           href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=regular19"
+           target="_blank" rel="noopener" data-i18n="strip_cta_regular">取得 Pro Risk Suite — 24 個月存取 $19 →</a>
         <span class="prostrip-sub" data-i18n="pro_terms">一次付款 · 無訂閱 · 24 個月存取 · 7 天退款</span>
       </div>
     </div>
@@ -581,8 +541,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_pos_txt">進場前的計算完成了。把實際進場價、是否守停損與結果記進<strong>離線 Pro 日誌</strong>。</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24 個月存取 $9（原價 $19）→</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">查看 Pro 工作台（$19）→</a>
         </div>
       </div>
       <div class="card">
@@ -657,8 +617,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_pos_txt">進場前的計算完成了。把實際進場價、是否守停損與結果記進<strong>離線 Pro 日誌</strong>。</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24 個月存取 $9（原價 $19）→</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">查看 Pro 工作台（$19）→</a>
         </div>
       </div>
       <div class="card">
@@ -723,8 +683,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">模擬只是基準。用 <strong>Pro 儀表板（CSV 匯出）</strong>追蹤你真實的勝率與 R 倍數。</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24 個月存取 $9（原價 $19）→</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">查看 Pro 工作台（$19）→</a>
         </div>
       </div>
     </div>
@@ -783,8 +743,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">模擬只是基準。用 <strong>Pro 儀表板（CSV 匯出）</strong>追蹤你真實的勝率與 R 倍數。</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24 個月存取 $9（原價 $19）→</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">查看 Pro 工作台（$19）→</a>
         </div>
       </div>
     </div>
@@ -807,11 +767,11 @@
       <article class="shop-card shop-pro">
         <div class="shop-tag" data-i18n="shop_pro_tag">PRO RISK SUITE</div>
         <div class="shop-name" data-i18n="shop_pro_name">Pro Risk Suite（離線工作台）</div>
-        <div class="shop-price"><span class="shop-now" data-shop-pro-price>$9</span><s class="shop-was" data-shop-pro-was>$19</s></div>
-        <div class="shop-note" data-shop-pro-note data-i18n="shop_pro_note_launch">輸入折扣碼 LAUNCH9：$19 → $9（至 2026/12/28 23:59 KST）</div>
+        <div class="shop-price"><span class="shop-now" data-shop-pro-price>$19</span></div>
+        <div class="shop-note" data-shop-pro-note data-i18n="shop_pro_note_regular">24 個月存取 · 一次買斷</div>
         <p class="shop-desc" data-i18n="shop_pro_desc">離線交易日誌 · R 倍數 · CSV 匯出 · 風險手冊。單一 HTML，免安裝。</p>
-        <a class="shop-cta" data-shop-pro-gum data-i18n="shop_pro_cta_launch" href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=shop_pro&amp;utm_campaign=launch9" target="_blank" rel="noopener">以 $9 購買 Pro Risk Suite（原價 $19 · LAUNCH9）→</a>
-        <div class="shop-alt"><a data-shop-pro-whop href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=shop_pro_whop&amp;utm_campaign=launch9" target="_blank" rel="noopener" data-i18n="shop_whop">以 Whop 付款</a> · <a href="https://payhip.com/b/26OfI?utm_source=futures_calc&amp;utm_medium=shop_pro_payhip&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_payhip">以 Payhip 付款</a></div>
+        <a class="shop-cta" data-shop-pro-gum data-i18n="shop_pro_cta_regular" href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=shop_pro&amp;utm_campaign=regular19" target="_blank" rel="noopener">以 $19 購買 Pro Risk Suite →</a>
+        <div class="shop-alt"><a data-shop-pro-whop href="https://whop.com/checkout/plan_kH48WBPCjXvfV?utm_source=futures_calc&amp;utm_medium=shop_pro_whop&amp;utm_campaign=regular19" target="_blank" rel="noopener" data-i18n="shop_whop">以 Whop 付款</a> · <a href="https://payhip.com/b/26OfI?utm_source=futures_calc&amp;utm_medium=shop_pro_payhip&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_payhip">以 Payhip 付款</a></div>
         <p class="shop-terms" data-i18n="pro_terms">一次付款 · 無訂閱 · 24 個月存取 · 7 天退款</p>
       </article>
       <article class="shop-card shop-journal">
@@ -898,7 +858,7 @@
             <tr>
               <td data-i18n="cmp_r6_f">執行方式與價格</td>
               <td data-i18n="cmp_r6_free">網頁免費（免登入）</td>
-              <td class="is-pro" data-pro-price-cell data-i18n="cmp_r6_pro_launch">24 個月存取 $9（原價 $19 · LAUNCH9）</td>
+              <td class="is-pro" data-pro-price-cell data-i18n="cmp_r6_pro_regular">24 個月存取 $19</td>
             </tr>
           </tbody>
         </table>
@@ -913,11 +873,11 @@
         </div>
         <div class="bpro-cta">
           <a class="bbtn" data-pro-link="bottom_card" data-pro-cta="card"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=bottom_card&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="bpro_cta_launch">取得 Pro Risk Suite — 24 個月存取 $9（原價 $19 · LAUNCH9）→</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=bottom_card&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="bpro_cta_regular">取得 Pro Risk Suite — 24 個月存取 $19 →</a>
           <div class="bpro-sublinks">
             <a data-pro-whop-link
-               href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=launch9"
+               href="https://whop.com/checkout/plan_kH48WBPCjXvfV?utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=regular19"
                target="_blank" rel="noopener" data-i18n="bpro_whop">用 Whop 付款</a>
             <span>·</span>
             <span data-i18n="pro_terms">一次付款 · 無訂閱 · 24 個月存取 · 7 天退款</span>
@@ -1391,8 +1351,8 @@
   var LINKS = {
     yt: 'https://www.youtube.com/@richsignal_kr',
     tg: 'https://t.me/Mamastrr',
-    pro: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
-    proWhop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
+    pro: 'https://ocruser.gumroad.com/l/pro-risk-suite',
+    proWhop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV',
     orangex: 'https://www.xderi.pro/register?i=GJ4ATGS2',
     echobit: 'https://www.echobit.com/m/register/KH4cmX',
     tv: 'https://www.tradingview.com/?aff_id=1177915&source=FuturesCalc'
@@ -1404,112 +1364,61 @@
 
   /* ================= i18n (single language: this URL is its own edition) ================= */
   var I18N = {};
-  I18N["zh"] = {"brand": "期貨交易者計算機", "brandSub": "RichSignal 製作 · 免費 · 免註冊", "proStrip": "內含離線交易日誌、CSV 匯出與 R:R 追蹤器的 Pro 工作台", "bnHead": "Pro 工作台：上市價 $9（原價 $19）", "bnSub": "離線日誌 · CSV 匯出 · R:R 追蹤器。下方計算機永久免費。", "bnGum": "取得 Pro $9 · Gumroad →", "bnWhop": "$9 · Whop（24 個月存取）", "bnTrust": "免費計算機免註冊 · Pro 日誌離線執行", "proLink": "查看 Pro 組合 →", "proLifetimeCta": "24 個月存取 $9（原價 $19，折扣碼 LAUNCH9）", "strip_msg": "把計算變成交易紀錄 — 離線日誌、R:R 追蹤器與 CSV 匯出", "strip_cta_launch": "Pro Risk Suite — 24 個月存取 $9（原價 $19 · LAUNCH9）→", "strip_cta_regular": "取得 Pro Risk Suite — 24 個月存取 $19 →", "pro_terms": "一次付款 · 無訂閱 · 24 個月存取 · 7 天退款", "dlb_1228": "2026 年 12 月 28 日 23:59 KST（14:59 UTC）截止。Pro Risk Suite 使用折扣碼 LAUNCH9 只要 $9（原價 $19），含 24 個月存取（含 v1.x 更新）與 7 天退款。一次付款，購買後無訂閱、無自動續訂。", "dlb_fine": "僅為教育工具，非投資或財務建議，不保證收益。", "nudge_pos_txt": "進場前的計算完成了。把實際進場價、是否守停損與結果記進<strong>離線 Pro 日誌</strong>。", "nudge_exp_txt": "模擬只是基準。用 <strong>Pro 儀表板（CSV 匯出）</strong>追蹤你真實的勝率與 R 倍數。", "nudge_gen_txt": "這些數字關掉分頁就沒了。用單一檔案的 <strong>Pro 工作台</strong>記錄並復盤每一筆交易。", "nudge_cta_launch": "24 個月存取 $9（原價 $19）→", "nudge_cta_regular": "查看 Pro 工作台（$19）→", "cmp_title": "免費計算機 vs Pro 工作台", "cmp_h_feat": "功能", "cmp_h_free": "免費計算機", "cmp_h_pro": "Pro 工作台（單一 HTML）", "cmp_r1_f": "部位計算 · 攤平 · 複利 · 期望值", "cmp_r1_free": "無限次", "cmp_r1_pro": "無限次", "cmp_r2_f": "離線交易日誌（進場、停損、復盤）", "cmp_r2_pro": "內含（存在你的裝置本機）", "cmp_r3_f": "R 倍數追蹤與即時勝率／期望值", "cmp_r3_pro": "內含（自動計算儀表板）", "cmp_r4_f": "交易日誌 CSV 匯出", "cmp_r4_pro": "內含（一鍵匯出 Excel／Sheets）", "cmp_r5_f": "加贈檢查清單與風險手冊", "cmp_r5_pro": "內含", "cmp_r6_f": "執行方式與價格", "cmp_r6_free": "網頁免費（免登入）", "cmp_r6_pro_launch": "24 個月存取 $9（原價 $19 · LAUNCH9）", "cmp_r6_pro_regular": "24 個月存取 $19", "bpro_title": "別只算完就走 — 留下自己的交易數據", "bpro_desc": "離線交易日誌 · R 倍數追蹤器 · 期望值／勝率儀表板 · CSV 匯出 · 加贈檢查清單 · 風險手冊。在自己電腦上開啟的單一 HTML 工作台，免安裝、免註冊。", "bpro_disclaimer": "※ 本工具僅供交易紀錄與風險計算之用，非投資建議，亦不保證收益。", "bpro_cta_launch": "取得 Pro Risk Suite — 24 個月存取 $9（原價 $19 · LAUNCH9）→", "bpro_cta_regular": "取得 Pro Risk Suite — 24 個月存取 $19 →", "bpro_whop": "用 Whop 付款", "h1a": "保護你資金的計算，", "h1b": "在按下買進之前。", "lede": "輸入餘額、風險 %、進場價與停損價，一個畫面取得部位大小、強平價格、複利目標與期望值。免安裝、免帳號。", "tab1": "部位計算", "tab2": "攤平與強平", "tab3": "複利模擬", "tab4": "R:R 與期望值", "p1Title": "部位大小與停損風險", "p1Hint": "先定好虧損，再反推部位", "fBalance": "帳戶餘額", "fRisk": "每筆風險", "fLev": "槓桿", "fEntry": "進場價", "fStop": "停損價", "fFee": "手續費（單邊）", "fQty0": "目前部位", "fAvg0": "平均進場價", "fMmr": "維持保證金率", "fAdds": "加碼攤平", "addRow": "+ 再加一筆進場", "r1QtyLbl": "部位大小", "r1Risk": "停損時最大虧損", "r1StopPct": "停損距離", "r1Notional": "名目曝險", "r1Margin": "所需保證金", "r1EffLev": "實際槓桿（對比餘額）", "r1Fee": "手續費（來回）", "r1Targets": "R 倍數目標", "r1TargetsHint": "1R = 停損距離", "thR": "R", "thPrice": "目標價", "thPnl": "損益", "thMove": "價格變動", "p2Title": "攤平與強平價格", "p2Hint": "加碼後的風險", "long": "做多", "short": "做空", "r2AvgLbl": "新的平均進場價", "r2Liq": "強平價（加碼後）", "r2LiqBefore": "強平價（加碼前）", "r2LiqDist": "距強平空間", "r2Be": "損益兩平（含手續費）", "r2TotQty": "總部位", "r2AddQty": "加碼部位", "r2Notional": "總名目／保證金", "r2Mx": "槓桿風險（ROE）", "r2MxNote": "價格逆向變動約 (1/槓桿 − 維持保證金率) 時會觸發強平。全倉模式以整個錢包為緩衝。", "p3Title": "複利模擬器", "p3Hint": "達成目標真正需要的日報酬", "fStart": "起始資金", "fDaily": "日報酬", "fDays": "期間（交易日）", "fTarget": "目標金額（選填）", "compound": "複利", "simple": "單利", "r3EndLbl": "最終餘額", "r3Profit": "總獲利", "r3Mult": "倍數", "r3Month": "每月（21 日）", "r3Double": "翻倍所需時間", "r3TargetDaily": "達成目標所需日報酬", "p4Title": "R:R 與期望值", "p4Hint": "這策略真的會賺嗎", "fWin": "勝率", "fAvgWin": "平均獲利", "fAvgLoss": "平均虧損", "fTrades": "每月交易筆數", "r4ExpLbl": "每筆期望值", "r4Be": "損益兩平勝率", "r4RR": "風險報酬比", "r4PF": "獲利因子", "r4Kelly": "凱利比例（上限）", "r4Month": "每月期望值（單利）", "r4MonthC": "每月期望值（複利）", "r4Total": "每月總期望", "bYtT": "RichSignal 直播", "bYtD": "平日 09:30–18:30 KST — 即時行情解讀與風險檢查", "bYtA": "@richsignal_kr →", "bTgT": "合作夥伴福利", "bTgD": "在 Telegram 加入 @Mamastrr 並傳送你的 UID，可領 OrangeX / Echobit 手續費折扣與活動福利。", "bTgA": "@Mamastrr →", "exLabel": "交易所註冊", "exNote": "聯盟連結 · 手續費福利請洽 Telegram", "tvCta": "📊 查看圖表與支撐／壓力：TradingView（首次付款折 $15）", "tvNote": "聯盟連結 · TradingView 官方優惠", "affLabel": "聯盟計畫", "affNote": "每筆銷售賺 30%，Whop 會員 40% · 無前期費用 · 30-day attribution window · $10 minimum payout", "bProT": "離線 Pro 工作台", "bProD": "交易日誌、R:R 追蹤、CSV 匯出與風險手冊 — 單一 HTML 檔，免安裝", "bProA": "Pro $9 · Gumroad（24 個月存取）→", "bProB": "$9 · Whop（24 個月存取）→", "discT": "非投資建議。", "discB": "本工具只把你輸入的數字套用公式。它不保證收益，實際強平價取決於保證金模式（全倉／逐倉）、資金費率、手續費級距與維持保證金分段。每筆交易決策與損失都由你自行承擔。", "footL": "© 2026 RichSignal · 歡迎分享", "footTop": "回到頂端 ↑", "docTitle": "期貨交易者計算機 - 部位大小與風險", "docDesc": "免費期貨部位計算機：停損風險、強平價格、平均進場價、風險報酬比與期望值。免註冊。", "faq_title": "常見問題（FAQ）", "faq_q1": "期貨交易的部位大小怎麼算？", "faq_a1": "用風險金額除以停損距離加手續費：qty = risk / (|entry - stop| + fee x (entry + stop))。", "faq_q2": "攤平之後的強平價格怎麼算？", "faq_a2": "計算機先更新平均進場價，再依這個平均價估算強平價格。", "faq_q3": "什麼是期望值和風險報酬比？", "faq_a3": "期望值結合勝率與平均獲利、平均虧損；風險報酬比則比較計畫獲利與計畫虧損。", "journalLbl": "免費日誌", "journalLink": "免費迷你交易日誌 Excel（R 倍數與期望值）→", "journalNote": "免費 .xlsx · 免註冊", "journalInline": "想用真實交易驗證這些數字，請下載免費迷你交易日誌 Excel（R 倍數與期望值）→", "journalFaq": "用免費迷你交易日誌 Excel（R 倍數與期望值）記錄交易 — 自動算勝率與期望值 →", "unitQty": "口", "unitDays": "天", "unitTrades": "筆", "unitNone": "—", "unitQtyS": "口", "unitDaysS": "天", "unitTradesS": "筆", "qtySub": "進場 {e} · 停損 {s} · 風險 {p}%", "warnMargin": "所需保證金（{m}）超過餘額（{b}）。把槓桿提高到 {l}x 以上，或縮小部位。", "warnTight": "停損距離小於 0.15% — 手續費與滑價會吃掉一切。把 1R 放寬。", "warnStopEq": "停損價等於進場價。", "warnInvalid": "請檢查輸入值。", "noteMarginOk": "保證金占餘額 {p}%。實際槓桿 {l}x。", "noteLoss": "停損出場的虧損固定為帳戶的 {p}%（{a}），已含手續費。", "avgSub": "{q} 部位 · 名目 {n} · 均價 {d}", "avgUp": "加碼後平均價往不利方向移動 {d}%", "avgDown": "加碼後平均價改善 {d}%", "liqNone": "不會強平", "liqWarn": "在這個槓桿下維持保證金超過初始保證金，強平價會落在進場價的另一側。請降低槓桿。", "noteLiq": "強平 {l} · 距平均價 {d}% 空間。全倉模式以整個錢包為緩衝。", "beNone": "—", "mxNote": "依平均價 {a}、維持保證金 {m}% 計算", "endSub": "{d} 天 · {x} 倍", "monthNone": "—", "targetNone": "輸入目標金額", "targetOk": "需每日 {d}%（你輸入 {a}%）", "targetHard": "要在這段期間達成，需每日 {d}% — 以再投入計算，屬於樂觀值。", "expSub": "每筆風險 {p}% = 帳戶的 {e}%", "beLine": "勝率低於 {b}% 時長期期望值為負。你的輸入比它高 {m}pp。", "beBad": "勝率低於損益兩平的 {b}% — 長期下來會虧。", "kellyBad": "凱利值為負 — 降低風險或改善風險報酬比。", "totalLine": "{n} 筆 → 期望 {r}R · 單利 {p}% · 一筆虧損占帳戶 {l}%", "f1": "qty = risk ÷ (|entry − stop| + fee × (entry + stop))", "f3": "B = P₀ × (1 + d)ⁿ", "f4": "E[R] = p × W − (1 − p) × L", "timer_prefix": "倒數 ", "warnFast": "每日 {d}%，21 天就是 {m}%。實戰中先崩的是回撤與心理，計畫最好打對折。", "kellyNeg": "負值", "shop_title": "工具與範本", "shop_sub": "免費計算機永遠免費。以下是給想把紀錄、復盤與驗證留下來的交易者使用的付費工具。", "free_t": "免費迷你交易日誌（Excel）", "free_d": "一張交易紀錄表，自動計算勝率與期望值。.xlsx，免註冊。", "free_cta": "下載免費 .xlsx →", "shop_pro_tag": "PRO RISK SUITE", "shop_pro_name": "Pro Risk Suite（離線工作台）", "shop_pro_desc": "離線交易日誌 · R 倍數 · CSV 匯出 · 風險手冊。單一 HTML，免安裝。", "shop_pro_note_launch": "輸入折扣碼 LAUNCH9：$19 → $9（至 2026/12/28 23:59 KST）", "shop_pro_note_regular": "24 個月存取 · 一次買斷", "shop_pro_cta_launch": "以 $9 購買 Pro Risk Suite（原價 $19 · LAUNCH9）→", "shop_pro_cta_regular": "以 $19 購買 Pro Risk Suite →", "shop_journal_tag": "TRADING JOURNAL TEMPLATE", "shop_journal_name": "Trading Journal Template（Excel）", "shop_journal_desc": "完整版 Excel 交易日誌：R 倍數、勝率、期望值與復盤摘要。", "shop_journal_cta": "以 $29 購買 Trading Journal →", "shop_journal_note": "$29 · 一次買斷 · 24 個月存取", "shop_bundle_tag": "BUNDLE · 最划算", "shop_bundle_name": "Bundle（Pro Risk Suite + Trading Journal）", "shop_bundle_desc": "兩套合購 $24.99（原價合計 $48）。24 個月存取、一次買斷。", "shop_bundle_cta": "以 $24.99 購買組合包 →", "shop_bundle_note": "原價合計 $48 → $24.99", "shop_whop": "以 Whop 付款", "shop_payhip": "以 Payhip 付款", "shop_was": "原價"};
+  I18N["zh"] = {"brand": "期貨交易者計算機", "brandSub": "RichSignal 製作 · 免費 · 免註冊", "proStrip": "內含離線交易日誌、CSV 匯出與 R:R 追蹤器的 Pro 工作台", "proLink": "查看 Pro 組合 →", "strip_msg": "把計算變成交易紀錄 — 離線日誌、R:R 追蹤器與 CSV 匯出", "strip_cta_regular": "取得 Pro Risk Suite — 24 個月存取 $19 →", "pro_terms": "一次付款 · 無訂閱 · 24 個月存取 · 7 天退款", "nudge_pos_txt": "進場前的計算完成了。把實際進場價、是否守停損與結果記進<strong>離線 Pro 日誌</strong>。", "nudge_exp_txt": "模擬只是基準。用 <strong>Pro 儀表板（CSV 匯出）</strong>追蹤你真實的勝率與 R 倍數。", "nudge_gen_txt": "這些數字關掉分頁就沒了。用單一檔案的 <strong>Pro 工作台</strong>記錄並復盤每一筆交易。", "nudge_cta_regular": "查看 Pro 工作台（$19）→", "cmp_title": "免費計算機 vs Pro 工作台", "cmp_h_feat": "功能", "cmp_h_free": "免費計算機", "cmp_h_pro": "Pro 工作台（單一 HTML）", "cmp_r1_f": "部位計算 · 攤平 · 複利 · 期望值", "cmp_r1_free": "無限次", "cmp_r1_pro": "無限次", "cmp_r2_f": "離線交易日誌（進場、停損、復盤）", "cmp_r2_pro": "內含（存在你的裝置本機）", "cmp_r3_f": "R 倍數追蹤與即時勝率／期望值", "cmp_r3_pro": "內含（自動計算儀表板）", "cmp_r4_f": "交易日誌 CSV 匯出", "cmp_r4_pro": "內含（一鍵匯出 Excel／Sheets）", "cmp_r5_f": "加贈檢查清單與風險手冊", "cmp_r5_pro": "內含", "cmp_r6_f": "執行方式與價格", "cmp_r6_free": "網頁免費（免登入）", "cmp_r6_pro_regular": "24 個月存取 $19", "bpro_title": "別只算完就走 — 留下自己的交易數據", "bpro_desc": "離線交易日誌 · R 倍數追蹤器 · 期望值／勝率儀表板 · CSV 匯出 · 加贈檢查清單 · 風險手冊。在自己電腦上開啟的單一 HTML 工作台，免安裝、免註冊。", "bpro_disclaimer": "※ 本工具僅供交易紀錄與風險計算之用，非投資建議，亦不保證收益。", "bpro_cta_regular": "取得 Pro Risk Suite — 24 個月存取 $19 →", "bpro_whop": "用 Whop 付款", "h1a": "保護你資金的計算，", "h1b": "在按下買進之前。", "lede": "輸入餘額、風險 %、進場價與停損價，一個畫面取得部位大小、強平價格、複利目標與期望值。免安裝、免帳號。", "tab1": "部位計算", "tab2": "攤平與強平", "tab3": "複利模擬", "tab4": "R:R 與期望值", "p1Title": "部位大小與停損風險", "p1Hint": "先定好虧損，再反推部位", "fBalance": "帳戶餘額", "fRisk": "每筆風險", "fLev": "槓桿", "fEntry": "進場價", "fStop": "停損價", "fFee": "手續費（單邊）", "fQty0": "目前部位", "fAvg0": "平均進場價", "fMmr": "維持保證金率", "fAdds": "加碼攤平", "addRow": "+ 再加一筆進場", "r1QtyLbl": "部位大小", "r1Risk": "停損時最大虧損", "r1StopPct": "停損距離", "r1Notional": "名目曝險", "r1Margin": "所需保證金", "r1EffLev": "實際槓桿（對比餘額）", "r1Fee": "手續費（來回）", "r1Targets": "R 倍數目標", "r1TargetsHint": "1R = 停損距離", "thR": "R", "thPrice": "目標價", "thPnl": "損益", "thMove": "價格變動", "p2Title": "攤平與強平價格", "p2Hint": "加碼後的風險", "long": "做多", "short": "做空", "r2AvgLbl": "新的平均進場價", "r2Liq": "強平價（加碼後）", "r2LiqBefore": "強平價（加碼前）", "r2LiqDist": "距強平空間", "r2Be": "損益兩平（含手續費）", "r2TotQty": "總部位", "r2AddQty": "加碼部位", "r2Notional": "總名目／保證金", "r2Mx": "槓桿風險（ROE）", "r2MxNote": "價格逆向變動約 (1/槓桿 − 維持保證金率) 時會觸發強平。全倉模式以整個錢包為緩衝。", "p3Title": "複利模擬器", "p3Hint": "達成目標真正需要的日報酬", "fStart": "起始資金", "fDaily": "日報酬", "fDays": "期間（交易日）", "fTarget": "目標金額（選填）", "compound": "複利", "simple": "單利", "r3EndLbl": "最終餘額", "r3Profit": "總獲利", "r3Mult": "倍數", "r3Month": "每月（21 日）", "r3Double": "翻倍所需時間", "r3TargetDaily": "達成目標所需日報酬", "p4Title": "R:R 與期望值", "p4Hint": "這策略真的會賺嗎", "fWin": "勝率", "fAvgWin": "平均獲利", "fAvgLoss": "平均虧損", "fTrades": "每月交易筆數", "r4ExpLbl": "每筆期望值", "r4Be": "損益兩平勝率", "r4RR": "風險報酬比", "r4PF": "獲利因子", "r4Kelly": "凱利比例（上限）", "r4Month": "每月期望值（單利）", "r4MonthC": "每月期望值（複利）", "r4Total": "每月總期望", "bYtT": "RichSignal 直播", "bYtD": "平日 09:30–18:30 KST — 即時行情解讀與風險檢查", "bYtA": "@richsignal_kr →", "bTgT": "合作夥伴福利", "bTgD": "在 Telegram 加入 @Mamastrr 並傳送你的 UID，可領 OrangeX / Echobit 手續費折扣與活動福利。", "bTgA": "@Mamastrr →", "exLabel": "交易所註冊", "exNote": "聯盟連結 · 手續費福利請洽 Telegram", "tvCta": "📊 查看圖表與支撐／壓力：TradingView（首次付款折 $15）", "tvNote": "聯盟連結 · TradingView 官方優惠", "affLabel": "聯盟計畫", "affNote": "每筆銷售賺 30%，Whop 會員 40% · 無前期費用 · 30-day attribution window · $10 minimum payout", "bProT": "離線 Pro 工作台", "bProD": "交易日誌、R:R 追蹤、CSV 匯出與風險手冊 — 單一 HTML 檔，免安裝", "discT": "非投資建議。", "discB": "本工具只把你輸入的數字套用公式。它不保證收益，實際強平價取決於保證金模式（全倉／逐倉）、資金費率、手續費級距與維持保證金分段。每筆交易決策與損失都由你自行承擔。", "footL": "© 2026 RichSignal · 歡迎分享", "footTop": "回到頂端 ↑", "docTitle": "期貨交易者計算機 - 部位大小與風險", "docDesc": "免費期貨部位計算機：停損風險、強平價格、平均進場價、風險報酬比與期望值。免註冊。", "faq_title": "常見問題（FAQ）", "faq_q1": "期貨交易的部位大小怎麼算？", "faq_a1": "用風險金額除以停損距離加手續費：qty = risk / (|entry - stop| + fee x (entry + stop))。", "faq_q2": "攤平之後的強平價格怎麼算？", "faq_a2": "計算機先更新平均進場價，再依這個平均價估算強平價格。", "faq_q3": "什麼是期望值和風險報酬比？", "faq_a3": "期望值結合勝率與平均獲利、平均虧損；風險報酬比則比較計畫獲利與計畫虧損。", "journalLbl": "免費日誌", "journalLink": "免費迷你交易日誌 Excel（R 倍數與期望值）→", "journalNote": "免費 .xlsx · 免註冊", "journalInline": "想用真實交易驗證這些數字，請下載免費迷你交易日誌 Excel（R 倍數與期望值）→", "journalFaq": "用免費迷你交易日誌 Excel（R 倍數與期望值）記錄交易 — 自動算勝率與期望值 →", "unitQty": "口", "unitDays": "天", "unitTrades": "筆", "unitNone": "—", "unitQtyS": "口", "unitDaysS": "天", "unitTradesS": "筆", "qtySub": "進場 {e} · 停損 {s} · 風險 {p}%", "warnMargin": "所需保證金（{m}）超過餘額（{b}）。把槓桿提高到 {l}x 以上，或縮小部位。", "warnTight": "停損距離小於 0.15% — 手續費與滑價會吃掉一切。把 1R 放寬。", "warnStopEq": "停損價等於進場價。", "warnInvalid": "請檢查輸入值。", "noteMarginOk": "保證金占餘額 {p}%。實際槓桿 {l}x。", "noteLoss": "停損出場的虧損固定為帳戶的 {p}%（{a}），已含手續費。", "avgSub": "{q} 部位 · 名目 {n} · 均價 {d}", "avgUp": "加碼後平均價往不利方向移動 {d}%", "avgDown": "加碼後平均價改善 {d}%", "liqNone": "不會強平", "liqWarn": "在這個槓桿下維持保證金超過初始保證金，強平價會落在進場價的另一側。請降低槓桿。", "noteLiq": "強平 {l} · 距平均價 {d}% 空間。全倉模式以整個錢包為緩衝。", "beNone": "—", "mxNote": "依平均價 {a}、維持保證金 {m}% 計算", "endSub": "{d} 天 · {x} 倍", "monthNone": "—", "targetNone": "輸入目標金額", "targetOk": "需每日 {d}%（你輸入 {a}%）", "targetHard": "要在這段期間達成，需每日 {d}% — 以再投入計算，屬於樂觀值。", "expSub": "每筆風險 {p}% = 帳戶的 {e}%", "beLine": "勝率低於 {b}% 時長期期望值為負。你的輸入比它高 {m}pp。", "beBad": "勝率低於損益兩平的 {b}% — 長期下來會虧。", "kellyBad": "凱利值為負 — 降低風險或改善風險報酬比。", "totalLine": "{n} 筆 → 期望 {r}R · 單利 {p}% · 一筆虧損占帳戶 {l}%", "f1": "qty = risk ÷ (|entry − stop| + fee × (entry + stop))", "f3": "B = P₀ × (1 + d)ⁿ", "f4": "E[R] = p × W − (1 − p) × L", "warnFast": "每日 {d}%，21 天就是 {m}%。實戰中先崩的是回撤與心理，計畫最好打對折。", "kellyNeg": "負值", "shop_title": "工具與範本", "shop_sub": "免費計算機永遠免費。以下是給想把紀錄、復盤與驗證留下來的交易者使用的付費工具。", "free_t": "免費迷你交易日誌（Excel）", "free_d": "一張交易紀錄表，自動計算勝率與期望值。.xlsx，免註冊。", "free_cta": "下載免費 .xlsx →", "shop_pro_tag": "PRO RISK SUITE", "shop_pro_name": "Pro Risk Suite（離線工作台）", "shop_pro_desc": "離線交易日誌 · R 倍數 · CSV 匯出 · 風險手冊。單一 HTML，免安裝。", "shop_pro_note_regular": "24 個月存取 · 一次買斷", "shop_pro_cta_regular": "以 $19 購買 Pro Risk Suite →", "shop_journal_tag": "TRADING JOURNAL TEMPLATE", "shop_journal_name": "Trading Journal Template（Excel）", "shop_journal_desc": "完整版 Excel 交易日誌：R 倍數、勝率、期望值與復盤摘要。", "shop_journal_cta": "以 $29 購買 Trading Journal →", "shop_journal_note": "$29 · 一次買斷 · 24 個月存取", "shop_bundle_tag": "BUNDLE · 最划算", "shop_bundle_name": "Bundle（Pro Risk Suite + Trading Journal）", "shop_bundle_desc": "兩套合購 $24.99（原價合計 $48）。24 個月存取、一次買斷。", "shop_bundle_cta": "以 $24.99 購買組合包 →", "shop_bundle_note": "原價合計 $48 → $24.99", "shop_whop": "以 Whop 付款", "shop_payhip": "以 Payhip 付款", "shop_was": "原價"};
   var lang = "zh";
   var HTML_LANG = "zh-Hant-TW";
   var OG_LOCALE = "zh_TW";
   var NUM_LOCALE = "zh-TW";
   function t(k) { return (I18N[lang] && I18N[lang][k] !== undefined) ? I18N[lang][k] : k; }
   /* ------------------------------------------------------------------
-   * Pro offer state (G2 5) — LAUNCH9 ($9) runs until 2026-12-28 14:59 UTC
-   * (2026-12-28 23:59 KST). After that every Pro link, label and the
-   * comparison-table price cell switch to the regular $19 offer.
+   * Pro offer — regular $19 offer. Every Pro link, label and the
+   * comparison-table price cell point to the regular $19 offer.
    * ------------------------------------------------------------------ */
-  var PRO_DEADLINE = Date.parse('2026-12-28T14:59:00Z'); // = 2026-12-28 23:59 KST
   var PRO_UTM_SOURCE = 'futures_calc';
   var PRO_LINK = {
-    gumroadLaunch: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
-    gumroadRegular: 'https://ocruser.gumroad.com/l/pro-risk-suite',
-    whopLaunch: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
-    whopRegular: 'https://whop.com/checkout/plan_kH48WBPCjXvfV'
+    gumroad: 'https://ocruser.gumroad.com/l/pro-risk-suite',
+    whop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV'
   };
-  function proIsLaunch() { return Date.now() < PRO_DEADLINE; }
-  function proUrl(base, medium, campaign) {
+  function proUrl(base, medium) {
     var sep = base.indexOf('?') >= 0 ? '&' : '?';
-    return base + sep + 'utm_source=' + PRO_UTM_SOURCE + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=' + campaign;
+    return base + sep + 'utm_source=' + PRO_UTM_SOURCE + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=regular19';
   }
   function applyProOffer() {
-    var launch = proIsLaunch();
-    var campaign = launch ? 'launch9' : 'regular19';
     $$('[data-pro-link]').forEach(function (a) {
       var medium = a.getAttribute('data-pro-link');
       var cta = a.getAttribute('data-pro-cta');
-      a.href = proUrl(launch ? PRO_LINK.gumroadLaunch : PRO_LINK.gumroadRegular, medium, campaign);
-      var key = cta === 'strip' ? (launch ? 'strip_cta_launch' : 'strip_cta_regular')
-              : cta === 'card' ? (launch ? 'bpro_cta_launch' : 'bpro_cta_regular')
-              : (launch ? 'nudge_cta_launch' : 'nudge_cta_regular');
+      a.href = proUrl(PRO_LINK.gumroad, medium);
+      var key = cta === 'strip' ? 'strip_cta_regular'
+              : cta === 'card' ? 'bpro_cta_regular'
+              : 'nudge_cta_regular';
       a.textContent = t(key);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-pro-whop-link]').forEach(function (a) {
-      a.href = proUrl(launch ? PRO_LINK.whopLaunch : PRO_LINK.whopRegular, 'bottom_card_whop', campaign);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.href = proUrl(PRO_LINK.whop, 'bottom_card_whop');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-pro-price-cell]').forEach(function (el) {
-      el.textContent = t(launch ? 'cmp_r6_pro_launch' : 'cmp_r6_pro_regular');
-      el.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      el.textContent = t('cmp_r6_pro_regular');
+      el.setAttribute('data-offer', 'regular19');
     });
-    var timerEl = document.getElementById('proTimer');
-    if (timerEl && !launch) timerEl.style.display = 'none';
-    /* shop cards: Pro price/CTA follow the same LAUNCH9 -> regular switch */
+    /* shop card: Pro price/CTA */
     $$('[data-shop-pro-gum]').forEach(function (a) {
-      a.href = proUrl(launch ? PRO_LINK.gumroadLaunch : PRO_LINK.gumroadRegular, 'shop_pro', campaign);
-      a.textContent = t(launch ? 'shop_pro_cta_launch' : 'shop_pro_cta_regular');
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.href = proUrl(PRO_LINK.gumroad, 'shop_pro');
+      a.textContent = t('shop_pro_cta_regular');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-shop-pro-whop]').forEach(function (a) {
-      a.href = proUrl(launch ? PRO_LINK.whopLaunch : PRO_LINK.whopRegular, 'shop_pro_whop', campaign);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.href = proUrl(PRO_LINK.whop, 'shop_pro_whop');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-shop-pro-price]').forEach(function (el) {
-      el.textContent = launch ? '$9' : '$19';
-      el.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      el.textContent = '$19';
+      el.setAttribute('data-offer', 'regular19');
     });
-    $$('[data-shop-pro-was]').forEach(function (el) { el.style.display = launch ? '' : 'none'; });
     $$('[data-shop-pro-note]').forEach(function (el) {
-      el.textContent = t(launch ? 'shop_pro_note_launch' : 'shop_pro_note_regular');
+      el.textContent = t('shop_pro_note_regular');
     });
-  }
-  var countdownTimer = null;
-  function pad2(n) { return String(n).padStart(2, '0'); }
-  function updateCountdown() {
-    var timerEl = document.getElementById('proTimer');
-    var diff = PRO_DEADLINE - Date.now();
-    if (diff <= 0) {
-      if (timerEl) timerEl.style.display = 'none';
-      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
-      return false;
-    }
-    if (timerEl) {
-      timerEl.style.display = '';
-      var h = Math.floor(diff / 3600000);
-      var m = Math.floor((diff % 3600000) / 60000);
-      var s = Math.floor((diff % 60000) / 1000);
-      timerEl.textContent = t('timer_prefix') + pad2(h) + ':' + pad2(m) + ':' + pad2(s);
-    }
-    return true;
-  }
-  /* Deadline notice banner — the row hides once its deadline passes.
-   * 12/28 23:59 KST = 2026-12-28 14:59 UTC. (Expired rows stay hidden.) */
-  var DLB_DEADLINES = {
-    dlb1228: Date.parse('2026-12-28T14:59:00Z')
-  };
-  function applyDeadlineBanner() {
-    var now = Date.now(), any = false;
-    Object.keys(DLB_DEADLINES).forEach(function (id) {
-      var row = document.getElementById(id);
-      if (!row) return;
-      var live = now < DLB_DEADLINES[id];
-      row.hidden = !live;
-      if (live) any = true;
-    });
-    var box = document.getElementById('dlbanner');
-    if (box) box.hidden = !any;
-  }
-  function tickProOffer() {
-    applyDeadlineBanner();           // hide each banner row once its deadline has passed
-    if (updateCountdown()) return;   // still before the deadline
-    applyProOffer();                 // deadline just passed -> switch to $19
   }
   /* FAQPage JSON-LD stays identical to the visible FAQ text and follows the UI language */
   function applyFaqLd() {
@@ -1552,8 +1461,6 @@
     if (ogl) ogl.setAttribute('content', OG_LOCALE);
     applyFaqLd();
     applyProOffer();
-    applyDeadlineBanner();
-    updateCountdown();
     renderAll();
   }
   function tmpl(s, map) {
@@ -1913,7 +1820,6 @@
 
   renderAdds();
   applyI18n();
-  if (proIsLaunch()) countdownTimer = setInterval(tickProOffer, 1000);
   // URL hash: #pro, #tab2 등으로 바로 열기
   var h = (location.hash || '').replace('#', '');
   if (h === 'tab2' || h === 'tab3' || h === 'tab4') selectTab(h.slice(-1));
@@ -1938,7 +1844,7 @@
  * ===================================================================== */
 (function () {
   'use strict';
-  var PRO_URL = 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9';
+  var PRO_URL = 'https://ocruser.gumroad.com/l/pro-risk-suite';
   var T = {"size": "要把這組設定（部位、停損、1R）存下來嗎？Pro 日誌會在離線時存成一行 CSV。", "liq": "每筆交易都要和停損一起看這個強平距離嗎？Pro 日誌在記錄時就會標示。", "ev": "這組輸入的期望值為負。把每筆實際 R 記進 Pro 日誌，用數據驗證。", "link": "看 Pro"};
   var RULES = [
     { key: 'size', root: '#p-1', anchor: '#r1-qty-sub', text: T.size,
@@ -1959,7 +1865,7 @@
     p.className = 'rs-nudge';
     p.appendChild(document.createTextNode(rule.text + ' '));
     var a = document.createElement('a');
-    a.href = (Date.now() < Date.parse('2026-12-28T14:59:00Z')) ? PRO_URL : 'https://ocruser.gumroad.com/l/pro-risk-suite';
+    a.href = PRO_URL;
     a.target = '_blank'; a.rel = 'noopener';
     a.textContent = T.link;
     p.appendChild(a);
