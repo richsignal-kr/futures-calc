@@ -145,10 +145,6 @@
     color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(110,168,255,.35);
     padding: 4px 7px; border-radius: 6px;
   }
-  .prostrip-timer {
-    font: 700 11.5px/1.2 var(--mono); color: var(--warn); background: var(--warn-dim);
-    border: 1px solid var(--line); padding: 3px 7px; border-radius: 6px; white-space: nowrap;
-  }
   .prostrip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .prostrip a.pbtn {
     font: 700 11.5px/1.25 var(--sans); padding: 7px 10px; border-radius: 8px; text-decoration: none;
@@ -387,33 +383,6 @@
   html[data-theme="light"] .qtbadge .qt-light { display: block; }
   html[data-theme="light"] .qtbadge .qt-dark { display: none; }
 
-  /* ---------- deadline notice banner (Dec 28) ---------- */
-  .dlbanner {
-    border: 1px solid var(--line); border-left: 3px solid var(--warn);
-    border-radius: 12px; background: var(--panel);
-    padding: 10px 12px; margin: 10px 0 12px;
-    font-size: 12px; color: var(--text-2); line-height: 1.5;
-  }
-  .dlbanner[hidden], .dlbanner-row[hidden] { display: none !important; }
-  .dlbanner-row { display: flex; align-items: baseline; gap: 8px; }
-  .dlbanner-row + .dlbanner-row { margin-top: 5px; }
-  .dlbanner-tag {
-    flex: none; min-width: 46px; text-align: center;
-    font: 800 10.5px/1.6 var(--mono); letter-spacing: .02em;
-    color: var(--warn); background: var(--warn-dim);
-    border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
-  }
-  .dlbanner-txt { margin: 0; flex: 1; min-width: 0; }
-  .dlbanner-fine {
-    margin: 7px 0 0; padding-top: 6px; border-top: 1px solid var(--line-soft);
-    font-size: 10.5px; color: var(--text-3); line-height: 1.45;
-  }
-  @media (max-width: 480px) {
-    .dlbanner { font-size: 11.5px; padding: 9px 10px; }
-    .dlbanner-tag { min-width: 40px; font-size: 10px; }
-  }
-
-
   /* ---------- language switcher (localised pages) ---------- */
   .langsw { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
   .langsw a {
@@ -466,14 +435,6 @@
 <body>
 <div class="wrap">
 
-  <div class="dlbanner" id="dlbanner" role="note" aria-label="Aviso de plazo limitado">
-    <div class="dlbanner-row" id="dlb1228">
-      <span class="dlbanner-tag">12/28</span>
-      <p class="dlbanner-txt" data-i18n="dlb_1228">Termina el 28 de dic. de 2026 a las 23:59 KST (14:59 UTC). Pro Risk Suite cuesta $9 con el código LAUNCH9 (antes $19), con acceso de 24 meses que incluye actualizaciones v1.x y reembolso de 7 días. Pago único, sin suscripción ni renovación automática tras la compra.</p>
-    </div>
-    <p class="dlbanner-fine" data-i18n="dlb_fine">Solo herramienta educativa. No es asesoramiento de inversión ni financiero. No se garantizan rendimientos.</p>
-  </div>
-
   <div class="topbar">
     <div class="brand">
       <div class="logo" aria-hidden="true">
@@ -504,12 +465,11 @@
       <div class="prostrip-copy">
         <span class="prostrip-badge">PRO</span>
         <span data-i18n="strip_msg">Convierte tus cálculos en un registro — diario offline, tracker R:R y exportación CSV</span>
-        <span class="prostrip-timer" id="proTimer" aria-live="polite"></span>
       </div>
       <div class="prostrip-actions">
         <a class="pbtn" data-pro-link="top_strip" data-pro-cta="strip"
-           href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=launch9"
-           target="_blank" rel="noopener" data-i18n="strip_cta_launch">Pro Risk Suite — acceso 24 meses $9 (antes $19 · LAUNCH9) →</a>
+           href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=regular19"
+           target="_blank" rel="noopener" data-i18n="strip_cta_regular">Obtener Pro Risk Suite — acceso 24 meses $19 →</a>
         <span class="prostrip-sub" data-i18n="pro_terms">Pago único · sin suscripción · acceso 24 meses · reembolso 7 días</span>
       </div>
     </div>
@@ -581,8 +541,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_pos_txt">Los cálculos previos están listos. Registra tu entrada real, el cumplimiento del stop y el resultado en el <strong>diario offline Pro</strong>.</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Acceso 24 meses $9 (antes $19) →</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">Ver Pro Workbench ($19) →</a>
         </div>
       </div>
       <div class="card">
@@ -657,8 +617,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_pos_txt">Los cálculos previos están listos. Registra tu entrada real, el cumplimiento del stop y el resultado en el <strong>diario offline Pro</strong>.</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Acceso 24 meses $9 (antes $19) →</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">Ver Pro Workbench ($19) →</a>
         </div>
       </div>
       <div class="card">
@@ -723,8 +683,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">Las simulaciones son solo una base. Sigue tu win rate y R-múltiplo reales en el <strong>dashboard Pro (exportación CSV)</strong>.</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Acceso 24 meses $9 (antes $19) →</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">Ver Pro Workbench ($19) →</a>
         </div>
       </div>
     </div>
@@ -783,8 +743,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">Las simulaciones son solo una base. Sigue tu win rate y R-múltiplo reales en el <strong>dashboard Pro (exportación CSV)</strong>.</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">Acceso 24 meses $9 (antes $19) →</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">Ver Pro Workbench ($19) →</a>
         </div>
       </div>
     </div>
@@ -807,11 +767,11 @@
       <article class="shop-card shop-pro">
         <div class="shop-tag" data-i18n="shop_pro_tag">PRO RISK SUITE</div>
         <div class="shop-name" data-i18n="shop_pro_name">Pro Risk Suite (workbench offline)</div>
-        <div class="shop-price"><span class="shop-now" data-shop-pro-price>$9</span><s class="shop-was" data-shop-pro-was>$19</s></div>
-        <div class="shop-note" data-shop-pro-note data-i18n="shop_pro_note_launch">Con el código LAUNCH9: $19 → $9 (hasta el 28 de dic. de 2026, 23:59 KST)</div>
+        <div class="shop-price"><span class="shop-now" data-shop-pro-price>$19</span></div>
+        <div class="shop-note" data-shop-pro-note data-i18n="shop_pro_note_regular">Acceso de 24 meses · pago único</div>
         <p class="shop-desc" data-i18n="shop_pro_desc">Diario offline · R-múltiplo · exportación CSV · playbook de riesgo. Un solo HTML, sin instalar.</p>
-        <a class="shop-cta" data-shop-pro-gum data-i18n="shop_pro_cta_launch" href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=shop_pro&amp;utm_campaign=launch9" target="_blank" rel="noopener">Comprar Pro Risk Suite por $9 (antes $19 · LAUNCH9) →</a>
-        <div class="shop-alt"><a data-shop-pro-whop href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=shop_pro_whop&amp;utm_campaign=launch9" target="_blank" rel="noopener" data-i18n="shop_whop">Pagar con Whop</a> · <a href="https://payhip.com/b/26OfI?utm_source=futures_calc&amp;utm_medium=shop_pro_payhip&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_payhip">Pagar con Payhip</a></div>
+        <a class="shop-cta" data-shop-pro-gum data-i18n="shop_pro_cta_regular" href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=shop_pro&amp;utm_campaign=regular19" target="_blank" rel="noopener">Comprar Pro Risk Suite por $19 →</a>
+        <div class="shop-alt"><a data-shop-pro-whop href="https://whop.com/checkout/plan_kH48WBPCjXvfV?utm_source=futures_calc&amp;utm_medium=shop_pro_whop&amp;utm_campaign=regular19" target="_blank" rel="noopener" data-i18n="shop_whop">Pagar con Whop</a> · <a href="https://payhip.com/b/26OfI?utm_source=futures_calc&amp;utm_medium=shop_pro_payhip&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_payhip">Pagar con Payhip</a></div>
         <p class="shop-terms" data-i18n="pro_terms">Pago único · sin suscripción · acceso 24 meses · reembolso 7 días</p>
       </article>
       <article class="shop-card shop-journal">
@@ -898,7 +858,7 @@
             <tr>
               <td data-i18n="cmp_r6_f">Cómo funciona y precio</td>
               <td data-i18n="cmp_r6_free">Gratis en la web (sin login)</td>
-              <td class="is-pro" data-pro-price-cell data-i18n="cmp_r6_pro_launch">Acceso 24 meses $9 (antes $19 · LAUNCH9)</td>
+              <td class="is-pro" data-pro-price-cell data-i18n="cmp_r6_pro_regular">Acceso 24 meses $19</td>
             </tr>
           </tbody>
         </table>
@@ -913,11 +873,11 @@
         </div>
         <div class="bpro-cta">
           <a class="bbtn" data-pro-link="bottom_card" data-pro-cta="card"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=bottom_card&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="bpro_cta_launch">Obtener Pro Risk Suite — acceso 24 meses $9 (antes $19 · LAUNCH9) →</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=bottom_card&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="bpro_cta_regular">Obtener Pro Risk Suite — acceso 24 meses $19 →</a>
           <div class="bpro-sublinks">
             <a data-pro-whop-link
-               href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=launch9"
+               href="https://whop.com/checkout/plan_kH48WBPCjXvfV?utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=regular19"
                target="_blank" rel="noopener" data-i18n="bpro_whop">Pagar con Whop</a>
             <span>·</span>
             <span data-i18n="pro_terms">Pago único · sin suscripción · acceso 24 meses · reembolso 7 días</span>
@@ -1391,8 +1351,8 @@
   var LINKS = {
     yt: 'https://www.youtube.com/@richsignal_kr',
     tg: 'https://t.me/Mamastrr',
-    pro: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
-    proWhop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
+    pro: 'https://ocruser.gumroad.com/l/pro-risk-suite',
+    proWhop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV',
     orangex: 'https://www.xderi.pro/register?i=GJ4ATGS2',
     echobit: 'https://www.echobit.com/m/register/KH4cmX',
     tv: 'https://www.tradingview.com/?aff_id=1177915&source=FuturesCalc'
@@ -1404,112 +1364,61 @@
 
   /* ================= i18n (single language: this URL is its own edition) ================= */
   var I18N = {};
-  I18N["es"] = {"brand": "Calculadora de Futuros", "brandSub": "por RichSignal · gratis · sin registro", "proStrip": "Pro Workbench en inglés con diario offline, exportación CSV y tracker R:R", "bnHead": "Pro Workbench: precio de lanzamiento $9 (antes $19)", "bnSub": "Diario offline · exportación CSV · tracker R:R. Las calculadoras siguen gratis.", "bnGum": "Obtener Pro $9 · Gumroad →", "bnWhop": "$9 · Whop (acceso 24 meses)", "bnTrust": "Calculadoras gratis: sin registro · el diario Pro funciona offline", "proLink": "Ver el pack Pro →", "proLifetimeCta": "Acceso 24 meses $9 (antes $19, código LAUNCH9)", "strip_msg": "Convierte tus cálculos en un registro — diario offline, tracker R:R y exportación CSV", "strip_cta_launch": "Pro Risk Suite — acceso 24 meses $9 (antes $19 · LAUNCH9) →", "strip_cta_regular": "Obtener Pro Risk Suite — acceso 24 meses $19 →", "pro_terms": "Pago único · sin suscripción · acceso 24 meses · reembolso 7 días", "dlb_1228": "Termina el 28 de dic. de 2026 a las 23:59 KST (14:59 UTC). Pro Risk Suite cuesta $9 con el código LAUNCH9 (antes $19), con acceso de 24 meses que incluye actualizaciones v1.x y reembolso de 7 días. Pago único, sin suscripción ni renovación automática tras la compra.", "dlb_fine": "Solo herramienta educativa. No es asesoramiento de inversión ni financiero. No se garantizan rendimientos.", "nudge_pos_txt": "Los cálculos previos están listos. Registra tu entrada real, el cumplimiento del stop y el resultado en el <strong>diario offline Pro</strong>.", "nudge_exp_txt": "Las simulaciones son solo una base. Sigue tu win rate y R-múltiplo reales en el <strong>dashboard Pro (exportación CSV)</strong>.", "nudge_gen_txt": "Estos números desaparecen al cerrar la pestaña. Guarda y revisa cada operación en el <strong>Pro Workbench</strong> de un solo archivo.", "nudge_cta_launch": "Acceso 24 meses $9 (antes $19) →", "nudge_cta_regular": "Ver Pro Workbench ($19) →", "cmp_title": "Calculadora gratis vs Pro Workbench", "cmp_h_feat": "Función", "cmp_h_free": "Calculadora gratis", "cmp_h_pro": "Pro Workbench (un solo HTML)", "cmp_r1_f": "Tamaño de posición · promedio a la baja · interés compuesto · expectativa", "cmp_r1_free": "Ilimitado", "cmp_r1_pro": "Ilimitado", "cmp_r2_f": "Diario de operaciones offline (entrada, stop, revisión)", "cmp_r2_pro": "Incluido (se guarda localmente en tu dispositivo)", "cmp_r3_f": "Tracker de R-múltiplo y win rate / expectativa en vivo", "cmp_r3_pro": "Incluido (dashboard auto-calculado)", "cmp_r4_f": "Exportación CSV del registro", "cmp_r4_pro": "Incluido (un clic a Excel / Sheets)", "cmp_r5_f": "Checklists extra y playbook de riesgo", "cmp_r5_pro": "Incluido", "cmp_r6_f": "Cómo funciona y precio", "cmp_r6_free": "Gratis en la web (sin login)", "cmp_r6_pro_launch": "Acceso 24 meses $9 (antes $19 · LAUNCH9)", "cmp_r6_pro_regular": "Acceso 24 meses $19", "bpro_title": "No te quedes en el cálculo — conserva tus propios datos", "bpro_desc": "Diario offline · tracker de R-múltiplo · dashboard de expectativa/win rate · exportación CSV · checklists extra · playbook de riesgo. Un único HTML que abres en tu PC: sin instalar, sin registro.", "bpro_disclaimer": "※ Esta herramienta sirve solo para registrar operaciones y calcular riesgo; no es asesoramiento de inversión ni garantiza rendimientos.", "bpro_cta_launch": "Obtener Pro Risk Suite — acceso 24 meses $9 (antes $19 · LAUNCH9) →", "bpro_cta_regular": "Obtener Pro Risk Suite — acceso 24 meses $19 →", "bpro_whop": "Pagar con Whop", "h1a": "Haz los números que cuidan tu dinero,", "h1b": "antes de pulsar Comprar.", "lede": "Ingresa saldo, % de riesgo, entrada y stop: obtén tamaño de posición, precio de liquidación, metas de interés compuesto y expectativa en una sola pantalla. Sin instalar ni cuenta.", "tab1": "Tamaño de posición", "tab2": "Promedio y liquidación", "tab3": "Interés compuesto", "tab4": "R:R y expectativa", "p1Title": "Tamaño de posición y riesgo del stop", "p1Hint": "Fija primero la pérdida y calcula el tamaño", "fBalance": "Saldo de la cuenta", "fRisk": "Riesgo por operación", "fLev": "Apalancamiento", "fEntry": "Entrada", "fStop": "Stop", "fFee": "Comisión (un lado)", "fQty0": "Tamaño actual", "fAvg0": "Entrada promedio", "fMmr": "Tasa de margen de mantenimiento", "fAdds": "Añadidos (promedio a la baja)", "addRow": "+ Añadir otra entrada", "r1QtyLbl": "Tamaño de posición", "r1Risk": "Pérdida máxima en el stop", "r1StopPct": "Distancia al stop", "r1Notional": "Exposición nocional", "r1Margin": "Margen requerido", "r1EffLev": "Apalancamiento efectivo (vs saldo)", "r1Fee": "Comisiones (ida y vuelta)", "r1Targets": "Objetivos en R", "r1TargetsHint": "1R = distancia al stop", "thR": "R", "thPrice": "Objetivo", "thPnl": "P&L", "thMove": "Movimiento", "p2Title": "Promedio a la baja y liquidación", "p2Hint": "Riesgo tras añadir", "long": "Largo", "short": "Corto", "r2AvgLbl": "Nueva entrada promedio", "r2Liq": "Liquidación (tras añadir)", "r2LiqBefore": "Liquidación (antes de añadir)", "r2LiqDist": "Margen hasta liquidación", "r2Be": "Punto de equilibrio (con comisiones)", "r2TotQty": "Tamaño total", "r2AddQty": "Tamaño añadido", "r2Notional": "Nocional total / margen", "r2Mx": "Riesgo de apalancamiento (ROE)", "r2MxNote": "La liquidación ocurre aproximadamente cuando el precio se mueve en tu contra (1/apalancamiento − tasa de mantenimiento). En margen cruzado toda la billetera es el colchón.", "p3Title": "Simulador de interés compuesto", "p3Hint": "El retorno diario que de verdad necesitas", "fStart": "Capital inicial", "fDaily": "Retorno diario", "fDays": "Periodo (días de trading)", "fTarget": "Monto objetivo (opcional)", "compound": "Compuesto", "simple": "Simple", "r3EndLbl": "Saldo final", "r3Profit": "Ganancia total", "r3Mult": "Múltiplo", "r3Month": "Por mes (21d)", "r3Double": "Tiempo para duplicar", "r3TargetDaily": "Retorno diario necesario para la meta", "p4Title": "R:R y expectativa", "p4Hint": "¿Esta estrategia de verdad paga?", "fWin": "Win rate", "fAvgWin": "Ganancia media", "fAvgLoss": "Pérdida media", "fTrades": "Operaciones por mes", "r4ExpLbl": "Expectativa por operación", "r4Be": "Win rate de equilibrio", "r4RR": "Riesgo:beneficio", "r4PF": "Profit factor", "r4Kelly": "Fracción de Kelly (máx.)", "r4Month": "Expectativa mensual (simple)", "r4MonthC": "Expectativa mensual (compuesta)", "r4Total": "Expectativa total mensual", "bYtT": "RichSignal en vivo", "bYtD": "Lun–Vie 09:30–18:30 KST — lectura de mercados y control de riesgo en vivo", "bYtA": "@richsignal_kr →", "bTgT": "Beneficios de socio", "bTgD": "Añade @Mamastrr en Telegram y envía tu UID para descuentos de comisiones en OrangeX / Echobit y beneficios de eventos.", "bTgA": "@Mamastrr →", "exLabel": "Registro en exchanges", "exNote": "enlaces de afiliado · beneficios de comisiones por Telegram", "tvCta": "📊 Mira gráficos y soportes/resistencias: TradingView ($15 de descuento en tu primer pago)", "tvNote": "enlace de afiliado · oferta oficial de TradingView", "affLabel": "Programa de afiliados", "affNote": "Gana 30% por venta, o 40% como miembro de Whop · sin costo inicial · 30-day attribution window · $10 minimum payout", "bProT": "Pro Workbench offline", "bProD": "Diario de operaciones, tracker R:R, exportación CSV y playbook de riesgo — un archivo HTML, sin instalar", "bProA": "Pro $9 · Gumroad (acceso 24 meses) →", "bProB": "$9 · Whop (acceso 24 meses) →", "discT": "No es asesoramiento de inversión.", "discB": "Esta herramienta aplica fórmulas a los números que introduces. No promete rendimientos y los precios de liquidación reales dependen del modo de margen (cruzado/aislado), funding, nivel de comisiones y escalones de margen de mantenimiento. Cada decisión de trading y su pérdida son tuyas.", "footL": "© 2026 RichSignal · libre de compartir", "footTop": "Volver arriba ↑", "docTitle": "Calculadora de Futuros - Tamaño de Posición y Riesgo", "docDesc": "Calculadora gratis de tamaño de posición para futuros: riesgo del stop, precio de liquidación, entrada promedio, riesgo:beneficio y expectativa. Sin registro.", "faq_title": "Preguntas frecuentes (FAQ)", "faq_q1": "¿Cómo calculo el tamaño de posición en futuros?", "faq_a1": "Divide el monto en riesgo entre la distancia al stop más las comisiones: tamaño = riesgo / (|entrada − stop| + comisión × (entrada + stop)).", "faq_q2": "¿Cómo se calcula el precio de liquidación tras promediar a la baja?", "faq_a2": "La calculadora actualiza primero la entrada promedio y después estima el precio de liquidación a partir de ese promedio.", "faq_q3": "¿Qué son la expectativa y el riesgo:beneficio?", "faq_a3": "La expectativa combina el win rate con la ganancia y la pérdida medias; el riesgo:beneficio compara la ganancia planeada con la pérdida planeada.", "journalLbl": "Diario gratis", "journalLink": "Mini diario de trading gratis en Excel (R-múltiplo y expectativa) →", "journalNote": "xlsx gratis · sin registro", "journalInline": "Comprueba estos números con tus operaciones reales usando el mini diario de trading gratis en Excel (R-múltiplo y expectativa) →", "journalFaq": "Registra tus operaciones con el mini diario de trading gratis en Excel (R-múltiplo y expectativa): win rate y expectativa automáticos →", "unitQty": "contratos", "unitDays": "días", "unitTrades": "ops", "unitNone": "—", "unitQtyS": "contr.", "unitDaysS": "días", "unitTradesS": "ops", "qtySub": "entrada {e} · stop {s} · riesgo {p}%", "warnMargin": "El margen requerido ({m}) supera tu saldo ({b}). Sube el apalancamiento por encima de {l}x o reduce el tamaño.", "warnTight": "El stop mide menos de 0.15% — las comisiones y el deslizamiento dominarán. Amplía 1R.", "warnStopEq": "El stop es igual a la entrada.", "warnInvalid": "Revisa los datos ingresados.", "noteMarginOk": "El margen usa el {p}% del saldo. Apalancamiento efectivo {l}x.", "noteLoss": "Una operación cerrada en el stop cuesta un {p}% fijo de la cuenta ({a}), comisiones incluidas.", "avgSub": "{q} de tamaño · nocional {n} · prom. {d}", "avgUp": "El promedio se movió {d}% en tu contra tras añadir", "avgDown": "El promedio mejoró {d}% tras añadir", "liqNone": "Sin liquidación", "liqWarn": "Con este apalancamiento el margen de mantenimiento supera al margen inicial, así que el precio de liquidación queda del lado equivocado de la entrada. Baja el apalancamiento.", "noteLiq": "Liquidación {l} · {d}% de margen desde el promedio. En margen cruzado toda la billetera es el colchón.", "beNone": "—", "mxNote": "Calculado con promedio {a}, mantenimiento {m}%", "endSub": "{d} días · {x}x", "monthNone": "—", "targetNone": "Ingresa un monto objetivo", "targetOk": "necesita {d}%/día (ingresaste {a}%)", "targetHard": "Llegar en este plazo exige {d}%/día — con reinversión y de forma optimista.", "expSub": "con {p}% de riesgo por operación = {e}% de la cuenta", "beLine": "Bajo un win rate de {b}% la expectativa a largo plazo es negativa. Tu dato está {m}pp por encima.", "beBad": "Tu win rate está por debajo del punto de equilibrio de {b}% — esto pierde con el tiempo.", "kellyBad": "Kelly es negativo — reduce el riesgo o mejora la relación riesgo:beneficio.", "totalLine": "{n} operaciones → {r}R esperados · {p}% simple · una pérdida cuesta {l}% de la cuenta", "f1": "tamaño = riesgo ÷ (|entrada − stop| + comisión × (entrada + stop))", "f3": "B = P₀ × (1 + d)ⁿ", "f4": "E[R] = p × W − (1 − p) × L", "timer_prefix": "Termina en ", "warnFast": "Con un {d}%/día, 21 días son un {m}%. En la práctica primero fallan el drawdown y la psicología: planifica con la mitad.", "kellyNeg": "negativo", "shop_title": "Herramientas y plantillas", "shop_sub": "La calculadora gratuita sigue siendo gratis. Estas son las herramientas de pago para registrar, revisar y validar tus operaciones.", "free_t": "Mini diario de trading gratis (Excel)", "free_d": "Una hoja de registro de operaciones con win rate y expectativa automáticos. .xlsx, sin registro.", "free_cta": "Descargar el .xlsx gratis →", "shop_pro_tag": "PRO RISK SUITE", "shop_pro_name": "Pro Risk Suite (workbench offline)", "shop_pro_desc": "Diario offline · R-múltiplo · exportación CSV · playbook de riesgo. Un solo HTML, sin instalar.", "shop_pro_note_launch": "Con el código LAUNCH9: $19 → $9 (hasta el 28 de dic. de 2026, 23:59 KST)", "shop_pro_note_regular": "Acceso de 24 meses · pago único", "shop_pro_cta_launch": "Comprar Pro Risk Suite por $9 (antes $19 · LAUNCH9) →", "shop_pro_cta_regular": "Comprar Pro Risk Suite por $19 →", "shop_journal_tag": "TRADING JOURNAL TEMPLATE", "shop_journal_name": "Trading Journal Template (Excel)", "shop_journal_desc": "Versión completa del diario en Excel: R-múltiplo, win rate, expectativa y resúmenes de revisión.", "shop_journal_cta": "Comprar Trading Journal por $29 →", "shop_journal_note": "$29 · pago único · acceso 24 meses", "shop_bundle_tag": "BUNDLE · MEJOR PRECIO", "shop_bundle_name": "Bundle (Pro Risk Suite + Trading Journal)", "shop_bundle_desc": "Los dos juntos por $24.99 (precio normal $48). Acceso de 24 meses, pago único.", "shop_bundle_cta": "Comprar el bundle por $24.99 →", "shop_bundle_note": "Antes $48 · ahora $24.99", "shop_whop": "Pagar con Whop", "shop_payhip": "Pagar con Payhip", "shop_was": "antes"};
+  I18N["es"] = {"brand": "Calculadora de Futuros", "brandSub": "por RichSignal · gratis · sin registro", "proStrip": "Pro Workbench en inglés con diario offline, exportación CSV y tracker R:R", "proLink": "Ver el pack Pro →", "strip_msg": "Convierte tus cálculos en un registro — diario offline, tracker R:R y exportación CSV", "strip_cta_regular": "Obtener Pro Risk Suite — acceso 24 meses $19 →", "pro_terms": "Pago único · sin suscripción · acceso 24 meses · reembolso 7 días", "nudge_pos_txt": "Los cálculos previos están listos. Registra tu entrada real, el cumplimiento del stop y el resultado en el <strong>diario offline Pro</strong>.", "nudge_exp_txt": "Las simulaciones son solo una base. Sigue tu win rate y R-múltiplo reales en el <strong>dashboard Pro (exportación CSV)</strong>.", "nudge_gen_txt": "Estos números desaparecen al cerrar la pestaña. Guarda y revisa cada operación en el <strong>Pro Workbench</strong> de un solo archivo.", "nudge_cta_regular": "Ver Pro Workbench ($19) →", "cmp_title": "Calculadora gratis vs Pro Workbench", "cmp_h_feat": "Función", "cmp_h_free": "Calculadora gratis", "cmp_h_pro": "Pro Workbench (un solo HTML)", "cmp_r1_f": "Tamaño de posición · promedio a la baja · interés compuesto · expectativa", "cmp_r1_free": "Ilimitado", "cmp_r1_pro": "Ilimitado", "cmp_r2_f": "Diario de operaciones offline (entrada, stop, revisión)", "cmp_r2_pro": "Incluido (se guarda localmente en tu dispositivo)", "cmp_r3_f": "Tracker de R-múltiplo y win rate / expectativa en vivo", "cmp_r3_pro": "Incluido (dashboard auto-calculado)", "cmp_r4_f": "Exportación CSV del registro", "cmp_r4_pro": "Incluido (un clic a Excel / Sheets)", "cmp_r5_f": "Checklists extra y playbook de riesgo", "cmp_r5_pro": "Incluido", "cmp_r6_f": "Cómo funciona y precio", "cmp_r6_free": "Gratis en la web (sin login)", "cmp_r6_pro_regular": "Acceso 24 meses $19", "bpro_title": "No te quedes en el cálculo — conserva tus propios datos", "bpro_desc": "Diario offline · tracker de R-múltiplo · dashboard de expectativa/win rate · exportación CSV · checklists extra · playbook de riesgo. Un único HTML que abres en tu PC: sin instalar, sin registro.", "bpro_disclaimer": "※ Esta herramienta sirve solo para registrar operaciones y calcular riesgo; no es asesoramiento de inversión ni garantiza rendimientos.", "bpro_cta_regular": "Obtener Pro Risk Suite — acceso 24 meses $19 →", "bpro_whop": "Pagar con Whop", "h1a": "Haz los números que cuidan tu dinero,", "h1b": "antes de pulsar Comprar.", "lede": "Ingresa saldo, % de riesgo, entrada y stop: obtén tamaño de posición, precio de liquidación, metas de interés compuesto y expectativa en una sola pantalla. Sin instalar ni cuenta.", "tab1": "Tamaño de posición", "tab2": "Promedio y liquidación", "tab3": "Interés compuesto", "tab4": "R:R y expectativa", "p1Title": "Tamaño de posición y riesgo del stop", "p1Hint": "Fija primero la pérdida y calcula el tamaño", "fBalance": "Saldo de la cuenta", "fRisk": "Riesgo por operación", "fLev": "Apalancamiento", "fEntry": "Entrada", "fStop": "Stop", "fFee": "Comisión (un lado)", "fQty0": "Tamaño actual", "fAvg0": "Entrada promedio", "fMmr": "Tasa de margen de mantenimiento", "fAdds": "Añadidos (promedio a la baja)", "addRow": "+ Añadir otra entrada", "r1QtyLbl": "Tamaño de posición", "r1Risk": "Pérdida máxima en el stop", "r1StopPct": "Distancia al stop", "r1Notional": "Exposición nocional", "r1Margin": "Margen requerido", "r1EffLev": "Apalancamiento efectivo (vs saldo)", "r1Fee": "Comisiones (ida y vuelta)", "r1Targets": "Objetivos en R", "r1TargetsHint": "1R = distancia al stop", "thR": "R", "thPrice": "Objetivo", "thPnl": "P&L", "thMove": "Movimiento", "p2Title": "Promedio a la baja y liquidación", "p2Hint": "Riesgo tras añadir", "long": "Largo", "short": "Corto", "r2AvgLbl": "Nueva entrada promedio", "r2Liq": "Liquidación (tras añadir)", "r2LiqBefore": "Liquidación (antes de añadir)", "r2LiqDist": "Margen hasta liquidación", "r2Be": "Punto de equilibrio (con comisiones)", "r2TotQty": "Tamaño total", "r2AddQty": "Tamaño añadido", "r2Notional": "Nocional total / margen", "r2Mx": "Riesgo de apalancamiento (ROE)", "r2MxNote": "La liquidación ocurre aproximadamente cuando el precio se mueve en tu contra (1/apalancamiento − tasa de mantenimiento). En margen cruzado toda la billetera es el colchón.", "p3Title": "Simulador de interés compuesto", "p3Hint": "El retorno diario que de verdad necesitas", "fStart": "Capital inicial", "fDaily": "Retorno diario", "fDays": "Periodo (días de trading)", "fTarget": "Monto objetivo (opcional)", "compound": "Compuesto", "simple": "Simple", "r3EndLbl": "Saldo final", "r3Profit": "Ganancia total", "r3Mult": "Múltiplo", "r3Month": "Por mes (21d)", "r3Double": "Tiempo para duplicar", "r3TargetDaily": "Retorno diario necesario para la meta", "p4Title": "R:R y expectativa", "p4Hint": "¿Esta estrategia de verdad paga?", "fWin": "Win rate", "fAvgWin": "Ganancia media", "fAvgLoss": "Pérdida media", "fTrades": "Operaciones por mes", "r4ExpLbl": "Expectativa por operación", "r4Be": "Win rate de equilibrio", "r4RR": "Riesgo:beneficio", "r4PF": "Profit factor", "r4Kelly": "Fracción de Kelly (máx.)", "r4Month": "Expectativa mensual (simple)", "r4MonthC": "Expectativa mensual (compuesta)", "r4Total": "Expectativa total mensual", "bYtT": "RichSignal en vivo", "bYtD": "Lun–Vie 09:30–18:30 KST — lectura de mercados y control de riesgo en vivo", "bYtA": "@richsignal_kr →", "bTgT": "Beneficios de socio", "bTgD": "Añade @Mamastrr en Telegram y envía tu UID para descuentos de comisiones en OrangeX / Echobit y beneficios de eventos.", "bTgA": "@Mamastrr →", "exLabel": "Registro en exchanges", "exNote": "enlaces de afiliado · beneficios de comisiones por Telegram", "tvCta": "📊 Mira gráficos y soportes/resistencias: TradingView ($15 de descuento en tu primer pago)", "tvNote": "enlace de afiliado · oferta oficial de TradingView", "affLabel": "Programa de afiliados", "affNote": "Gana 30% por venta, o 40% como miembro de Whop · sin costo inicial · 30-day attribution window · $10 minimum payout", "bProT": "Pro Workbench offline", "bProD": "Diario de operaciones, tracker R:R, exportación CSV y playbook de riesgo — un archivo HTML, sin instalar", "discT": "No es asesoramiento de inversión.", "discB": "Esta herramienta aplica fórmulas a los números que introduces. No promete rendimientos y los precios de liquidación reales dependen del modo de margen (cruzado/aislado), funding, nivel de comisiones y escalones de margen de mantenimiento. Cada decisión de trading y su pérdida son tuyas.", "footL": "© 2026 RichSignal · libre de compartir", "footTop": "Volver arriba ↑", "docTitle": "Calculadora de Futuros - Tamaño de Posición y Riesgo", "docDesc": "Calculadora gratis de tamaño de posición para futuros: riesgo del stop, precio de liquidación, entrada promedio, riesgo:beneficio y expectativa. Sin registro.", "faq_title": "Preguntas frecuentes (FAQ)", "faq_q1": "¿Cómo calculo el tamaño de posición en futuros?", "faq_a1": "Divide el monto en riesgo entre la distancia al stop más las comisiones: tamaño = riesgo / (|entrada − stop| + comisión × (entrada + stop)).", "faq_q2": "¿Cómo se calcula el precio de liquidación tras promediar a la baja?", "faq_a2": "La calculadora actualiza primero la entrada promedio y después estima el precio de liquidación a partir de ese promedio.", "faq_q3": "¿Qué son la expectativa y el riesgo:beneficio?", "faq_a3": "La expectativa combina el win rate con la ganancia y la pérdida medias; el riesgo:beneficio compara la ganancia planeada con la pérdida planeada.", "journalLbl": "Diario gratis", "journalLink": "Mini diario de trading gratis en Excel (R-múltiplo y expectativa) →", "journalNote": "xlsx gratis · sin registro", "journalInline": "Comprueba estos números con tus operaciones reales usando el mini diario de trading gratis en Excel (R-múltiplo y expectativa) →", "journalFaq": "Registra tus operaciones con el mini diario de trading gratis en Excel (R-múltiplo y expectativa): win rate y expectativa automáticos →", "unitQty": "contratos", "unitDays": "días", "unitTrades": "ops", "unitNone": "—", "unitQtyS": "contr.", "unitDaysS": "días", "unitTradesS": "ops", "qtySub": "entrada {e} · stop {s} · riesgo {p}%", "warnMargin": "El margen requerido ({m}) supera tu saldo ({b}). Sube el apalancamiento por encima de {l}x o reduce el tamaño.", "warnTight": "El stop mide menos de 0.15% — las comisiones y el deslizamiento dominarán. Amplía 1R.", "warnStopEq": "El stop es igual a la entrada.", "warnInvalid": "Revisa los datos ingresados.", "noteMarginOk": "El margen usa el {p}% del saldo. Apalancamiento efectivo {l}x.", "noteLoss": "Una operación cerrada en el stop cuesta un {p}% fijo de la cuenta ({a}), comisiones incluidas.", "avgSub": "{q} de tamaño · nocional {n} · prom. {d}", "avgUp": "El promedio se movió {d}% en tu contra tras añadir", "avgDown": "El promedio mejoró {d}% tras añadir", "liqNone": "Sin liquidación", "liqWarn": "Con este apalancamiento el margen de mantenimiento supera al margen inicial, así que el precio de liquidación queda del lado equivocado de la entrada. Baja el apalancamiento.", "noteLiq": "Liquidación {l} · {d}% de margen desde el promedio. En margen cruzado toda la billetera es el colchón.", "beNone": "—", "mxNote": "Calculado con promedio {a}, mantenimiento {m}%", "endSub": "{d} días · {x}x", "monthNone": "—", "targetNone": "Ingresa un monto objetivo", "targetOk": "necesita {d}%/día (ingresaste {a}%)", "targetHard": "Llegar en este plazo exige {d}%/día — con reinversión y de forma optimista.", "expSub": "con {p}% de riesgo por operación = {e}% de la cuenta", "beLine": "Bajo un win rate de {b}% la expectativa a largo plazo es negativa. Tu dato está {m}pp por encima.", "beBad": "Tu win rate está por debajo del punto de equilibrio de {b}% — esto pierde con el tiempo.", "kellyBad": "Kelly es negativo — reduce el riesgo o mejora la relación riesgo:beneficio.", "totalLine": "{n} operaciones → {r}R esperados · {p}% simple · una pérdida cuesta {l}% de la cuenta", "f1": "tamaño = riesgo ÷ (|entrada − stop| + comisión × (entrada + stop))", "f3": "B = P₀ × (1 + d)ⁿ", "f4": "E[R] = p × W − (1 − p) × L", "warnFast": "Con un {d}%/día, 21 días son un {m}%. En la práctica primero fallan el drawdown y la psicología: planifica con la mitad.", "kellyNeg": "negativo", "shop_title": "Herramientas y plantillas", "shop_sub": "La calculadora gratuita sigue siendo gratis. Estas son las herramientas de pago para registrar, revisar y validar tus operaciones.", "free_t": "Mini diario de trading gratis (Excel)", "free_d": "Una hoja de registro de operaciones con win rate y expectativa automáticos. .xlsx, sin registro.", "free_cta": "Descargar el .xlsx gratis →", "shop_pro_tag": "PRO RISK SUITE", "shop_pro_name": "Pro Risk Suite (workbench offline)", "shop_pro_desc": "Diario offline · R-múltiplo · exportación CSV · playbook de riesgo. Un solo HTML, sin instalar.", "shop_pro_note_regular": "Acceso de 24 meses · pago único", "shop_pro_cta_regular": "Comprar Pro Risk Suite por $19 →", "shop_journal_tag": "TRADING JOURNAL TEMPLATE", "shop_journal_name": "Trading Journal Template (Excel)", "shop_journal_desc": "Versión completa del diario en Excel: R-múltiplo, win rate, expectativa y resúmenes de revisión.", "shop_journal_cta": "Comprar Trading Journal por $29 →", "shop_journal_note": "$29 · pago único · acceso 24 meses", "shop_bundle_tag": "BUNDLE · MEJOR PRECIO", "shop_bundle_name": "Bundle (Pro Risk Suite + Trading Journal)", "shop_bundle_desc": "Los dos juntos por $24.99 (precio normal $48). Acceso de 24 meses, pago único.", "shop_bundle_cta": "Comprar el bundle por $24.99 →", "shop_bundle_note": "Antes $48 · ahora $24.99", "shop_whop": "Pagar con Whop", "shop_payhip": "Pagar con Payhip", "shop_was": "antes"};
   var lang = "es";
   var HTML_LANG = "es";
   var OG_LOCALE = "es_ES";
   var NUM_LOCALE = "es-ES";
   function t(k) { return (I18N[lang] && I18N[lang][k] !== undefined) ? I18N[lang][k] : k; }
   /* ------------------------------------------------------------------
-   * Pro offer state (G2 5) — LAUNCH9 ($9) runs until 2026-12-28 14:59 UTC
-   * (2026-12-28 23:59 KST). After that every Pro link, label and the
-   * comparison-table price cell switch to the regular $19 offer.
+   * Pro offer — regular $19 offer. Every Pro link, label and the
+   * comparison-table price cell point to the regular $19 offer.
    * ------------------------------------------------------------------ */
-  var PRO_DEADLINE = Date.parse('2026-12-28T14:59:00Z'); // = 2026-12-28 23:59 KST
   var PRO_UTM_SOURCE = 'futures_calc';
   var PRO_LINK = {
-    gumroadLaunch: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
-    gumroadRegular: 'https://ocruser.gumroad.com/l/pro-risk-suite',
-    whopLaunch: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
-    whopRegular: 'https://whop.com/checkout/plan_kH48WBPCjXvfV'
+    gumroad: 'https://ocruser.gumroad.com/l/pro-risk-suite',
+    whop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV'
   };
-  function proIsLaunch() { return Date.now() < PRO_DEADLINE; }
-  function proUrl(base, medium, campaign) {
+  function proUrl(base, medium) {
     var sep = base.indexOf('?') >= 0 ? '&' : '?';
-    return base + sep + 'utm_source=' + PRO_UTM_SOURCE + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=' + campaign;
+    return base + sep + 'utm_source=' + PRO_UTM_SOURCE + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=regular19';
   }
   function applyProOffer() {
-    var launch = proIsLaunch();
-    var campaign = launch ? 'launch9' : 'regular19';
     $$('[data-pro-link]').forEach(function (a) {
       var medium = a.getAttribute('data-pro-link');
       var cta = a.getAttribute('data-pro-cta');
-      a.href = proUrl(launch ? PRO_LINK.gumroadLaunch : PRO_LINK.gumroadRegular, medium, campaign);
-      var key = cta === 'strip' ? (launch ? 'strip_cta_launch' : 'strip_cta_regular')
-              : cta === 'card' ? (launch ? 'bpro_cta_launch' : 'bpro_cta_regular')
-              : (launch ? 'nudge_cta_launch' : 'nudge_cta_regular');
+      a.href = proUrl(PRO_LINK.gumroad, medium);
+      var key = cta === 'strip' ? 'strip_cta_regular'
+              : cta === 'card' ? 'bpro_cta_regular'
+              : 'nudge_cta_regular';
       a.textContent = t(key);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-pro-whop-link]').forEach(function (a) {
-      a.href = proUrl(launch ? PRO_LINK.whopLaunch : PRO_LINK.whopRegular, 'bottom_card_whop', campaign);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.href = proUrl(PRO_LINK.whop, 'bottom_card_whop');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-pro-price-cell]').forEach(function (el) {
-      el.textContent = t(launch ? 'cmp_r6_pro_launch' : 'cmp_r6_pro_regular');
-      el.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      el.textContent = t('cmp_r6_pro_regular');
+      el.setAttribute('data-offer', 'regular19');
     });
-    var timerEl = document.getElementById('proTimer');
-    if (timerEl && !launch) timerEl.style.display = 'none';
-    /* shop cards: Pro price/CTA follow the same LAUNCH9 -> regular switch */
+    /* shop card: Pro price/CTA */
     $$('[data-shop-pro-gum]').forEach(function (a) {
-      a.href = proUrl(launch ? PRO_LINK.gumroadLaunch : PRO_LINK.gumroadRegular, 'shop_pro', campaign);
-      a.textContent = t(launch ? 'shop_pro_cta_launch' : 'shop_pro_cta_regular');
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.href = proUrl(PRO_LINK.gumroad, 'shop_pro');
+      a.textContent = t('shop_pro_cta_regular');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-shop-pro-whop]').forEach(function (a) {
-      a.href = proUrl(launch ? PRO_LINK.whopLaunch : PRO_LINK.whopRegular, 'shop_pro_whop', campaign);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.href = proUrl(PRO_LINK.whop, 'shop_pro_whop');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-shop-pro-price]').forEach(function (el) {
-      el.textContent = launch ? '$9' : '$19';
-      el.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      el.textContent = '$19';
+      el.setAttribute('data-offer', 'regular19');
     });
-    $$('[data-shop-pro-was]').forEach(function (el) { el.style.display = launch ? '' : 'none'; });
     $$('[data-shop-pro-note]').forEach(function (el) {
-      el.textContent = t(launch ? 'shop_pro_note_launch' : 'shop_pro_note_regular');
+      el.textContent = t('shop_pro_note_regular');
     });
-  }
-  var countdownTimer = null;
-  function pad2(n) { return String(n).padStart(2, '0'); }
-  function updateCountdown() {
-    var timerEl = document.getElementById('proTimer');
-    var diff = PRO_DEADLINE - Date.now();
-    if (diff <= 0) {
-      if (timerEl) timerEl.style.display = 'none';
-      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
-      return false;
-    }
-    if (timerEl) {
-      timerEl.style.display = '';
-      var h = Math.floor(diff / 3600000);
-      var m = Math.floor((diff % 3600000) / 60000);
-      var s = Math.floor((diff % 60000) / 1000);
-      timerEl.textContent = t('timer_prefix') + pad2(h) + ':' + pad2(m) + ':' + pad2(s);
-    }
-    return true;
-  }
-  /* Deadline notice banner — the row hides once its deadline passes.
-   * 12/28 23:59 KST = 2026-12-28 14:59 UTC. (Expired rows stay hidden.) */
-  var DLB_DEADLINES = {
-    dlb1228: Date.parse('2026-12-28T14:59:00Z')
-  };
-  function applyDeadlineBanner() {
-    var now = Date.now(), any = false;
-    Object.keys(DLB_DEADLINES).forEach(function (id) {
-      var row = document.getElementById(id);
-      if (!row) return;
-      var live = now < DLB_DEADLINES[id];
-      row.hidden = !live;
-      if (live) any = true;
-    });
-    var box = document.getElementById('dlbanner');
-    if (box) box.hidden = !any;
-  }
-  function tickProOffer() {
-    applyDeadlineBanner();           // hide each banner row once its deadline has passed
-    if (updateCountdown()) return;   // still before the deadline
-    applyProOffer();                 // deadline just passed -> switch to $19
   }
   /* FAQPage JSON-LD stays identical to the visible FAQ text and follows the UI language */
   function applyFaqLd() {
@@ -1552,8 +1461,6 @@
     if (ogl) ogl.setAttribute('content', OG_LOCALE);
     applyFaqLd();
     applyProOffer();
-    applyDeadlineBanner();
-    updateCountdown();
     renderAll();
   }
   function tmpl(s, map) {
@@ -1913,7 +1820,6 @@
 
   renderAdds();
   applyI18n();
-  if (proIsLaunch()) countdownTimer = setInterval(tickProOffer, 1000);
   // URL hash: #pro, #tab2 등으로 바로 열기
   var h = (location.hash || '').replace('#', '');
   if (h === 'tab2' || h === 'tab3' || h === 'tab4') selectTab(h.slice(-1));
@@ -1938,7 +1844,7 @@
  * ===================================================================== */
 (function () {
   'use strict';
-  var PRO_URL = 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9';
+  var PRO_URL = 'https://ocruser.gumroad.com/l/pro-risk-suite';
   var T = {"size": "¿Guardar esta configuración (tamaño, stop, 1R)? El diario Pro la registra offline como una fila CSV.", "liq": "¿Revisar este margen hasta la liquidación junto a tu stop en cada operación? El diario Pro lo marca al registrar.", "ev": "La expectativa es negativa con estos datos. Registra tu R real por operación en el diario Pro y pruébalo con datos.", "link": "Ver Pro"};
   var RULES = [
     { key: 'size', root: '#p-1', anchor: '#r1-qty-sub', text: T.size,
@@ -1959,7 +1865,7 @@
     p.className = 'rs-nudge';
     p.appendChild(document.createTextNode(rule.text + ' '));
     var a = document.createElement('a');
-    a.href = (Date.now() < Date.parse('2026-12-28T14:59:00Z')) ? PRO_URL : 'https://ocruser.gumroad.com/l/pro-risk-suite';
+    a.href = PRO_URL;
     a.target = '_blank'; a.rel = 'noopener';
     a.textContent = T.link;
     p.appendChild(a);
