@@ -145,10 +145,6 @@
     color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(110,168,255,.35);
     padding: 4px 7px; border-radius: 6px;
   }
-  .prostrip-timer {
-    font: 700 11.5px/1.2 var(--mono); color: var(--warn); background: var(--warn-dim);
-    border: 1px solid var(--line); padding: 3px 7px; border-radius: 6px; white-space: nowrap;
-  }
   .prostrip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .prostrip a.pbtn {
     font: 700 11.5px/1.25 var(--sans); padding: 7px 10px; border-radius: 8px; text-decoration: none;
@@ -387,33 +383,6 @@
   html[data-theme="light"] .qtbadge .qt-light { display: block; }
   html[data-theme="light"] .qtbadge .qt-dark { display: none; }
 
-  /* ---------- deadline notice banner (Dec 28) ---------- */
-  .dlbanner {
-    border: 1px solid var(--line); border-left: 3px solid var(--warn);
-    border-radius: 12px; background: var(--panel);
-    padding: 10px 12px; margin: 10px 0 12px;
-    font-size: 12px; color: var(--text-2); line-height: 1.5;
-  }
-  .dlbanner[hidden], .dlbanner-row[hidden] { display: none !important; }
-  .dlbanner-row { display: flex; align-items: baseline; gap: 8px; }
-  .dlbanner-row + .dlbanner-row { margin-top: 5px; }
-  .dlbanner-tag {
-    flex: none; min-width: 46px; text-align: center;
-    font: 800 10.5px/1.6 var(--mono); letter-spacing: .02em;
-    color: var(--warn); background: var(--warn-dim);
-    border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
-  }
-  .dlbanner-txt { margin: 0; flex: 1; min-width: 0; }
-  .dlbanner-fine {
-    margin: 7px 0 0; padding-top: 6px; border-top: 1px solid var(--line-soft);
-    font-size: 10.5px; color: var(--text-3); line-height: 1.45;
-  }
-  @media (max-width: 480px) {
-    .dlbanner { font-size: 11.5px; padding: 9px 10px; }
-    .dlbanner-tag { min-width: 40px; font-size: 10px; }
-  }
-
-
   /* ---------- language switcher (localised pages) ---------- */
   .langsw { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
   .langsw a {
@@ -466,14 +435,6 @@
 <body>
 <div class="wrap">
 
-  <div class="dlbanner" id="dlbanner" role="note" aria-label="期間限定のお知らせ">
-    <div class="dlbanner-row" id="dlb1228">
-      <span class="dlbanner-tag">12/28</span>
-      <p class="dlbanner-txt" data-i18n="dlb_1228">2026年12月28日 23:59 KST（14:59 UTC）終了。Pro Risk Suite はコード LAUNCH9 で $19 → $9、24か月アクセス（v1.x アップデート含む）・7日間返金。買い切りで、購入後のサブスク・自動更新はありません。</p>
-    </div>
-    <p class="dlbanner-fine" data-i18n="dlb_fine">教育目的のツールです。投資助言・金融助言ではありません。利益は保証されません。</p>
-  </div>
-
   <div class="topbar">
     <div class="brand">
       <div class="logo" aria-hidden="true">
@@ -504,12 +465,11 @@
       <div class="prostrip-copy">
         <span class="prostrip-badge">PRO</span>
         <span data-i18n="strip_msg">計算を売買記録に変える — オフライン日誌・R:R トラッカー・CSV エクスポート</span>
-        <span class="prostrip-timer" id="proTimer" aria-live="polite"></span>
       </div>
       <div class="prostrip-actions">
         <a class="pbtn" data-pro-link="top_strip" data-pro-cta="strip"
-           href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=launch9"
-           target="_blank" rel="noopener" data-i18n="strip_cta_launch">Pro Risk Suite — 24か月アクセス $9（通常 $19 · LAUNCH9）→</a>
+           href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=top_strip&amp;utm_campaign=regular19"
+           target="_blank" rel="noopener" data-i18n="strip_cta_regular">Pro Risk Suite — 24か月アクセス $19 →</a>
         <span class="prostrip-sub" data-i18n="pro_terms">買い切り · サブスクなし · 24か月アクセス · 7日間返金</span>
       </div>
     </div>
@@ -581,8 +541,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_pos_txt">エントリー前の計算は終わりました。実際のエントリー・損切り遵守・結果を <strong>オフライン Pro 日誌</strong>に記録しましょう。</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24か月アクセス $9（通常 $19）→</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">Pro ワークベンチを見る（$19）→</a>
         </div>
       </div>
       <div class="card">
@@ -657,8 +617,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_pos_txt">エントリー前の計算は終わりました。実際のエントリー・損切り遵守・結果を <strong>オフライン Pro 日誌</strong>に記録しましょう。</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24か月アクセス $9（通常 $19）→</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_pos&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">Pro ワークベンチを見る（$19）→</a>
         </div>
       </div>
       <div class="card">
@@ -723,8 +683,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">シミュレーションはあくまで基準値です。実際の勝率と R マルチプルを <strong>Pro ダッシュボード（CSV エクスポート）</strong>で追跡しましょう。</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24か月アクセス $9（通常 $19）→</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">Pro ワークベンチを見る（$19）→</a>
         </div>
       </div>
     </div>
@@ -783,8 +743,8 @@
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">シミュレーションはあくまで基準値です。実際の勝率と R マルチプルを <strong>Pro ダッシュボード（CSV エクスポート）</strong>で追跡しましょう。</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="nudge_cta_launch">24か月アクセス $9（通常 $19）→</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=nudge_exp&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="nudge_cta_regular">Pro ワークベンチを見る（$19）→</a>
         </div>
       </div>
     </div>
@@ -807,11 +767,11 @@
       <article class="shop-card shop-pro">
         <div class="shop-tag" data-i18n="shop_pro_tag">PRO RISK SUITE</div>
         <div class="shop-name" data-i18n="shop_pro_name">Pro Risk Suite（オフライン・ワークベンチ）</div>
-        <div class="shop-price"><span class="shop-now" data-shop-pro-price>$9</span><s class="shop-was" data-shop-pro-was>$19</s></div>
-        <div class="shop-note" data-shop-pro-note data-i18n="shop_pro_note_launch">コード LAUNCH9 で $19 → $9（2026年12月28日 23:59 KST まで）</div>
+        <div class="shop-price"><span class="shop-now" data-shop-pro-price>$19</span></div>
+        <div class="shop-note" data-shop-pro-note data-i18n="shop_pro_note_regular">24か月アクセス・買い切り</div>
         <p class="shop-desc" data-i18n="shop_pro_desc">オフライン売買日誌 · R マルチプル · CSV エクスポート · リスクプレイブック。単一 HTML、インストール不要。</p>
-        <a class="shop-cta" data-shop-pro-gum data-i18n="shop_pro_cta_launch" href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=shop_pro&amp;utm_campaign=launch9" target="_blank" rel="noopener">Pro Risk Suite を $9 で購入（通常 $19 · LAUNCH9）→</a>
-        <div class="shop-alt"><a data-shop-pro-whop href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=shop_pro_whop&amp;utm_campaign=launch9" target="_blank" rel="noopener" data-i18n="shop_whop">Whop で支払う</a> · <a href="https://payhip.com/b/26OfI?utm_source=futures_calc&amp;utm_medium=shop_pro_payhip&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_payhip">Payhip で支払う</a></div>
+        <a class="shop-cta" data-shop-pro-gum data-i18n="shop_pro_cta_regular" href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=shop_pro&amp;utm_campaign=regular19" target="_blank" rel="noopener">Pro Risk Suite を $19 で購入 →</a>
+        <div class="shop-alt"><a data-shop-pro-whop href="https://whop.com/checkout/plan_kH48WBPCjXvfV?utm_source=futures_calc&amp;utm_medium=shop_pro_whop&amp;utm_campaign=regular19" target="_blank" rel="noopener" data-i18n="shop_whop">Whop で支払う</a> · <a href="https://payhip.com/b/26OfI?utm_source=futures_calc&amp;utm_medium=shop_pro_payhip&amp;utm_campaign=intl" target="_blank" rel="noopener" data-i18n="shop_payhip">Payhip で支払う</a></div>
         <p class="shop-terms" data-i18n="pro_terms">買い切り · サブスクなし · 24か月アクセス · 7日間返金</p>
       </article>
       <article class="shop-card shop-journal">
@@ -898,7 +858,7 @@
             <tr>
               <td data-i18n="cmp_r6_f">実行方法と価格</td>
               <td data-i18n="cmp_r6_free">ウェブで無料（ログイン不要）</td>
-              <td class="is-pro" data-pro-price-cell data-i18n="cmp_r6_pro_launch">24か月アクセス $9（通常 $19 · LAUNCH9）</td>
+              <td class="is-pro" data-pro-price-cell data-i18n="cmp_r6_pro_regular">24か月アクセス $19</td>
             </tr>
           </tbody>
         </table>
@@ -913,11 +873,11 @@
         </div>
         <div class="bpro-cta">
           <a class="bbtn" data-pro-link="bottom_card" data-pro-cta="card"
-             href="https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9?utm_source=futures_calc&amp;utm_medium=bottom_card&amp;utm_campaign=launch9"
-             target="_blank" rel="noopener" data-i18n="bpro_cta_launch">Pro Risk Suite を取得 — 24か月アクセス $9（通常 $19 · LAUNCH9）→</a>
+             href="https://ocruser.gumroad.com/l/pro-risk-suite?utm_source=futures_calc&amp;utm_medium=bottom_card&amp;utm_campaign=regular19"
+             target="_blank" rel="noopener" data-i18n="bpro_cta_regular">Pro Risk Suite を取得 — 24か月アクセス $19 →</a>
           <div class="bpro-sublinks">
             <a data-pro-whop-link
-               href="https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9&amp;utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=launch9"
+               href="https://whop.com/checkout/plan_kH48WBPCjXvfV?utm_source=futures_calc&amp;utm_medium=bottom_card_whop&amp;utm_campaign=regular19"
                target="_blank" rel="noopener" data-i18n="bpro_whop">Whop で支払う</a>
             <span>·</span>
             <span data-i18n="pro_terms">買い切り · サブスクなし · 24か月アクセス · 7日間返金</span>
@@ -1391,8 +1351,8 @@
   var LINKS = {
     yt: 'https://www.youtube.com/@richsignal_kr',
     tg: 'https://t.me/Mamastrr',
-    pro: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
-    proWhop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
+    pro: 'https://ocruser.gumroad.com/l/pro-risk-suite',
+    proWhop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV',
     orangex: 'https://www.xderi.pro/register?i=GJ4ATGS2',
     echobit: 'https://www.echobit.com/m/register/KH4cmX',
     tv: 'https://www.tradingview.com/?aff_id=1177915&source=FuturesCalc'
@@ -1404,112 +1364,61 @@
 
   /* ================= i18n (single language: this URL is its own edition) ================= */
   var I18N = {};
-  I18N["ja"] = {"brand": "先物トレーダー計算機", "brandSub": "RichSignal 提供 · 無料 · 登録不要", "proStrip": "オフライン売買日誌・CSV エクスポート・R:R トラッカーを備えた Pro ワークベンチ", "bnHead": "Pro ワークベンチ ローンチ価格 $9（通常 $19）", "bnSub": "オフライン日誌 · CSV エクスポート · R:R トラッカー。下の計算機は無料のまま。", "bnGum": "Pro $9 · Gumroad →", "bnWhop": "$9 · Whop（24か月アクセス）", "bnTrust": "無料計算機は登録不要 · Pro 日誌はオフライン動作", "proLink": "Pro パックを見る →", "proLifetimeCta": "24か月アクセス $9（通常 $19・コード LAUNCH9）", "strip_msg": "計算を売買記録に変える — オフライン日誌・R:R トラッカー・CSV エクスポート", "strip_cta_launch": "Pro Risk Suite — 24か月アクセス $9（通常 $19 · LAUNCH9）→", "strip_cta_regular": "Pro Risk Suite — 24か月アクセス $19 →", "pro_terms": "買い切り · サブスクなし · 24か月アクセス · 7日間返金", "dlb_1228": "2026年12月28日 23:59 KST（14:59 UTC）終了。Pro Risk Suite はコード LAUNCH9 で $19 → $9、24か月アクセス（v1.x アップデート含む）・7日間返金。買い切りで、購入後のサブスク・自動更新はありません。", "dlb_fine": "教育目的のツールです。投資助言・金融助言ではありません。利益は保証されません。", "nudge_pos_txt": "エントリー前の計算は終わりました。実際のエントリー・損切り遵守・結果を <strong>オフライン Pro 日誌</strong>に記録しましょう。", "nudge_exp_txt": "シミュレーションはあくまで基準値です。実際の勝率と R マルチプルを <strong>Pro ダッシュボード（CSV エクスポート）</strong>で追跡しましょう。", "nudge_gen_txt": "この数値はタブを閉じると消えます。単一ファイルの <strong>Pro ワークベンチ</strong>に記録して見直しましょう。", "nudge_cta_launch": "24か月アクセス $9（通常 $19）→", "nudge_cta_regular": "Pro ワークベンチを見る（$19）→", "cmp_title": "無料計算機 vs Pro ワークベンチ", "cmp_h_feat": "機能", "cmp_h_free": "無料計算機", "cmp_h_pro": "Pro ワークベンチ（単一 HTML）", "cmp_r1_f": "ポジションサイズ · ナンピン · 複利 · 期待値", "cmp_r1_free": "無制限", "cmp_r1_pro": "無制限", "cmp_r2_f": "オフライン売買日誌（エントリー・損切り・振り返り）", "cmp_r2_pro": "付属（端末内にローカル保存）", "cmp_r3_f": "R マルチプル・トラッカー＆リアルタイム勝率／期待値", "cmp_r3_pro": "付属（自動集計ダッシュボード）", "cmp_r4_f": "売買記録の CSV エクスポート", "cmp_r4_pro": "付属（ワンクリックで Excel / Sheets）", "cmp_r5_f": "特典チェックリスト＆リスク・プレイブック", "cmp_r5_pro": "付属", "cmp_r6_f": "実行方法と価格", "cmp_r6_free": "ウェブで無料（ログイン不要）", "cmp_r6_pro_launch": "24か月アクセス $9（通常 $19 · LAUNCH9）", "cmp_r6_pro_regular": "24か月アクセス $19", "bpro_title": "計算だけで終わらせず、自分の売買データを残す", "bpro_desc": "オフライン売買日誌 · R マルチプル・トラッカー · 期待値／勝率ダッシュボード · CSV エクスポート · 特典チェックリスト · リスク・プレイブック。自分の PC で開く単一 HTML のワークベンチです — インストール不要、登録不要。", "bpro_disclaimer": "※ 本ツールは売買記録とリスク計算の補助のみを目的としており、投資助言でも利益保証でもありません。", "bpro_cta_launch": "Pro Risk Suite を取得 — 24か月アクセス $9（通常 $19 · LAUNCH9）→", "bpro_cta_regular": "Pro Risk Suite を取得 — 24か月アクセス $19 →", "bpro_whop": "Whop で支払う", "h1a": "お金を守る計算を、", "h1b": "Buy を押す前に。", "lede": "残高・リスク%・エントリー・損切りを入力するだけで、ポジションサイズ・清算価格・複利目標・期待値が 1 画面に。インストールもアカウントも不要です。", "tab1": "ポジションサイズ", "tab2": "ナンピン・清算価格", "tab3": "複利シミュレーター", "tab4": "R:R・期待値", "p1Title": "ポジションサイズと損切りリスク", "p1Hint": "損失を先に決め、サイズを逆算", "fBalance": "口座残高", "fRisk": "1トレードのリスク", "fLev": "レバレッジ", "fEntry": "エントリー", "fStop": "損切り", "fFee": "手数料（片側）", "fQty0": "保有数量", "fAvg0": "平均エントリー", "fMmr": "維持証拠金率", "fAdds": "追加エントリー（ナンピン）", "addRow": "+ 追加エントリーを1行", "r1QtyLbl": "ポジションサイズ", "r1Risk": "損切り時の最大損失", "r1StopPct": "損切り幅", "r1Notional": "想定元本", "r1Margin": "必要証拠金", "r1EffLev": "実効レバレッジ（残高比）", "r1Fee": "手数料（往復）", "r1Targets": "R 単位のターゲット", "r1TargetsHint": "1R = 損切り幅", "thR": "R", "thPrice": "目標", "thPnl": "損益", "thMove": "価格変動", "p2Title": "ナンピンと清算価格", "p2Hint": "追加後のリスク", "long": "ロング", "short": "ショート", "r2AvgLbl": "新しい平均エントリー", "r2Liq": "清算価格（追加後）", "r2LiqBefore": "清算価格（追加前）", "r2LiqDist": "清算までの余裕", "r2Be": "損益分岐点（手数料込み）", "r2TotQty": "合計数量", "r2AddQty": "追加数量", "r2Notional": "合計想定元本 / 証拠金", "r2Mx": "レバレッジ・リスク（ROE）", "r2MxNote": "清算はおおむね (1/レバレッジ − 維持証拠金率) の逆行で発生します。クロスマージンではウォレット全体がバッファです。", "p3Title": "複利シミュレーター", "p3Hint": "目標に本当に必要な日次リターン", "fStart": "開始資金", "fDaily": "日次リターン", "fDays": "期間（取引日）", "fTarget": "目標金額（任意）", "compound": "複利", "simple": "単利", "r3EndLbl": "最終残高", "r3Profit": "合計利益", "r3Mult": "倍率", "r3Month": "月換算（21日）", "r3Double": "2倍になるまで", "r3TargetDaily": "目標に必要な日次リターン", "p4Title": "R:R と期待値", "p4Hint": "この戦略は本当に儲かるか", "fWin": "勝率", "fAvgWin": "平均利益", "fAvgLoss": "平均損失", "fTrades": "月間トレード数", "r4ExpLbl": "1トレードの期待値", "r4Be": "損益分岐の勝率", "r4RR": "リスクリワード", "r4PF": "プロフィットファクター", "r4Kelly": "ケリー基準（最大）", "r4Month": "月間期待値（単利）", "r4MonthC": "月間期待値（複利）", "r4Total": "月間合計の期待値", "bYtT": "RichSignal ライブ", "bYtD": "平日 09:30–18:30 KST — ライブの相場解説とリスクチェック", "bYtA": "@richsignal_kr →", "bTgT": "パートナー特典", "bTgD": "Telegram で @Mamastrr を追加し、UID を送ると OrangeX / Echobit の手数料割引とイベント特典が受けられます。", "bTgA": "@Mamastrr →", "exLabel": "取引所登録", "exNote": "アフィリエイトリンク · 手数料特典は Telegram 経由", "tvCta": "📊 チャート・サポート／レジスタンス確認: TradingView（初回支払い $15 オフ）", "tvNote": "アフィリエイトリンク · TradingView 公式の特典", "affLabel": "アフィリエイト・プログラム", "affNote": "1件の販売で 30%、Whop メンバーは 40% · 初期費用なし · 30-day attribution window · $10 minimum payout", "bProT": "オフライン Pro ワークベンチ", "bProD": "売買日誌・R:R トラッカー・CSV エクスポート・リスクプレイブック — 単一 HTML、インストール不要", "bProA": "Pro $9 · Gumroad（24か月アクセス）→", "bProB": "$9 · Whop（24か月アクセス）→", "discT": "投資助言ではありません。", "discB": "このツールは入力した数値に数式を当てはめるだけです。利益を約束するものではなく、実際の清算価格は証拠金モード（クロス／分離）、資金調達料、手数料ティア、維持証拠金の段階によって変わります。すべての取引判断と損失はご自身の責任です。", "footL": "© 2026 RichSignal · 無料で共有可", "footTop": "トップへ戻る ↑", "docTitle": "先物トレーダー計算機 - ポジションサイズとリスク", "docDesc": "損切りリスク・清算価格・平均エントリー・リスクリワード・期待値を計算する無料の先物ポジションサイズ計算機。登録不要。", "faq_title": "よくある質問（FAQ）", "faq_q1": "先物取引のポジションサイズはどう計算しますか？", "faq_a1": "リスク額を損切り幅と手数料の合計で割ります。qty = risk / (|entry - stop| + fee x (entry + stop)) です。", "faq_q2": "ナンピン後の清算価格はどう計算されますか？", "faq_a2": "計算機はまず平均エントリーを更新し、その平均から清算価格を推定します。", "faq_q3": "期待値とリスクリワードとは何ですか？", "faq_a3": "期待値は勝率と平均利益・平均損失の組み合わせ、リスクリワードは計画利益と計画損失の比です。", "journalLbl": "無料日誌", "journalLink": "無料ミニ売買日誌 Excel（R マルチプル・期待値）→", "journalNote": "無料 .xlsx · 登録不要", "journalInline": "この数値を実際のトレードで確認するには、無料ミニ売買日誌 Excel（R マルチプル・期待値）→", "journalFaq": "無料ミニ売買日誌 Excel（R マルチプル・期待値）で記録 — 勝率と期待値を自動集計 →", "unitQty": "数量", "unitDays": "日", "unitTrades": "回", "unitNone": "—", "unitQtyS": "数量", "unitDaysS": "日", "unitTradesS": "回", "qtySub": "エントリー {e} · 損切り {s} · リスク {p}%", "warnMargin": "必要証拠金（{m}）が残高（{b}）を超えています。レバレッジを {l}x より上げるか、サイズを減らしてください。", "warnTight": "損切り幅が 0.15% 未満です — 手数料とスリッページが支配的になります。1R を広げてください。", "warnStopEq": "損切り値がエントリーと同じです。", "warnInvalid": "入力値を確認してください。", "noteMarginOk": "証拠金は残高の {p}% を使用。実効レバレッジ {l}x。", "noteLoss": "損切りされた場合の損失は口座の {p}%（{a}）、手数料込みで一定です。", "avgSub": "{q} 数量 · 想定元本 {n} · 平均 {d}", "avgUp": "追加後、平均は {d}% 不利な方向へ動きました", "avgDown": "追加後、平均は {d}% 改善しました", "liqNone": "清算なし", "liqWarn": "このレバレッジでは維持証拠金が初期証拠金を上回り、清算価格がエントリーの反対側に来てしまいます。レバレッジを下げてください。", "noteLiq": "清算 {l} · 平均から {d}% の余裕。クロスマージンではウォレット全体がバッファです。", "beNone": "—", "mxNote": "平均 {a}、維持証拠金 {m}% で計算", "endSub": "{d} 日 · {x}倍", "monthNone": "—", "targetNone": "目標金額を入力", "targetOk": "1日 {d}% が必要（入力値 {a}%）", "targetHard": "この期間で到達するには 1日 {d}% が必要 — 再投資前提の楽観値です。", "expSub": "1トレード {p}% リスク = 口座の {e}%", "beLine": "勝率 {b}% を下回ると長期の期待値はマイナスです。入力値はそれを {m}pp 上回っています。", "beBad": "勝率が損益分岐の {b}% を下回っています — 長期的に損失になります。", "kellyBad": "ケリー比率がマイナスです — リスクを下げるかリスクリワードを改善してください。", "totalLine": "{n} 回 → 期待 {r}R · 単利 {p}% · 1回の損失は口座の {l}%", "f1": "qty = risk ÷ (|entry − stop| + fee × (entry + stop))", "f3": "B = P₀ × (1 + d)ⁿ", "f4": "E[R] = p × W − (1 − p) × L", "timer_prefix": "終了まで ", "warnFast": "1日 {d}% なら 21日で {m}% です。実戦ではドローダウンと心理が先に崩れるため、計画は半分で見るのが安全です。", "kellyNeg": "マイナス", "shop_title": "ツールとテンプレート", "shop_sub": "無料の計算機はこれからも無料。記録・振り返り・検証まで残したい方のための有料ツールです。", "free_t": "無料ミニ売買日誌（Excel）", "free_d": "1枚の取引ログと勝率・期待値の自動集計。.xlsx・登録不要。", "free_cta": "無料 .xlsx をダウンロード →", "shop_pro_tag": "PRO RISK SUITE", "shop_pro_name": "Pro Risk Suite（オフライン・ワークベンチ）", "shop_pro_desc": "オフライン売買日誌 · R マルチプル · CSV エクスポート · リスクプレイブック。単一 HTML、インストール不要。", "shop_pro_note_launch": "コード LAUNCH9 で $19 → $9（2026年12月28日 23:59 KST まで）", "shop_pro_note_regular": "24か月アクセス・買い切り", "shop_pro_cta_launch": "Pro Risk Suite を $9 で購入（通常 $19 · LAUNCH9）→", "shop_pro_cta_regular": "Pro Risk Suite を $19 で購入 →", "shop_journal_tag": "TRADING JOURNAL TEMPLATE", "shop_journal_name": "Trading Journal Template（Excel）", "shop_journal_desc": "売買日誌の完全版 Excel：R マルチプル・勝率・期待値・振り返りサマリー付き。", "shop_journal_cta": "Trading Journal を $29 で購入 →", "shop_journal_note": "$29・買い切り・24か月アクセス", "shop_bundle_tag": "BUNDLE · お得", "shop_bundle_name": "Bundle（Pro Risk Suite + Trading Journal）", "shop_bundle_desc": "両方まとめて $24.99（通常合計 $48）。24か月アクセス・買い切り。", "shop_bundle_cta": "Bundle を $24.99 で購入 →", "shop_bundle_note": "通常合計 $48 のところ $24.99", "shop_whop": "Whop で支払う", "shop_payhip": "Payhip で支払う", "shop_was": "通常"};
+  I18N["ja"] = {"brand": "先物トレーダー計算機", "brandSub": "RichSignal 提供 · 無料 · 登録不要", "proStrip": "オフライン売買日誌・CSV エクスポート・R:R トラッカーを備えた Pro ワークベンチ", "proLink": "Pro パックを見る →", "strip_msg": "計算を売買記録に変える — オフライン日誌・R:R トラッカー・CSV エクスポート", "strip_cta_regular": "Pro Risk Suite — 24か月アクセス $19 →", "pro_terms": "買い切り · サブスクなし · 24か月アクセス · 7日間返金", "nudge_pos_txt": "エントリー前の計算は終わりました。実際のエントリー・損切り遵守・結果を <strong>オフライン Pro 日誌</strong>に記録しましょう。", "nudge_exp_txt": "シミュレーションはあくまで基準値です。実際の勝率と R マルチプルを <strong>Pro ダッシュボード（CSV エクスポート）</strong>で追跡しましょう。", "nudge_gen_txt": "この数値はタブを閉じると消えます。単一ファイルの <strong>Pro ワークベンチ</strong>に記録して見直しましょう。", "nudge_cta_regular": "Pro ワークベンチを見る（$19）→", "cmp_title": "無料計算機 vs Pro ワークベンチ", "cmp_h_feat": "機能", "cmp_h_free": "無料計算機", "cmp_h_pro": "Pro ワークベンチ（単一 HTML）", "cmp_r1_f": "ポジションサイズ · ナンピン · 複利 · 期待値", "cmp_r1_free": "無制限", "cmp_r1_pro": "無制限", "cmp_r2_f": "オフライン売買日誌（エントリー・損切り・振り返り）", "cmp_r2_pro": "付属（端末内にローカル保存）", "cmp_r3_f": "R マルチプル・トラッカー＆リアルタイム勝率／期待値", "cmp_r3_pro": "付属（自動集計ダッシュボード）", "cmp_r4_f": "売買記録の CSV エクスポート", "cmp_r4_pro": "付属（ワンクリックで Excel / Sheets）", "cmp_r5_f": "特典チェックリスト＆リスク・プレイブック", "cmp_r5_pro": "付属", "cmp_r6_f": "実行方法と価格", "cmp_r6_free": "ウェブで無料（ログイン不要）", "cmp_r6_pro_regular": "24か月アクセス $19", "bpro_title": "計算だけで終わらせず、自分の売買データを残す", "bpro_desc": "オフライン売買日誌 · R マルチプル・トラッカー · 期待値／勝率ダッシュボード · CSV エクスポート · 特典チェックリスト · リスク・プレイブック。自分の PC で開く単一 HTML のワークベンチです — インストール不要、登録不要。", "bpro_disclaimer": "※ 本ツールは売買記録とリスク計算の補助のみを目的としており、投資助言でも利益保証でもありません。", "bpro_cta_regular": "Pro Risk Suite を取得 — 24か月アクセス $19 →", "bpro_whop": "Whop で支払う", "h1a": "お金を守る計算を、", "h1b": "Buy を押す前に。", "lede": "残高・リスク%・エントリー・損切りを入力するだけで、ポジションサイズ・清算価格・複利目標・期待値が 1 画面に。インストールもアカウントも不要です。", "tab1": "ポジションサイズ", "tab2": "ナンピン・清算価格", "tab3": "複利シミュレーター", "tab4": "R:R・期待値", "p1Title": "ポジションサイズと損切りリスク", "p1Hint": "損失を先に決め、サイズを逆算", "fBalance": "口座残高", "fRisk": "1トレードのリスク", "fLev": "レバレッジ", "fEntry": "エントリー", "fStop": "損切り", "fFee": "手数料（片側）", "fQty0": "保有数量", "fAvg0": "平均エントリー", "fMmr": "維持証拠金率", "fAdds": "追加エントリー（ナンピン）", "addRow": "+ 追加エントリーを1行", "r1QtyLbl": "ポジションサイズ", "r1Risk": "損切り時の最大損失", "r1StopPct": "損切り幅", "r1Notional": "想定元本", "r1Margin": "必要証拠金", "r1EffLev": "実効レバレッジ（残高比）", "r1Fee": "手数料（往復）", "r1Targets": "R 単位のターゲット", "r1TargetsHint": "1R = 損切り幅", "thR": "R", "thPrice": "目標", "thPnl": "損益", "thMove": "価格変動", "p2Title": "ナンピンと清算価格", "p2Hint": "追加後のリスク", "long": "ロング", "short": "ショート", "r2AvgLbl": "新しい平均エントリー", "r2Liq": "清算価格（追加後）", "r2LiqBefore": "清算価格（追加前）", "r2LiqDist": "清算までの余裕", "r2Be": "損益分岐点（手数料込み）", "r2TotQty": "合計数量", "r2AddQty": "追加数量", "r2Notional": "合計想定元本 / 証拠金", "r2Mx": "レバレッジ・リスク（ROE）", "r2MxNote": "清算はおおむね (1/レバレッジ − 維持証拠金率) の逆行で発生します。クロスマージンではウォレット全体がバッファです。", "p3Title": "複利シミュレーター", "p3Hint": "目標に本当に必要な日次リターン", "fStart": "開始資金", "fDaily": "日次リターン", "fDays": "期間（取引日）", "fTarget": "目標金額（任意）", "compound": "複利", "simple": "単利", "r3EndLbl": "最終残高", "r3Profit": "合計利益", "r3Mult": "倍率", "r3Month": "月換算（21日）", "r3Double": "2倍になるまで", "r3TargetDaily": "目標に必要な日次リターン", "p4Title": "R:R と期待値", "p4Hint": "この戦略は本当に儲かるか", "fWin": "勝率", "fAvgWin": "平均利益", "fAvgLoss": "平均損失", "fTrades": "月間トレード数", "r4ExpLbl": "1トレードの期待値", "r4Be": "損益分岐の勝率", "r4RR": "リスクリワード", "r4PF": "プロフィットファクター", "r4Kelly": "ケリー基準（最大）", "r4Month": "月間期待値（単利）", "r4MonthC": "月間期待値（複利）", "r4Total": "月間合計の期待値", "bYtT": "RichSignal ライブ", "bYtD": "平日 09:30–18:30 KST — ライブの相場解説とリスクチェック", "bYtA": "@richsignal_kr →", "bTgT": "パートナー特典", "bTgD": "Telegram で @Mamastrr を追加し、UID を送ると OrangeX / Echobit の手数料割引とイベント特典が受けられます。", "bTgA": "@Mamastrr →", "exLabel": "取引所登録", "exNote": "アフィリエイトリンク · 手数料特典は Telegram 経由", "tvCta": "📊 チャート・サポート／レジスタンス確認: TradingView（初回支払い $15 オフ）", "tvNote": "アフィリエイトリンク · TradingView 公式の特典", "affLabel": "アフィリエイト・プログラム", "affNote": "1件の販売で 30%、Whop メンバーは 40% · 初期費用なし · 30-day attribution window · $10 minimum payout", "bProT": "オフライン Pro ワークベンチ", "bProD": "売買日誌・R:R トラッカー・CSV エクスポート・リスクプレイブック — 単一 HTML、インストール不要", "discT": "投資助言ではありません。", "discB": "このツールは入力した数値に数式を当てはめるだけです。利益を約束するものではなく、実際の清算価格は証拠金モード（クロス／分離）、資金調達料、手数料ティア、維持証拠金の段階によって変わります。すべての取引判断と損失はご自身の責任です。", "footL": "© 2026 RichSignal · 無料で共有可", "footTop": "トップへ戻る ↑", "docTitle": "先物トレーダー計算機 - ポジションサイズとリスク", "docDesc": "損切りリスク・清算価格・平均エントリー・リスクリワード・期待値を計算する無料の先物ポジションサイズ計算機。登録不要。", "faq_title": "よくある質問（FAQ）", "faq_q1": "先物取引のポジションサイズはどう計算しますか？", "faq_a1": "リスク額を損切り幅と手数料の合計で割ります。qty = risk / (|entry - stop| + fee x (entry + stop)) です。", "faq_q2": "ナンピン後の清算価格はどう計算されますか？", "faq_a2": "計算機はまず平均エントリーを更新し、その平均から清算価格を推定します。", "faq_q3": "期待値とリスクリワードとは何ですか？", "faq_a3": "期待値は勝率と平均利益・平均損失の組み合わせ、リスクリワードは計画利益と計画損失の比です。", "journalLbl": "無料日誌", "journalLink": "無料ミニ売買日誌 Excel（R マルチプル・期待値）→", "journalNote": "無料 .xlsx · 登録不要", "journalInline": "この数値を実際のトレードで確認するには、無料ミニ売買日誌 Excel（R マルチプル・期待値）→", "journalFaq": "無料ミニ売買日誌 Excel（R マルチプル・期待値）で記録 — 勝率と期待値を自動集計 →", "unitQty": "数量", "unitDays": "日", "unitTrades": "回", "unitNone": "—", "unitQtyS": "数量", "unitDaysS": "日", "unitTradesS": "回", "qtySub": "エントリー {e} · 損切り {s} · リスク {p}%", "warnMargin": "必要証拠金（{m}）が残高（{b}）を超えています。レバレッジを {l}x より上げるか、サイズを減らしてください。", "warnTight": "損切り幅が 0.15% 未満です — 手数料とスリッページが支配的になります。1R を広げてください。", "warnStopEq": "損切り値がエントリーと同じです。", "warnInvalid": "入力値を確認してください。", "noteMarginOk": "証拠金は残高の {p}% を使用。実効レバレッジ {l}x。", "noteLoss": "損切りされた場合の損失は口座の {p}%（{a}）、手数料込みで一定です。", "avgSub": "{q} 数量 · 想定元本 {n} · 平均 {d}", "avgUp": "追加後、平均は {d}% 不利な方向へ動きました", "avgDown": "追加後、平均は {d}% 改善しました", "liqNone": "清算なし", "liqWarn": "このレバレッジでは維持証拠金が初期証拠金を上回り、清算価格がエントリーの反対側に来てしまいます。レバレッジを下げてください。", "noteLiq": "清算 {l} · 平均から {d}% の余裕。クロスマージンではウォレット全体がバッファです。", "beNone": "—", "mxNote": "平均 {a}、維持証拠金 {m}% で計算", "endSub": "{d} 日 · {x}倍", "monthNone": "—", "targetNone": "目標金額を入力", "targetOk": "1日 {d}% が必要（入力値 {a}%）", "targetHard": "この期間で到達するには 1日 {d}% が必要 — 再投資前提の楽観値です。", "expSub": "1トレード {p}% リスク = 口座の {e}%", "beLine": "勝率 {b}% を下回ると長期の期待値はマイナスです。入力値はそれを {m}pp 上回っています。", "beBad": "勝率が損益分岐の {b}% を下回っています — 長期的に損失になります。", "kellyBad": "ケリー比率がマイナスです — リスクを下げるかリスクリワードを改善してください。", "totalLine": "{n} 回 → 期待 {r}R · 単利 {p}% · 1回の損失は口座の {l}%", "f1": "qty = risk ÷ (|entry − stop| + fee × (entry + stop))", "f3": "B = P₀ × (1 + d)ⁿ", "f4": "E[R] = p × W − (1 − p) × L", "warnFast": "1日 {d}% なら 21日で {m}% です。実戦ではドローダウンと心理が先に崩れるため、計画は半分で見るのが安全です。", "kellyNeg": "マイナス", "shop_title": "ツールとテンプレート", "shop_sub": "無料の計算機はこれからも無料。記録・振り返り・検証まで残したい方のための有料ツールです。", "free_t": "無料ミニ売買日誌（Excel）", "free_d": "1枚の取引ログと勝率・期待値の自動集計。.xlsx・登録不要。", "free_cta": "無料 .xlsx をダウンロード →", "shop_pro_tag": "PRO RISK SUITE", "shop_pro_name": "Pro Risk Suite（オフライン・ワークベンチ）", "shop_pro_desc": "オフライン売買日誌 · R マルチプル · CSV エクスポート · リスクプレイブック。単一 HTML、インストール不要。", "shop_pro_note_regular": "24か月アクセス・買い切り", "shop_pro_cta_regular": "Pro Risk Suite を $19 で購入 →", "shop_journal_tag": "TRADING JOURNAL TEMPLATE", "shop_journal_name": "Trading Journal Template（Excel）", "shop_journal_desc": "売買日誌の完全版 Excel：R マルチプル・勝率・期待値・振り返りサマリー付き。", "shop_journal_cta": "Trading Journal を $29 で購入 →", "shop_journal_note": "$29・買い切り・24か月アクセス", "shop_bundle_tag": "BUNDLE · お得", "shop_bundle_name": "Bundle（Pro Risk Suite + Trading Journal）", "shop_bundle_desc": "両方まとめて $24.99（通常合計 $48）。24か月アクセス・買い切り。", "shop_bundle_cta": "Bundle を $24.99 で購入 →", "shop_bundle_note": "通常合計 $48 のところ $24.99", "shop_whop": "Whop で支払う", "shop_payhip": "Payhip で支払う", "shop_was": "通常"};
   var lang = "ja";
   var HTML_LANG = "ja";
   var OG_LOCALE = "ja_JP";
   var NUM_LOCALE = "ja-JP";
   function t(k) { return (I18N[lang] && I18N[lang][k] !== undefined) ? I18N[lang][k] : k; }
   /* ------------------------------------------------------------------
-   * Pro offer state (G2 5) — LAUNCH9 ($9) runs until 2026-12-28 14:59 UTC
-   * (2026-12-28 23:59 KST). After that every Pro link, label and the
-   * comparison-table price cell switch to the regular $19 offer.
+   * Pro offer — regular $19 offer. Every Pro link, label and the
+   * comparison-table price cell point to the regular $19 offer.
    * ------------------------------------------------------------------ */
-  var PRO_DEADLINE = Date.parse('2026-12-28T14:59:00Z'); // = 2026-12-28 23:59 KST
   var PRO_UTM_SOURCE = 'futures_calc';
   var PRO_LINK = {
-    gumroadLaunch: 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9',
-    gumroadRegular: 'https://ocruser.gumroad.com/l/pro-risk-suite',
-    whopLaunch: 'https://whop.com/checkout/plan_kH48WBPCjXvfV?promoCode=LAUNCH9',
-    whopRegular: 'https://whop.com/checkout/plan_kH48WBPCjXvfV'
+    gumroad: 'https://ocruser.gumroad.com/l/pro-risk-suite',
+    whop: 'https://whop.com/checkout/plan_kH48WBPCjXvfV'
   };
-  function proIsLaunch() { return Date.now() < PRO_DEADLINE; }
-  function proUrl(base, medium, campaign) {
+  function proUrl(base, medium) {
     var sep = base.indexOf('?') >= 0 ? '&' : '?';
-    return base + sep + 'utm_source=' + PRO_UTM_SOURCE + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=' + campaign;
+    return base + sep + 'utm_source=' + PRO_UTM_SOURCE + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=regular19';
   }
   function applyProOffer() {
-    var launch = proIsLaunch();
-    var campaign = launch ? 'launch9' : 'regular19';
     $$('[data-pro-link]').forEach(function (a) {
       var medium = a.getAttribute('data-pro-link');
       var cta = a.getAttribute('data-pro-cta');
-      a.href = proUrl(launch ? PRO_LINK.gumroadLaunch : PRO_LINK.gumroadRegular, medium, campaign);
-      var key = cta === 'strip' ? (launch ? 'strip_cta_launch' : 'strip_cta_regular')
-              : cta === 'card' ? (launch ? 'bpro_cta_launch' : 'bpro_cta_regular')
-              : (launch ? 'nudge_cta_launch' : 'nudge_cta_regular');
+      a.href = proUrl(PRO_LINK.gumroad, medium);
+      var key = cta === 'strip' ? 'strip_cta_regular'
+              : cta === 'card' ? 'bpro_cta_regular'
+              : 'nudge_cta_regular';
       a.textContent = t(key);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-pro-whop-link]').forEach(function (a) {
-      a.href = proUrl(launch ? PRO_LINK.whopLaunch : PRO_LINK.whopRegular, 'bottom_card_whop', campaign);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.href = proUrl(PRO_LINK.whop, 'bottom_card_whop');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-pro-price-cell]').forEach(function (el) {
-      el.textContent = t(launch ? 'cmp_r6_pro_launch' : 'cmp_r6_pro_regular');
-      el.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      el.textContent = t('cmp_r6_pro_regular');
+      el.setAttribute('data-offer', 'regular19');
     });
-    var timerEl = document.getElementById('proTimer');
-    if (timerEl && !launch) timerEl.style.display = 'none';
-    /* shop cards: Pro price/CTA follow the same LAUNCH9 -> regular switch */
+    /* shop card: Pro price/CTA */
     $$('[data-shop-pro-gum]').forEach(function (a) {
-      a.href = proUrl(launch ? PRO_LINK.gumroadLaunch : PRO_LINK.gumroadRegular, 'shop_pro', campaign);
-      a.textContent = t(launch ? 'shop_pro_cta_launch' : 'shop_pro_cta_regular');
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.href = proUrl(PRO_LINK.gumroad, 'shop_pro');
+      a.textContent = t('shop_pro_cta_regular');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-shop-pro-whop]').forEach(function (a) {
-      a.href = proUrl(launch ? PRO_LINK.whopLaunch : PRO_LINK.whopRegular, 'shop_pro_whop', campaign);
-      a.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      a.href = proUrl(PRO_LINK.whop, 'shop_pro_whop');
+      a.setAttribute('data-offer', 'regular19');
     });
     $$('[data-shop-pro-price]').forEach(function (el) {
-      el.textContent = launch ? '$9' : '$19';
-      el.setAttribute('data-offer', launch ? 'launch9' : 'regular19');
+      el.textContent = '$19';
+      el.setAttribute('data-offer', 'regular19');
     });
-    $$('[data-shop-pro-was]').forEach(function (el) { el.style.display = launch ? '' : 'none'; });
     $$('[data-shop-pro-note]').forEach(function (el) {
-      el.textContent = t(launch ? 'shop_pro_note_launch' : 'shop_pro_note_regular');
+      el.textContent = t('shop_pro_note_regular');
     });
-  }
-  var countdownTimer = null;
-  function pad2(n) { return String(n).padStart(2, '0'); }
-  function updateCountdown() {
-    var timerEl = document.getElementById('proTimer');
-    var diff = PRO_DEADLINE - Date.now();
-    if (diff <= 0) {
-      if (timerEl) timerEl.style.display = 'none';
-      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
-      return false;
-    }
-    if (timerEl) {
-      timerEl.style.display = '';
-      var h = Math.floor(diff / 3600000);
-      var m = Math.floor((diff % 3600000) / 60000);
-      var s = Math.floor((diff % 60000) / 1000);
-      timerEl.textContent = t('timer_prefix') + pad2(h) + ':' + pad2(m) + ':' + pad2(s);
-    }
-    return true;
-  }
-  /* Deadline notice banner — the row hides once its deadline passes.
-   * 12/28 23:59 KST = 2026-12-28 14:59 UTC. (Expired rows stay hidden.) */
-  var DLB_DEADLINES = {
-    dlb1228: Date.parse('2026-12-28T14:59:00Z')
-  };
-  function applyDeadlineBanner() {
-    var now = Date.now(), any = false;
-    Object.keys(DLB_DEADLINES).forEach(function (id) {
-      var row = document.getElementById(id);
-      if (!row) return;
-      var live = now < DLB_DEADLINES[id];
-      row.hidden = !live;
-      if (live) any = true;
-    });
-    var box = document.getElementById('dlbanner');
-    if (box) box.hidden = !any;
-  }
-  function tickProOffer() {
-    applyDeadlineBanner();           // hide each banner row once its deadline has passed
-    if (updateCountdown()) return;   // still before the deadline
-    applyProOffer();                 // deadline just passed -> switch to $19
   }
   /* FAQPage JSON-LD stays identical to the visible FAQ text and follows the UI language */
   function applyFaqLd() {
@@ -1552,8 +1461,6 @@
     if (ogl) ogl.setAttribute('content', OG_LOCALE);
     applyFaqLd();
     applyProOffer();
-    applyDeadlineBanner();
-    updateCountdown();
     renderAll();
   }
   function tmpl(s, map) {
@@ -1913,7 +1820,6 @@
 
   renderAdds();
   applyI18n();
-  if (proIsLaunch()) countdownTimer = setInterval(tickProOffer, 1000);
   // URL hash: #pro, #tab2 등으로 바로 열기
   var h = (location.hash || '').replace('#', '');
   if (h === 'tab2' || h === 'tab3' || h === 'tab4') selectTab(h.slice(-1));
@@ -1938,7 +1844,7 @@
  * ===================================================================== */
 (function () {
   'use strict';
-  var PRO_URL = 'https://ocruser.gumroad.com/l/pro-risk-suite/LAUNCH9';
+  var PRO_URL = 'https://ocruser.gumroad.com/l/pro-risk-suite';
   var T = {"size": "このセット（数量・損切り・1R）を保存しますか？Pro 日誌はオフラインで CSV 1 行として残します。", "liq": "この清算までの余裕を毎回の損切りと一緒に確認しますか？Pro 日誌は記録のたびにこの距離を表示します。", "ev": "この入力では期待値がマイナスです。Pro 日誌に実際の R を記録してデータで検証しましょう。", "link": "Pro を見る"};
   var RULES = [
     { key: 'size', root: '#p-1', anchor: '#r1-qty-sub', text: T.size,
@@ -1959,7 +1865,7 @@
     p.className = 'rs-nudge';
     p.appendChild(document.createTextNode(rule.text + ' '));
     var a = document.createElement('a');
-    a.href = (Date.now() < Date.parse('2026-12-28T14:59:00Z')) ? PRO_URL : 'https://ocruser.gumroad.com/l/pro-risk-suite';
+    a.href = PRO_URL;
     a.target = '_blank'; a.rel = 'noopener';
     a.textContent = T.link;
     p.appendChild(a);
