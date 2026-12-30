@@ -356,6 +356,20 @@
   .pro-nudge-link { color: var(--accent); font-weight: 700; text-decoration: underline; white-space: nowrap; }
   .pro-nudge-link:hover { opacity: .85; }
 
+  /* ---------- inline affiliate CTA (result-adjacent, 2026-12-30) ---------- */
+  .aff-inline {
+    margin-top: 10px; padding: 9px 11px;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--panel-2);
+    font-size: 12px; line-height: 1.55;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
+  }
+  .aff-inline-lead { color: var(--text-2); font-weight: 650; }
+  .aff-inline a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .aff-inline a:hover { text-decoration: underline; }
+  .aff-inline-sep { color: var(--text-3); }
+  .aff-inline-note { flex-basis: 100%; color: var(--text-3); font-size: 10.5px; }
+
   /* ---------- pro section: comparison table + bottom card (G2 3) ---------- */
   .pro-section { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
   .cmp-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; overflow-x: auto; box-shadow: var(--shadow); }
@@ -517,6 +531,13 @@
           <div class="kv"><span class="k" data-i18n="r1Fee">Fees (round trip)</span><span class="v muted" id="r1-fee">—</span></div>
         </div>
         <div class="note" id="r1-note"></div>
+        <div class="aff-inline">
+          <span class="aff-inline-lead" data-i18n="affInlineLead">After the math — charts &amp; automation:</span>
+          <a data-link="altfins" href="https://altfins.com/?discountid=523" target="_blank" rel="noopener sponsored" data-i18n="affInlineAf">📈 altFINS — chart patterns &amp; technical analysis (free plan)</a>
+          <span class="aff-inline-sep" aria-hidden="true">·</span>
+          <a data-link="gainium" href="https://gainium.io/?a=47359&amp;aid=RichSignal" target="_blank" rel="noopener sponsored" data-i18n="affInlineGn">⚙️ Gainium — trading automation &amp; bot builder (free plan)</a>
+          <span class="aff-inline-note" data-i18n="affInlineNote">affiliate link · not investment advice · we may earn a commission</span>
+        </div>
         <div class="pro-nudge">
           <span data-i18n-html="nudge_pos_txt">Pre-trade math is done. Log your actual entry, stop-loss adherence, and outcome in the <strong>Offline Pro Journal</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
@@ -593,6 +614,13 @@
           <div class="kv wide"><span class="k" data-i18n="r2Notional">Total notional / margin</span><span class="v sm" id="r2-notional">—</span></div>
         </div>
         <div class="note" id="r2-note"></div>
+        <div class="aff-inline">
+          <span class="aff-inline-lead" data-i18n="affInlineLead">After the math — charts &amp; automation:</span>
+          <a data-link="altfins" href="https://altfins.com/?discountid=523" target="_blank" rel="noopener sponsored" data-i18n="affInlineAf">📈 altFINS — chart patterns &amp; technical analysis (free plan)</a>
+          <span class="aff-inline-sep" aria-hidden="true">·</span>
+          <a data-link="gainium" href="https://gainium.io/?a=47359&amp;aid=RichSignal" target="_blank" rel="noopener sponsored" data-i18n="affInlineGn">⚙️ Gainium — trading automation &amp; bot builder (free plan)</a>
+          <span class="aff-inline-note" data-i18n="affInlineNote">affiliate link · not investment advice · we may earn a commission</span>
+        </div>
         <div class="pro-nudge">
           <span data-i18n-html="nudge_pos_txt">Pre-trade math is done. Log your actual entry, stop-loss adherence, and outcome in the <strong>Offline Pro Journal</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_pos" data-pro-cta="nudge"
@@ -659,6 +687,13 @@
         </div>
         <div class="chart-wrap"><canvas class="chart" id="c3"></canvas></div>
         <div class="note" id="r3-note"></div>
+        <div class="aff-inline">
+          <span class="aff-inline-lead" data-i18n="affInlineLead">After the math — charts &amp; automation:</span>
+          <a data-link="altfins" href="https://altfins.com/?discountid=523" target="_blank" rel="noopener sponsored" data-i18n="affInlineAf">📈 altFINS — chart patterns &amp; technical analysis (free plan)</a>
+          <span class="aff-inline-sep" aria-hidden="true">·</span>
+          <a data-link="gainium" href="https://gainium.io/?a=47359&amp;aid=RichSignal" target="_blank" rel="noopener sponsored" data-i18n="affInlineGn">⚙️ Gainium — trading automation &amp; bot builder (free plan)</a>
+          <span class="aff-inline-note" data-i18n="affInlineNote">affiliate link · not investment advice · we may earn a commission</span>
+        </div>
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">Simulations are just a baseline. Track your real win rate and R-multiple in the <strong>Pro Dashboard (CSV export)</strong>.</span>
           <a class="pro-nudge-link" data-pro-link="nudge_exp" data-pro-cta="nudge"
@@ -718,6 +753,13 @@
           <div class="kv wide"><span class="k" data-i18n="r4Total">Monthly total expectation</span><span class="v sm" id="r4-total">—</span></div>
         </div>
         <div class="note" id="r4-note"></div>
+        <div class="aff-inline">
+          <span class="aff-inline-lead" data-i18n="affInlineLead">After the math — charts &amp; automation:</span>
+          <a data-link="altfins" href="https://altfins.com/?discountid=523" target="_blank" rel="noopener sponsored" data-i18n="affInlineAf">📈 altFINS — chart patterns &amp; technical analysis (free plan)</a>
+          <span class="aff-inline-sep" aria-hidden="true">·</span>
+          <a data-link="gainium" href="https://gainium.io/?a=47359&amp;aid=RichSignal" target="_blank" rel="noopener sponsored" data-i18n="affInlineGn">⚙️ Gainium — trading automation &amp; bot builder (free plan)</a>
+          <span class="aff-inline-note" data-i18n="affInlineNote">affiliate link · not investment advice · we may earn a commission</span>
+        </div>
         <p class="jlink"><a href="../trading-journal-excel/" data-i18n="journalInline">Check these numbers against your real trades with the free mini trading journal Excel (R-multiple & expectancy) →</a></p>
         <div class="pro-nudge">
           <span data-i18n-html="nudge_exp_txt">Simulations are just a baseline. Track your real win rate and R-multiple in the <strong>Pro Dashboard (CSV export)</strong>.</span>
@@ -1407,6 +1449,7 @@
       exLabel: '거래소 가입', exNote: '제휴 링크 · 수수료 혜택은 텔레그램 안내',
       tvCta: '📊 차트·지지저항 확인: TradingView (첫 결제 $15 할인)', tvNote: '제휴 링크 · TradingView 공식 혜택',
       afCta: '📈 차트 패턴·기술적 분석 도구: altFINS', afNote: '제휴 링크 · 투자 조언 아님 · 수수료 수취 가능', gnCta: '⚙️ 트레이딩 자동화·봇 빌더: Gainium', gnNote: '제휴 링크 · 투자 조언 아님 · 수수료 수취 가능',
+      affInlineLead: '결과 확인 후, 차트·자동화까지:', affInlineAf: '📈 altFINS — 무료 플랜으로 차트 패턴·기술적 분석', affInlineGn: '⚙️ Gainium — 무료 플랜으로 트레이딩 자동화', affInlineNote: '제휴 링크 · 투자 조언 아님 · 수수료 수취 가능',
       affLabel: '제휴 프로그램', affNote: 'Whop에서 판매당 30% · Whop 멤버 40% 커미션 · 가입비 없음 · 30일 어트리뷰션 기간 · 최소 지급액 $10',
       bProT: '오프라인 Pro 워크벤치', bProD: '매매일지·R:R 트래커·CSV 내보내기·리스크 플레이북 (단일 HTML, 설치 없음)',
       discT: '투자 조언이 아닙니다.',
@@ -1528,6 +1571,7 @@
       exLabel: 'Exchange sign-up', exNote: 'affiliate links · fee benefits via Telegram',
       tvCta: '📊 Check charts & support/resistance: TradingView ($15 off first payment)', tvNote: 'affiliate link · official TradingView offer',
       afCta: '📈 Chart pattern & technical analysis tools: altFINS', afNote: 'affiliate link · not investment advice · we may earn a commission', gnCta: '⚙️ Trading automation & bot builder: Gainium', gnNote: 'affiliate link · not investment advice · we may earn a commission',
+      affInlineLead: 'After the math — charts & automation:', affInlineAf: '📈 altFINS — chart patterns & technical analysis (free plan)', affInlineGn: '⚙️ Gainium — trading automation & bot builder (free plan)', affInlineNote: 'affiliate link · not investment advice · we may earn a commission',
       affLabel: 'Affiliate Program', affNote: 'Earn 30% per sale, or 40% as a Whop member · no upfront cost · 30-day attribution window · $10 minimum payout',
       bProT: 'Offline Pro workbench', bProD: 'Trade journal, R:R tracker, CSV export and a risk playbook — one HTML file, no install',
       discT: 'Not investment advice.',
