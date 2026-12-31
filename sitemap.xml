@@ -2,12 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://richsignal-kr.github.io/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
     <loc>https://richsignal-kr.github.io/futures-calc/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://richsignal-kr.github.io/futures-calc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://richsignal-kr.github.io/futures-calc/en/"/>
